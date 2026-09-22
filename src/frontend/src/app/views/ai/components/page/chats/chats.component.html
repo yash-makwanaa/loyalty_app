@@ -1,0 +1,71 @@
+<div class="header-padding position-relative background-secondary w-100 chats-page-container">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header centerTitle="Chats" [showCenterTitle]="true" [showBackBtn]="true"></app-header>
+  <div class="content-primary position-relative p-4">
+    <div class="d-flex align-items-center justify-content-between">
+      <span (click)="openAIPage()" class="d-flex align-items-center justify-content-center"> </span>
+    </div>
+    <ng-container *ngFor="let thread of threads$ | async">
+      <div
+        (click)="openChatPage(thread)"
+        *ngIf="thread?.values?.[0]?.content"
+        class="my-3 d-flex align-items-center justify-content-between"
+      >
+        <div class="d-flex align-items-center gap-2">
+          <div>
+            <div class="d-flex align-items-center thread">
+              <h3 class="mb-0 small-regular thread-content">
+                {{ thread?.values?.[0]?.content || '' }}
+              </h3>
+              <img
+                *ngIf="thread.isSystemThread"
+                srcset="
+                  assets/images/icons/custom_thread.png    1x,
+                  assets/images/icons/custom_thread@2x.png 2x,
+                  assets/images/icons/custom_thread@3x.png 3x
+                "
+                alt="System Thread"
+                width="16"
+                height="16"
+              />
+            </div>
+            <span class="tiny-regular" *ngIf="isToday(thread.created_at); else earlierDate">
+              {{ thread.created_at | date : 'hh:mm a' }}
+            </span>
+            <ng-template #earlierDate>
+              <span class="tiny-regular content-secondary">
+                {{ thread.created_at | date : 'dd/MM/yy' }}
+              </span>
+            </ng-template>
+          </div>
+        </div>
+        <div class="menu-wrapper" (click)="$event.stopPropagation()">
+          <span class="dots" (click)="toggleMenu(thread.thread_id)">⋮</span>
+          <div class="menu" *ngIf="openMenuId === thread.thread_id">
+            <button (click)="onDeleteThread(thread)" class="delete-btn">Delete</button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <img
+    class="position-absolute bottom-0 mb-10 me-10 right-0"
+    width="41"
+    height="42"
+    (click)="openAIPage()"
+    srcset="
+      assets/images/icons/new_chat.png    1x,
+      assets/images/icons/new_chat@2x.png 2x,
+      assets/images/icons/new_chat@3x.png 3x
+    "
+    alt=""
+  />
+</div>

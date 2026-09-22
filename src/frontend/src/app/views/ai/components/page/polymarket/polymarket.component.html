@@ -1,0 +1,43 @@
+<app-header [showBackBtn]="true" [showCenterTitle]="true" [centerTitle]="'Markets'"></app-header>
+<div class="p-4" *ngIf="event">
+  <div class="d-flex justify-content-between mb-3 b-btm">
+    <div class="event-header d-flex gap-2 mb-3">
+      <img [src]="event.icon" alt="icon" class="me-2" width="24" height="24" />
+      <span class="event-title normal-semi-bold">{{ event.title }}</span>
+    </div>
+    <img src="assets/images/icons/copy.svg" alt="" width="18" height="18" class="mt-5" />
+  </div>
+  <ng-container *ngFor="let market of event?.markets">
+    <div
+      *ngIf="market.active"
+      class="market-card d-flex flex-column mb-3 b-btm cursor-pointer"
+      (click)="navigateToMarket(market.id)"
+    >
+      <div class="d-flex justify-content-between mb-2">
+        <div class="question small-regular mb-2">
+          <p class="truncate-word">{{ market.question }}</p>
+          <p class="content-secondary" *ngIf="market.volume || market.volume1mo">
+            {{ (market.volume ? market.volume : market.volume1mo) | formatValues }} Vol.
+          </p>
+        </div>
+        <div class="normal-semi-bold">
+          {{ +(market.outcomePrices | normalizeValue)[0] * 100 | number : '1.0-2' }} %
+        </div>
+      </div>
+      <ng-container *ngFor="let price of market.outcomePrices | normalizeValue; let i = index">
+        <div *ngIf="i % 2 === 0" class="d-flex align-items-center outcome gap-3 mb-2">
+          <div class="px-3 py-3 br-2 text-center small-regular flex-1 positive">
+            Buy  {{ market.outcomes[i] }}  {{ price }}
+          </div>
+
+          <div
+            class="px-3 py-3 br-2 text-center small-regular flex-1 negative"
+            *ngIf="market.outcomes[i + 1]"
+          >
+            Buy  {{ market.outcomes[i + 1] }}  {{ (market.outcomePrices | normalizeValue)[i + 1] }}
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>

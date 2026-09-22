@@ -1,0 +1,24 @@
+<div class="p-4">
+  <div class="order-wrapper br-3 p-3 mb-3" *ngFor="let order of orders">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="small-semi-bold">
+        {{ getTitle(order.condition_id) || order.title }}
+      </div>
+      <span *ngIf="order.redeemable" class="tiny-semi-bold content-success">Redeemable</span>
+    </div>
+    <div class="card-footer d-flex justify-content-between mt-3">
+      <div class="tiny-regular">
+        <p>
+          <span class="me-1">Outcome:</span>
+          <span class="yes">{{ order.outcome }}</span>
+        </p>
+        <p class="content-secondary">Now: ${{ order.cur_price }}</p>
+      </div>
+
+      <div class="tiny-regular text-end">
+        <p class="mb-0">Qty: {{ order.size }}</p>
+        <p class="content-secondary">Avg: ${{ order.avg_price }}</p>
+      </div>
+    </div>
+  </div>
+</div>

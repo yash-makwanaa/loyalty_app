@@ -1,0 +1,41 @@
+<div class="sheet background-primary p-4" role="dialog" [attr.aria-label]="data.action + ' ' + (data.token?.ticker || '')">
+  <button class="close" aria-label="Close" (click)="onCancel()">×</button>
+
+  <div class="header mb-4">
+    <div class="title content-primary small-semi-bold">{{ data.action }} {{ data.token?.ticker }}</div>
+    <div class="subtitle content-secondary">Market: {{ data.token?.price | number:'1.0-0' }}</div>
+  </div>
+
+  <div class="field mb-4">
+    <label class="label content-secondary" for="order-size">Size (USD)</label>
+    <input
+      id="order-size"
+      type="number"
+      min="0"
+      step="0.01"
+      [(ngModel)]="size"
+      class="input content-primary"
+      placeholder="0.00"
+      inputmode="decimal"
+    />
+    <div class="hint content-secondary">Min notional: ${{ minUsd }}</div>
+  </div>
+
+  <div class="field mb-4">
+    <div class="d-flex justify-content-between align-items-end mb-2">
+      <div class="label content-secondary">Leverage</div>
+      <div class="value content-primary">{{ leverage }}x</div>
+    </div>
+    <div class="leverage-scale content-secondary">1x – {{ maxLeverage }}x</div>
+    <input class="leverage-slider" type="range" [min]="1" [max]="maxLeverage" [(ngModel)]="leverage" aria-label="Leverage" />
+  </div>
+
+  <div class="actions">
+    <button class="btn confirm w-100" [class.processing]="isSubmitting" (click)="onConfirm()">
+      <span *ngIf="!isSubmitting">{{ data.action }}</span>
+      <span *ngIf="isSubmitting">Processing…</span>
+    </button>
+  </div>
+</div>
+
+

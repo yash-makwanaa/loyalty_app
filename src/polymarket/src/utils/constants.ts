@@ -1,0 +1,26 @@
+enum WALLET_SUPPORT {
+  EVM = 'EVM',
+  SVM = 'SVM',
+}
+const AUTO_TRADE_AMOUNT_IN_USD = 1;
+const RISK_TOLERANCE = 20;
+const POLYGON_RPC_URL = `https://polygon-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`;
+
+const ABLY_CHANNELS = {
+  WHALE_TXS: 'common:whale-poly-txs',
+};
+
+const RECONNECT_INTERVAL_IN_MS = 43200000;
+enum JOB_TYPES {
+  PREDICTION_MARKET_ANALYSIS = 'PREDICTION_MARKET_ANALYSIS',
+}
+
+export {
+  WALLET_SUPPORT,
+  POLYGON_RPC_URL,
+  ABLY_CHANNELS,
+  RECONNECT_INTERVAL_IN_MS,
+  JOB_TYPES,
+  AUTO_TRADE_AMOUNT_IN_USD,
+  RISK_TOLERANCE,
+};

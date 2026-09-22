@@ -1,0 +1,150 @@
+.voice-assistant-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #011325;
+  position: fixed;
+}
+
+.text-container {
+  height: 80vh;
+  flex-wrap: wrap;
+
+  .text {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    line-height: 35px;
+    font-family: 'Inter', sans-serif !important;
+  }
+}
+
+.img-container {
+  gap: 25px;
+}
+
+.suggestions-container {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.suggestion {
+  gap: 10px;
+}
+
+.gradient-t {
+  width: 100px;
+  height: 300px;
+  filter: blur(40px);
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translateY(-55%);
+  background: radial-gradient(
+    circle,
+    rgba(0, 255, 150, 0.8) 10%,
+    rgba(0, 200, 255, 0.6) 30%,
+    rgba(0, 150, 255, 0.4) 50%,
+    rgba(0, 100, 255, 0.2) 70%,
+    rgba(0, 50, 200, 0.1) 90%,
+    rgba(0, 11, 27, 0) 100%
+  );
+}
+
+.thinking-text {
+  margin-bottom: 20px;
+  text-align: center;
+  min-height: 30px;
+}
+
+.text {
+  overflow-y: scroll;
+  max-height: 80vh;
+}
+
+.vrm-viewer-flex {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.briefing-card-wrapper {
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.animation-icon-wrapper {
+  position: absolute;
+  right: 20px;
+  top: 120px; /* Move button much lower to prevent cropping on all devices */
+  z-index: 9999;
+  pointer-events: auto;
+  display: block;
+}
+
+.animation-icon-wrapper app-animation-icon {
+  display: block;
+  position: relative;
+  z-index: 10000;
+}
+
+/* Enhanced responsive positioning for different screen sizes */
+@media (max-height: 800px) {
+  .animation-icon-wrapper {
+    top: 100px; /* Lower on medium height screens */
+  }
+}
+
+@media (max-height: 600px) {
+  .animation-icon-wrapper {
+    top: 80px; /* Even lower on short screens */
+  }
+}
+
+@media (max-height: 500px) {
+  .animation-icon-wrapper {
+    top: 60px; /* Lowest position for extremely short screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .animation-icon-wrapper {
+    right: 15px; /* Slightly closer to edge on mobile */
+    top: 90px; /* Lower on mobile devices */
+  }
+}
+
+@media (max-width: 480px) {
+  .animation-icon-wrapper {
+    right: 10px; /* Even closer on very small screens */
+    top: 70px; /* Lower on very small screens */
+  }
+}
+
+/* Additional safety margins for very small devices */
+@media (max-width: 360px) {
+  .animation-icon-wrapper {
+    right: 8px;
+    top: 60px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .animation-icon-wrapper {
+    top: 50px; /* Very low for landscape mode on small devices */
+  }
+}
+
+.controls {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}

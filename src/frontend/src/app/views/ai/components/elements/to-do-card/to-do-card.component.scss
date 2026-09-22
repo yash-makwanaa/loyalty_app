@@ -1,0 +1,26 @@
+.to-do-card {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(to right, rgba(108, 78, 254, 0.2), rgba(31, 217, 242, 0.2));
+  border-radius: 12px;
+  transition: 0.3s;
+  padding: 20px;
+}
+
+.to-do-info {
+  gap: 8px;
+}
+
+.success {
+  gap: 4px;
+}
+span {
+  font-size: 12px;
+}
+
+.ellipse {
+  width: 8px;
+  height: 8px;
+  background-color: black;
+  border-radius: 50%;
+}

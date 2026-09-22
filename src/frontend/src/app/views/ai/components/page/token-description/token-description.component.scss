@@ -1,0 +1,89 @@
+.container {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  background: #f8f7f5;
+}
+
+.name-cap {
+  flex: 1;
+  gap: 8px;
+}
+
+.price-info {
+  text-align: right;
+  gap: 15px;
+}
+
+.negative {
+  color: red;
+}
+
+.positive {
+  color: green;
+}
+
+.description-text.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.read-more {
+  color: #6b7cff;
+}
+
+.label {
+  color: #6f6f6f;
+}
+
+.btn {
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  width: 162px;
+  height: 38px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quick-buy-btn {
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  border: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.buttons {
+  gap: 30px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  background-color: #fff;
+}
+
+.chart {
+  overflow-x: hidden;
+}
+
+.token-description {
+  background: #f8f7f5;
+}
+
+.token-logo {
+  border-radius: 50%;
+}
+
+.receive-address-copied {
+  right: 20%;
+  background-color: #a3a3a3;
+}
+
+.token-content {
+  flex: 1;
+  overflow-y: auto;
+  background: #f8f7f5;
+  padding-bottom: 50px;
+}

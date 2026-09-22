@@ -1,0 +1,144 @@
+<div class="header-padding position-relative chat-background w-100 chat-page-container">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header
+    [showRightIcon1]="true"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+    [centerTitle]="agentDetails?.text || workflowDetails?.text || 'Chat'"
+    [showCenterTitle]="true"
+    [showBackBtn]="true"
+  ></app-header>
+  <div class="content-primary position-relative p-4">
+    <div
+      *ngIf="((messages$ | async)?.length ?? 0) < 1"
+      class="d-flex align-items-center justify-content-center flex-column agent-prompt"
+    >
+      <div
+        class="background-primary d-flex align-items-center justify-content-center agent-img img-64"
+      >
+        <img
+          class=""
+          [srcset]="
+            workflowDetails?.imgSrcset || agentDetails?.imgSrcset || tokenDetails?.imgSrcset
+          "
+          alt=""
+          height="62"
+          width="62"
+        />
+      </div>
+      <p class="small-regular content-primary m-3 text-center">
+        {{ agentDetails?.placeholderText ?? workflowDetails?.placeholderText }}
+      </p>
+    </div>
+
+    <!-- Workflow -->
+    <div class="workflow-section my-3" *ngIf="workflowDetails">
+      <h2>Workflow</h2>
+      <div class="workflow-container gap-10 d-flex align-items-center">
+        <img
+          src="assets/images/icons/send-icon.svg"
+          alt=""
+          class="workflow-icon"
+          width="18"
+          height="18"
+          (click)="onSendMessage(prompt!)"
+        />
+
+        <div
+          class="workflow-box d-flex align-items-center justify-content-between br-8 px-2 py-3 background-primary"
+        >
+          <span class="workflow-name me-2 font-14 font-weight-400">
+            {{ workflowDetails.text }}
+          </span>
+          <div class="workflow-steps d-flex align-items-center">
+            <img
+              *ngFor="let step of workflowDetails.actions"
+              [src]="step.tool_icon"
+              [alt]="step.tool_name"
+              class="tool-icon"
+              height="16"
+              width="16"
+            />
+          </div>
+        </div>
+
+        <img
+          src="assets/images/icons/more-details.svg"
+          alt=""
+          class="arrow-icon"
+          (click)="showWorkflowDetails = true"
+        />
+      </div>
+
+      <div
+        class="popup-overlay d-flex align-items-center justify-content-center w-100 h-100 position-fixed"
+        *ngIf="showWorkflowDetails"
+      >
+        <div class="popup-box br-12 background-primary text-center p-5">
+          <p class="normal-semi-bold mb-3">{{ workflowDetails.text }}</p>
+          <p>{{ workflowPromptList }}</p>
+          <button
+            class="popup-btn br-12 content-inverse-primary tiny-regular py-1 px-5"
+            (click)="showWorkflowDetails = false"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngFor="let message of messages$ | async; let isLast = last" class="mb-3">
+      <div class="mb-5">
+        <app-host-container
+          [message]="message"
+          [showCopyIcon]="!isAssistantResponding"
+          [showRefreshIcon]="!isAssistantResponding"
+          (onRefresh)="onSendMessage($event, true)"
+        ></app-host-container>
+      </div>
+    </ng-container>
+
+    <div
+      *ngIf="isAssistantResponding && assistantResponse === ''"
+      class="d-flex align-items-center mt-3"
+    >
+      <img
+        class="img-24"
+        srcset="
+          assets/images/icons/assistant.png    1x,
+          assets/images/icons/assistant@2x.png 2x,
+          assets/images/icons/assistant@3x.png 3x
+        "
+        alt=""
+      />
+      <div class="ms-3">
+        <img src="assets/gif/assistant-typing.gif" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <div
+    [ngStyle]="
+      isTextareaFocused ? { bottom: '0' } : { bottom: 'calc(env(safe-area-inset-bottom) + 52px)' }
+    "
+    class="position-fixed chat-background w-100 px-2 py-4 chatbox-input chat-component-input"
+  >
+    <app-chat-input
+      [aiTasks]="agentDetails?.agentPrompts || aiTasks"
+      (onStopStreaming)="stopStreaming()"
+      (onTextareaFocusChanged)="onTextareaFocusChange($event)"
+      (message)="onSendMessage($event)"
+      [isAssistantResponding]="isAssistantResponding"
+      [disabled]="thread?.isSystemThread ?? false"
+    ></app-chat-input>
+  </div>
+  <app-bottom-navigation *ngIf="!isTextareaFocused" activeTab="Chat"></app-bottom-navigation>
+</div>

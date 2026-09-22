@@ -1,0 +1,32 @@
+<div class="header-padding background-secondary min-height-100">
+  <app-header [title]="pageTitle" [recordsCount]="count" [showBackBtn]="true"></app-header>
+  <div
+    *ngIf="records && records.length == 0"
+    class="d-flex flex-column align-items-center justify-content-center p-4 no-records-container"
+  >
+    <img
+      class="mb-3"
+      srcset="
+        assets/images/icons/error-icon.png    1x,
+        assets/images/icons/error-icon@2x.png 2x,
+        assets/images/icons/error-icon@3x.png 3x
+      "
+      alt=""
+    />
+    <h3 class="large-bold content-secondary my-8">No data available</h3>
+    <button class="normal-bold primary-button px-7 py-3 ripple" (click)="back()">Back</button>
+  </div>
+  <div *ngIf="records && records.length > 0" class="p-4">
+    <ng-container *ngFor="let record of records">
+      <h4 class="micro-medium-caps m-0" *ngIf="dateToDisplay(record.date)">
+        {{ record.date | date : 'dd LLL, YYYY' }}
+      </h4>
+      <app-content-card [record]="record"></app-content-card>
+    </ng-container>
+    <div *ngIf="moreDataAvailable" class="d-flex align-items-center justify-content-center w-100">
+      <button (click)="loadMore()" class="background-brand primary-button ripple px-8 normal-bold">
+        Load More
+      </button>
+    </div>
+  </div>
+</div>

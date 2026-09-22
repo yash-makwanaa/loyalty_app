@@ -1,0 +1,50 @@
+{
+    "campaigns": [
+        {
+            "name": "Datalayer",
+            "about": "A new Layer 1 blockchain backed by GBV and others. Earn airdrop tokens by completing the quests",
+            "logo": "https://logos.casho.co/datalayer-logo-icon.svg",
+            "links": [
+                {"icon": "https://logos.casho.co/website-black-icon.svg", "url": "https://datalayer.xyz/"},
+                {"icon": "https://logos.casho.co/twitter-black-icon.svg", "url": "https://x.com/datalayerxyz"},
+                {"icon": "https://logos.casho.co/discord-black-icon.svg", "url": "https://discord.com/invite/VuBcbRTmxp"},
+                {"icon": "https://logos.casho.co/telegram-black-icon.svg", "url": "https://t.me/datalayerxyz"}
+            ],
+            "quests": [
+                {
+                    "platform": "twitter",
+                    "handle": "@datalayerxyz",
+                    "display_template": "${handle}`s quests on Twitter",
+                    "actions": [
+                        {"action_template": "twitter:follow", "points": 1000, "target_id": "1749444245880967168"},
+                        {"action_template": "twitter:like", "points": 1000, "target_id": "1807812013957189706"},
+                        {"action_template": "twitter:retweet", "points": 1000, "target_id": "1807812013957189706"}
+                    ]
+                }
+            ]
+        }
+    ],
+    "action_templates": [
+        {
+            "display_template": "Like ${handle}`s post on Twitter",
+            "icon": "https://logos.casho.co/twitter-like-icon.svg",
+            "action_text": "Like",
+            "completed_text": "Done",
+            "action": "twitter:like"
+        },
+        {
+            "display_template": "Retweet ${handle}`s post on Twitter",
+            "icon": "https://logos.casho.co/twitter-retweet-icon.svg",
+            "action_text": "Retweet",
+            "completed_text": "Done",
+            "action": "twitter:retweet"
+        },
+        {
+            "display_template": "Follow ${handle} on Twitter",
+            "icon": "https://logos.casho.co/twitter-follow-icon.svg",
+            "action_text": "Follow",
+            "completed_text": "Done",
+            "action": "twitter:follow"
+        }
+    ]
+}

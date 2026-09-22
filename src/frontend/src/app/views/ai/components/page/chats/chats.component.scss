@@ -1,0 +1,51 @@
+.chats-page-container {
+  min-height: 100%;
+}
+
+.menu-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dots {
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  user-select: none;
+}
+
+.thread-content {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80vw;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  min-width: 100px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.thread {
+  gap: 10px;
+}

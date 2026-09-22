@@ -1,0 +1,43 @@
+<div class="p-4">
+  <div class="order-wrapper br-3 p-3 mb-3" *ngFor="let item of history">
+    <div class="d-flex justify-content-between">
+      <div class="d-flex gap-3">
+        <img [src]="item.icon" alt="" class="logo" width="20" height="20" />
+        <div class="small-semi-bold">{{ item.title }}</div>
+      </div>
+      <div class="d-flex gap-3">
+        <div class="d-flex flex-column small-regular align-items-flex-end">
+          <p class="mb-0">
+            ${{ item.cur_price | formatValues }}
+          </p>
+          <p class="change">{{ item.percent_pnl | formatValues }}%</p>
+        </div>
+        <span class="dropdown-btn" (click)="toggleExpand()">
+          <img
+            src="assets/images/icons/down-chevron.svg"
+            alt=""
+            [ngClass]="{ rotated: expanded }"
+          />
+        </span>
+      </div>
+    </div>
+
+    <div class="card-footer" *ngIf="expanded">
+      <div class="small-regular w-100 mb-4">
+        ${{ item.initial_value | formatValues }} on
+        <span class="yes">{{ item.outcome }}</span>
+        to win ${{ item.size | formatValues }}
+      </div>
+      <div class="d-flex gap-3">
+        <div class="actions d-flex align-items-center btn">
+          <span class="small-semi-bold mr-50" (click)="navigateToMarket(getId(item.condition_id))"
+            >View</span
+          >
+        </div>
+        <div class="actions d-flex align-items-center btn" *ngIf="item.redeemable">
+          <span class="small-semi-bold mr-50" (click)="openBottomSheet(item)">Claim</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

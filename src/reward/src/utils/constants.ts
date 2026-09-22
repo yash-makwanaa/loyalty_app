@@ -1,0 +1,3 @@
+export enum CONSTANTS {
+  POINTS_TO_AMOUNT_FRACTION = 1000,
+}

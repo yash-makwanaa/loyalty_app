@@ -1,0 +1,105 @@
+<div 
+  class="animation-icon-container"
+  [class.playing]="isPlaying"
+  [class.hover]="isHovered"
+  (click)="onClick()"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  [title]="tooltip"
+>
+  <!-- Enhanced Background Glow -->
+  <div class="background-glow"></div>
+  
+  <!-- Main Icon Container -->
+  <div class="icon-wrapper">
+    <svg 
+      class="animation-icon" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Enhanced Magic Wand with gradient -->
+      <defs>
+        <linearGradient id="wandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#e0f2fe;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+          <feMerge> 
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Magic Wand with enhanced design -->
+      <g class="wand-group" filter="url(#glow)">
+        <path 
+          d="M7 4L9 6L7 8L5 6L7 4Z" 
+          fill="url(#wandGradient)"
+          class="wand-segment"
+        />
+        <path 
+          d="M9 6L11 8L9 10L7 8L9 6Z" 
+          fill="url(#wandGradient)"
+          class="wand-segment"
+        />
+        <path 
+          d="M11 8L13 10L11 12L9 10L11 8Z" 
+          fill="url(#wandGradient)"
+          class="wand-segment"
+        />
+        <path 
+          d="M13 10L15 12L13 14L11 12L13 10Z" 
+          fill="url(#wandGradient)"
+          class="wand-segment"
+        />
+        <path 
+          d="M15 12L17 14L15 16L13 14L15 12Z" 
+          fill="url(#wandGradient)"
+          class="wand-segment"
+        />
+        <path 
+          d="M17 14L19 16L17 18L15 16L17 14Z" 
+          fill="url(#wandGradient)"
+          class="wand-segment"
+        />
+        <path 
+          d="M19 16L21 18L19 20L17 18L19 16Z" 
+          fill="url(#wandGradient)"
+          class="wand-segment"
+        />
+      </g>
+      
+      <!-- Enhanced Sparkles with different shapes -->
+      <g class="sparkles-group">
+        <circle cx="6" cy="5" r="1" fill="#ffffff" class="sparkle sparkle-1"/>
+        <circle cx="8" cy="3" r="0.8" fill="#e0f2fe" class="sparkle sparkle-2"/>
+        <circle cx="10" cy="6" r="0.6" fill="#ffffff" class="sparkle sparkle-3"/>
+        <polygon points="12,4 12.5,5 12,6 11.5,5" fill="#e0f2fe" class="sparkle sparkle-4"/>
+        <polygon points="14,7 14.5,8 14,9 13.5,8" fill="#ffffff" class="sparkle sparkle-5"/>
+      </g>
+      
+      <!-- Magic Particles -->
+      <g class="particles-group">
+        <circle cx="5" cy="7" r="0.3" fill="#ffffff" class="particle particle-1"/>
+        <circle cx="7" cy="9" r="0.2" fill="#e0f2fe" class="particle particle-2"/>
+        <circle cx="9" cy="11" r="0.25" fill="#ffffff" class="particle particle-3"/>
+        <circle cx="11" cy="13" r="0.15" fill="#e0f2fe" class="particle particle-4"/>
+      </g>
+    </svg>
+  </div>
+  
+  <!-- Ripple Effect -->
+  <div class="ripple-effect" *ngIf="showRipple"></div>
+  
+  <!-- Loading Indicator -->
+  <div class="loading-ring" *ngIf="isPlaying">
+    <div class="loading-segment"></div>
+    <div class="loading-segment"></div>
+    <div class="loading-segment"></div>
+    <div class="loading-segment"></div>
+  </div>
+</div> 

@@ -1,0 +1,19 @@
+.tabs {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  background: #fff;
+}
+
+.tab {
+  padding: 8px 12px;
+  color: #7a7a7a;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+.tab.active {
+  color: #000;
+  border-bottom: 2px solid #007bff;
+  font-weight: 500;
+}

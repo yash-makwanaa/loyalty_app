@@ -1,0 +1,292 @@
+apiVersion: skaffold/v4beta2
+kind: Config
+metadata:
+  name: local-dev
+build:
+  local:
+    push: false
+  tagPolicy:
+    sha256: {}
+  artifacts:
+    - image: identity/django
+      context: src/identity
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "**/*.py"
+    - image: notification/nodejs
+      context: src/notification
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "src/**/*.ts"
+    - image: connecthub/django
+      context: src/connecthub
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "**/*.py"
+    # - image: gmail/nodejs
+    #   context: src/gmail
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    # - image: amazon/nodejs
+    #   context: src/amazon
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    - image: scheduler/nodejs
+      context: src/scheduler
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "src/**/*.ts"
+    # - image: flipkart/nodejs
+    #   context: src/flipkart
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    # - image: twitter/nodejs
+    #   context: src/twitter
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    # - image: discord/nodejs
+    #   context: src/discord
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    # - image: steam/nodejs
+    #   context: src/steam
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    # - image: reward/nodejs
+    #   context: src/reward
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    # - image: questhub/django
+    #   context: src/questhub
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "**/*.py"
+    # - image: netflix-worker/python
+    #   context: src/netflix/worker
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "**/*.py"
+    # - image: netflix-engine/nodejs
+    #   context: src/netflix/engine
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    # - image: takeout/nodejs
+    #   context: src/takeout
+    #   docker:
+    #     dockerfile: Dockerfile
+    #   sync:
+    #     manual:
+    #       - dest: .
+    #         src: "src/**/*.ts"
+    - image: web3/nodejs
+      context: src/web3
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "src/**/*.ts"
+    - image: taskhub/nodejs
+      context: src/taskhub
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "src/**/*.ts"
+    - image: livekit/python
+      context: src/livekit
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "**/*.py"
+    - image: insighthub/nodejs
+      context: src/insighthub
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "src/**/*.ts"
+    - image: perps/django
+      context: src/perps
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "**/*.py"
+    - image: polymarket/nodejs
+      context: src/polymarket
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "src/**/*.ts"
+    - image: social-trading/nodejs
+      context: src/social-trading
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - dest: .
+            src: "src/**/*.ts"
+
+deploy:
+  kubectl: {}
+manifests:
+  kustomize:
+    paths:
+      - ./k8s-v2/overlay/staging
+
+profiles:
+  - name: staging
+    build:
+      local:
+        push: true
+      tagPolicy:
+        gitCommit:
+          ignoreChanges: true
+          variant: AbbrevCommitSha
+      artifacts:
+        - image: identity
+          context: src/identity
+          docker:
+            dockerfile: Dockerfile
+        - image: notification
+          context: src/notification
+          docker:
+            dockerfile: Dockerfile
+        - image: connecthub
+          context: src/connecthub
+          docker:
+            dockerfile: Dockerfile
+        # - image: gmail
+        #   context: src/gmail
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: amazon
+        #   context: src/amazon
+        #   docker:
+        #     dockerfile: Dockerfile
+        - image: scheduler
+          context: src/scheduler
+          docker:
+            dockerfile: Dockerfile
+        # - image: flipkart
+        #   context: src/flipkart
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: twitter
+        #   context: src/twitter
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: discord
+        #   context: src/discord
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: steam
+        #   context: src/steam
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: reward
+        #   context: src/reward
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: questhub
+        #   context: src/questhub
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: netflix-worker
+        #   context: src/netflix/worker
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: netflix-engine
+        #   context: src/netflix/engine
+        #   docker:
+        #     dockerfile: Dockerfile
+        # - image: takeout
+        #   context: src/takeout
+        #   docker:
+        #     dockerfile: Dockerfile
+        - image: web3
+          context: src/web3
+          docker:
+            dockerfile: Dockerfile
+        - image: taskhub
+          context: src/taskhub
+          docker:
+            dockerfile: Dockerfile
+        - image: livekit
+          context: src/livekit
+          docker:
+            dockerfile: Dockerfile
+        - image: insighthub
+          context: src/insighthub
+          docker:
+            dockerfile: Dockerfile
+        - image: perps
+          context: src/perps
+          docker:
+            dockerfile: Dockerfile
+        - image: polymarket
+          context: src/polymarket
+          docker:
+            dockerfile: Dockerfile
+        - image: social-trading/nodejs
+          context: src/social-trading
+          docker:
+            dockerfile: Dockerfile

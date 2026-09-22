@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: insighthub-grpc-deployment
+  labels:
+    app: insighthub-grpc
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: insighthub-grpc
+  template:
+    metadata:
+      labels:
+        app: insighthub-grpc
+    spec:
+      initContainers:
+        - name: insighthub-grpc-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+
+          envFrom:
+            - configMapRef:
+                name: insighthub-config
+      containers:
+        - name: insighthub-grpc
+          image: insighthub/nodejs
+          command: ["npm", "run", "grpc:dev"]
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 3141 # port exposed by the container
+          envFrom:
+            - configMapRef:
+                name: insighthub-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: OPENAI_API_KEY
+            - name: TWITTER_BEARER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: TWITTER_BEARER_TOKEN
+            - name: PLAYAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: PLAYAI_API_KEY
+            - name: PLAYAI_USER_ID
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: PLAYAI_USER_ID
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: insighthub-grpc-service
+spec:
+  selector:
+    app: insighthub-grpc
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3141 # port exposed by the service
+      targetPort: 3141 # port exposed by the container
+  type: ClusterIP # type of the service

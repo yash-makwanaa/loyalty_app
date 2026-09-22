@@ -1,0 +1,147 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Casho Swagger",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/api"
+    }
+  ],
+  "tags": [
+    {
+      "name": "REWARD",
+      "description": "All api endpoints related to the reward service data"
+    }
+  ],
+  "paths": {
+    "/reward/":{
+      "get":{
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "get the total reward points for the user",
+        "operationId": "total reward points",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/reward-schema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reward/{platform}/":{
+      "get":{
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "get the total reward points of specific platform for the user",
+        "operationId": "total reward points for platform",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "parameters":[
+          {
+            "name": "platform",
+            "in": "path",
+            "description": "The platform for which rewards are to be fetched",
+            "required":true,
+            "schema": {
+              "type": "string"
+            }
+          }
+          ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/reward-schema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/daily-reward/":{
+      "post":{
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "reward user for daily login",
+        "operationId": "daily login reward",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/daily-schema"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "reward-schema": {
+        "type": "object",
+        "properties": {
+          "points":{
+            "type":"object",
+            "properties":{
+              "value":{
+                "type":"integer"
+              },
+              "decimals":{
+                "type":"integer"
+              }
+            }
+          }
+        }
+      },
+      "daily-schema": {
+        "type": "object",
+        "properties": {
+          "user_id":{
+            "type":"integer"
+          },
+          "total_rewards":{
+            "type":"integer"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+        "BearerAuth": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+  }
+}

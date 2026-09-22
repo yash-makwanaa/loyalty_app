@@ -1,0 +1,467 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Casho Swagger",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/api"
+    }
+  ],
+  "tags": [
+    {
+      "name": "FLIPKART",
+      "description": "All api endpoints related to the flipkart data connection"
+    }
+  ],
+  "paths": {
+    "/flipkart/connect": {
+      "get": {
+        "tags": [
+          "flipkart"
+        ],
+        "summary": "Gets the account url for flipkart ",
+        "operationId": "get account url",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connect-response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flipkart/deactivate-account":{
+      "post":{
+        "tags": [
+          "flipkart"
+        ],
+        "summary": "deactivate the account for flipkart",
+        "operationId": "flipkart account deactivate",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deactivate-account-response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flipkart/view": {
+      "get": {
+        "tags": [
+          "flipkart"
+        ],
+        "summary": "Gets the flipkart data",
+        "description": "get all the data from all the connected account ",
+        "operationId": "get platform view data",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/view"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+     "/flipkart/records": {
+      "get": {
+        "tags": [
+          "flipkart"
+        ],
+        "summary": "Gets flipkart orders history",
+        "description": "get all the orders for connected account ",
+        "operationId": "get flipkart orders data",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "parameters":[
+          {
+             "name": "limit",
+             "in": "query",
+             "description": "the platform for which orders is needed",
+             "required": true,
+             "schema": {
+               "type": "number"
+             }
+          },
+          {
+             "name": "offset",
+             "in": "query",
+             "description": "the platform for which orders is needed",
+             "required": true,
+             "schema": {
+               "type": "number"
+             }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/records"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+     "/flipkart/identity":{
+      "post":{
+        "tags": [
+          "flipkart"
+        ],
+        "summary": "to process the account page data",
+        "operationId": "flipkart account creation",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/identity-body"
+            }
+          }
+        }
+      },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connect-response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+     "/flipkart/order":{
+      "post":{
+        "tags": [
+          "flipkart"
+        ],
+        "summary": "to process the orders for the flipkart account",
+        "operationId": "flipkart orders processing",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "parameters":[
+          {
+             "name": "identifier",
+             "in": "query",
+             "description": "the account identifier",
+             "required": true,
+             "schema": {
+               "type": "string"
+             }
+          }
+        ],
+        "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/order-body"
+            }
+          }
+        }
+      },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/message"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "connect-response": {
+        "type": "object",
+        "properties": {
+          "connect_url": {
+            "type": "string"
+          },
+          "action_js": {
+            "type": "string"
+          },
+          "max_action_count": {
+            "type": "number"
+          },
+          "user_agent": {
+            "type": "string"
+          },
+          "res_endpoint": {
+            "type": "string"
+          },
+          "scraper": {
+            "type": "object",
+            "properties":{
+              "res_endpoint": {
+                "type": "string"
+              },
+              "sracpe_js":{
+                "type":"string"
+              }
+            }
+          },
+          "interceptor":{
+            "type":"array",
+            "items":{
+              "type":"object",
+              "properties":{
+                "http_method":{
+                  "type":"string"
+                },
+                "cookie_for":{
+                  "type":"string"
+                },
+                "api":{
+                  "type":"string"
+                },
+                "attributes_to_capture":{
+                  "type":"array",
+                  "items":{
+                    "type":"object",
+                    "properties":{
+                      "attribute":{
+                        "type":"string"
+                      },
+                      "response_key":{
+                        "type":"string"
+                      }
+                    }
+                  }
+                },
+                "res_endpoint":{
+                  "type":"string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "message": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "ok"
+          }
+        }
+      },
+      "identity-body": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string"
+          }
+        }
+      },
+      "order-body": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "endOfScrape":{
+            "type":"boolean"
+          }
+        }
+      },
+       "deactivate-account-response": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "user_id": {
+              "type": "string"
+            },
+            "user_email": {
+              "type": "string"
+            },
+            "name":{
+              "type":"string"
+            },
+            "phone_number":{
+              "type":"string"
+            },
+            "is_active": {
+              "type": "boolean"
+            },
+            "last_session_sync": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "pending_job_count": {
+              "type": "integer"
+            },
+            "last_session_order_id":{
+              "type":"string"
+            }
+          }
+        },
+       "view": {
+        "type": "object",
+        "properties": {
+          "points": {
+            "type": "object",
+            "properties":{
+              "value":{
+                "type":"number"
+              },
+              "decimals":{
+                "type":"number"
+              }
+            }
+          },
+          "accounts":{
+            "type":"object",
+            "properties":{
+              "connected_accounts":{
+                "type":"array",
+                "items":{
+                  "type": "object",
+                  "properties": {
+                    "identifier": {
+                      "type": "string"
+                    },
+                    "last_sync": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "is_active": {
+                      "type": "boolean"
+                    },
+                    "pending_job_count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "max_accounts":{
+                "type":"number"
+              }
+            }
+          },
+          "timer":{
+            "type":"object",
+            "properties":{
+              "last_sync":{
+                "type":"string",
+                "format":"date-time"
+              },
+              "next_sync":{
+                "type":"string",
+                "format":"date-time"
+              }
+            }
+          },
+          "history":{
+            "type":"object",
+            "properties":{
+              "has_pending_jobs":{
+                "type":"boolean"
+              },
+              "result":{
+                "type":"array",
+                "items":{
+                  "type":"object",
+                  "properties":{
+                    "title":{
+                      "type":"string" 
+                    },
+                    "subtitle":{
+                      "type":"string"
+                    },
+                    "date":{
+                      "type":"string"
+                    },
+                    "weight":{
+                      "type":"string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "records":{
+        "type":"array",
+        "items":{
+          "type":"object",
+          "properties":{
+            "title":{
+              "type":"string" 
+            },
+            "subtitle":{
+              "type":"string"
+            },
+            "date":{
+              "type":"string"
+            },
+            "weight":{
+              "type":"string"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+        "BearerAuth": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+  }
+}

@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: polymarket-grpc-deployment
+  labels:
+    app: polymarket-grpc
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: polymarket-grpc
+  template:
+    metadata:
+      labels:
+        app: polymarket-grpc
+    spec:
+      initContainers:
+        - name: polymarket-grpc-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 2;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+
+          envFrom:
+            - configMapRef:
+                name: polymarket-config
+      containers:
+        - name: polymarket-grpc
+          image: polymarket/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 3151 # port exposed by the container
+          command: ["npm", "run", "grpc:dev"]
+          envFrom:
+            - configMapRef:
+                name: polymarket-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: polymarket-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: OPENAI_API_KEY
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+            - name: ALCHEMY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ALCHEMY_API_KEY
+            - name: ENCRYPT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ENCRYPT_KEY
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: polymarket-grpc-service
+spec:
+  selector:
+    app: polymarket-grpc
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3151 # port exposed by the service
+      targetPort: 3151 # port exposed by the container
+  type: ClusterIP # type of the service

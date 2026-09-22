@@ -1,0 +1,16 @@
+<div class="d-flex flex-column justify-content-center ms-3 chat-message-info py-2 pe-2">
+  <markdown>{{ message }}</markdown>
+  <div class="position-relative">
+    <img
+      *ngIf="showCopyIcon"
+      (click)="onCopyClick()"
+      class="copy-message-icon mt-4 ripple"
+      srcset="
+        assets/images/icons/copy-1.png    1x,
+        assets/images/icons/copy-1@2x.png 2x,
+        assets/images/icons/copy-1@3x.png 3x
+      "
+      alt=""
+    />
+  </div>
+</div>

@@ -1,0 +1,200 @@
+syntax = "proto3";
+
+package perps;
+
+service HyperliquidDex {
+    rpc openSpotOrder (OpenSpotOrderRequest) returns (OpenSpotOrderResponse) {}
+    rpc openPerpOrder (OpenPerpOrderRequest) returns (OpenPerpOrderResponse) {}
+    rpc getOrderStatus (GetOrderStatusRequest) returns (GetOrderStatusResponse) {}    
+    rpc cancelOrder (CancelOrderRequest) returns (CancelOrderResponse) {}    
+    rpc getUserPortfolio (GetUserPortfolioRequest) returns (GetUserPortfolioResponse) {}    
+    rpc getOpenOrders (GetOpenOrdersRequest) returns (GetOpenOrdersResponse) {}    
+    rpc getOrderHistory (GetOrderHistoryRequest) returns (GetOrderHistoryResponse) {}    
+    rpc transferSpotToPerp (TransferSpotToPerpRequest) returns (TransferSpotToPerpResponse) {}    
+    rpc transferPerpToSpot (TransferPerpToSpotRequest) returns (TransferPerpToSpotResponse) {}    
+}
+
+message OpenSpotOrderRequest {
+  string buy_token = 1; 
+  bool is_buy = 2;
+  double size = 3;
+  double limit_price = 4;
+  string user_id =5;
+}
+
+message OpenSpotOrderResponse{
+  bool success = 1;
+  string error = 2;
+  Order result = 3;
+  OpenSpotOrderRequest args = 4;
+}
+
+message Order{
+  int64 order_id = 1;
+  string status = 2;
+  string size = 3;
+  string avg_filled_price = 4;
+}
+
+message OpenPerpOrderRequest {
+  string buy_token = 1; 
+  bool is_buy = 2;
+  double size = 3;
+  double limit_price = 4;
+  int32 leverage = 5;
+  string user_id = 6;
+}
+
+message OpenPerpOrderResponse{
+  bool success = 1;
+  string error = 2;
+  Order result = 3;
+  OpenPerpOrderRequest args = 4;
+}
+
+message GetOrderStatusRequest {
+    int32 order_id = 1;
+    string user_id = 2;
+}
+
+message GetOrderStatusResponse{
+  bool success = 1;
+  string error = 2;
+  OrderStatus result = 3;
+  GetOrderStatusRequest args = 4;
+}
+
+message OrderStatus {
+    int64 order_id = 1;
+    string coin = 2;
+    string side = 3;
+    string price = 4;
+    string size = 5;
+    string original_size = 6;
+    string type = 7;
+    bool reduce_only = 8;
+    string status = 9;
+    int64 timestamp = 10;
+}
+
+message CancelOrderRequest {
+  string buy_token = 1;
+  int64 order_id = 2;
+  string user_id = 3;
+}
+
+message CancelOrderResponse {
+  bool success = 1;
+  string error = 2;
+  string result = 3;
+  CancelOrderRequest args = 4;
+}
+
+message GetUserPortfolioRequest {
+    string user_id = 1;
+}
+
+message GetUserPortfolioResponse {
+  bool success = 1;
+  string error = 2;
+  Portfolio result = 3;
+  GetUserPortfolioRequest args = 4;
+}
+message Portfolio {
+  repeated Spot spots = 1;
+  PerpData perps = 2;
+}
+message Spot {
+  string coin = 1;
+  double total = 2;
+  double hold = 3;
+  double entry_notional = 4;
+}
+message MarginSummary{
+  string accountValue = 1;
+  string totalMarginUsed = 2;
+  string totalNtlPos = 3;
+  string totalRawUsd = 4;
+} 
+
+message Position{
+  string coin = 1;
+  string side = 2;
+  double size = 3;
+  double entry_price = 4;
+  double position_value = 5;
+  string leverage = 6;
+  double liquidation_price = 7;
+  double margin_used = 8;
+  double unrealized_pnl = 9;
+  double return_on_equity = 10;
+  double cumulative_funding = 11;
+}
+message PerpData {
+  repeated Position positions = 1;
+  MarginSummary marginSummary = 2;
+}
+
+message GetOpenOrdersRequest {
+    string user_id = 1;
+}
+message OpenOrders{
+  int64 order_id = 1;
+  string coin = 2;
+  string side = 3;
+  double size = 4;
+  double limit_price = 5;
+  int64 timestamp = 6;            
+}
+
+message GetOpenOrdersResponse {
+  bool success = 1;
+  string error = 2;
+  repeated OpenOrders result = 3;
+  GetOpenOrdersRequest args = 4;
+}
+
+message GetOrderHistoryRequest {
+  string user_id = 1;
+}
+
+message GetOrderHistoryResponse{
+  bool success = 1;
+  string error = 2;
+  repeated OrderHistory result = 3;
+  GetOrderHistoryRequest args = 4;
+}
+message OrderHistory{
+  int64 order_id = 1;
+  string coin = 2;
+  string side = 3;
+  double size = 4;
+  double limit_price = 5;
+  string order_type = 6;
+  string trigger_condition= 7;
+  double trigger_price = 8;
+  string status = 9;
+  int64 timestamp = 10;
+}
+
+message TransferSpotToPerpRequest{
+  double amount = 1;
+  string user_id = 2;
+}
+message TransferSpotToPerpResponse{
+  bool success = 1;
+  string error = 2;
+  string result = 3;
+  TransferSpotToPerpRequest args = 4;
+}
+
+message TransferPerpToSpotRequest{
+  double amount = 1;
+  string user_id = 2;
+}
+message TransferPerpToSpotResponse{
+  bool success = 1;
+  string error = 2;
+  string result = 3;
+  TransferPerpToSpotRequest args = 4;
+}

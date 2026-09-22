@@ -1,0 +1,130 @@
+<div class="market-search-page">
+  <app-header
+    [showBackBtn]="true"
+    [showCenterTitle]="true"
+    [centerTitle]="'Markets'"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+
+  <!-- Search Header -->
+  <div class="search-header">
+    <div class="search-info">
+      <span class="search-title">Markets for "{{ searchQuery }}"</span>
+      <span class="search-count" *ngIf="totalResults > 0">{{ totalResults }} results</span>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Searching markets...</p>
+  </div>
+
+  <!-- Results Container -->
+  <div class="results-container" *ngIf="!isLoading">
+    <!-- Events Section -->
+    <div class="events-section" *ngIf="events.length > 0">
+      <h3 class="section-title">Events</h3>
+      <div
+        *ngFor="let event of events"
+        class="event-card"
+        (click)="navigateToEvent(event)"
+      >
+        <div class="event-header">
+          <div class="event-info">
+            <img *ngIf="event.image || event.icon" [src]="event.image || event.icon" alt="icon" class="event-icon" />
+            <div class="event-details">
+              <h4 class="event-title">{{ event.title }}</h4>
+              <p class="event-subtitle" *ngIf="event.subtitle">{{ event.subtitle }}</p>
+            </div>
+          </div>
+          <div class="event-stats">
+            <app-progress-bar
+              *ngIf="event.markets.length === 1"
+              [value]="getPriceValue(event)"
+              [radius]="50"
+              [stroke]="8"
+              [color]="getProgressBarColor(getPriceValue(event))"
+              background="#e5e5e5"
+              class="ms-2"
+            ></app-progress-bar>
+            <span class="event-volume" *ngIf="hasMarkets(event) && event.markets.length > 1">
+              ${{ getEventVolume(event) | formatValues }} Vol
+            </span>
+          </div>
+        </div>
+
+        <!-- Markets in Event -->
+        <div class="markets-section" *ngIf="hasMarkets(event)">
+          <div
+            *ngFor="let market of getTopMarkets(event.markets)"
+            class="market-item"
+            (click)="navigateToMarket(market); $event.stopPropagation()"
+          >
+            <div class="market-question">{{ market.question }}</div>
+            <div class="market-outcomes">
+              <div
+                *ngFor="let outcome of getOutcomeData(market); let i = index"
+                class="outcome-item"
+                [ngClass]="{ 'outcome-yes': i === 0, 'outcome-no': i === 1 }"
+              >
+                <span class="outcome-price">{{ outcome.price }}</span>
+                <span class="outcome-label">{{ outcome.label }}</span>
+              </div>
+            </div>
+            <div class="market-volume" *ngIf="getMarketVolume(market) > 0">
+              ${{ getMarketVolume(market) | formatValues }} Vol
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direct Markets Section -->
+    <div class="markets-section" *ngIf="markets.length > 0">
+      <h3 class="section-title">Markets</h3>
+      <div
+        *ngFor="let market of markets"
+        class="market-card"
+        (click)="navigateToMarket(market)"
+      >
+        <div class="market-header">
+          <div class="market-question">{{ market.question }}</div>
+          <div class="market-price">
+            {{ getOutcomeData(market)[0].price || 'N/A' }}
+          </div>
+        </div>
+        
+        <div class="market-outcomes">
+          <div
+            *ngFor="let outcome of getOutcomeData(market); let i = index"
+            class="outcome-item"
+            [ngClass]="{ 'outcome-yes': i === 0, 'outcome-no': i === 1 }"
+          >
+            <span class="outcome-price">{{ outcome.price }}</span>
+            <span class="outcome-label">{{ outcome.label }}</span>
+          </div>
+        </div>
+        
+        <div class="market-stats">
+          <span class="market-volume" *ngIf="getMarketVolume(market) > 0">
+            ${{ getMarketVolume(market) | formatValues }} Vol
+          </span>
+          <span class="market-liquidity" *ngIf="market.liquidityNum">
+            ${{ market.liquidityNum | formatValues }} Liq
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Results -->
+    <div class="no-results" *ngIf="events.length === 0 && markets.length === 0">
+      <div class="no-results-icon">
+        <img src="assets/images/icons/alpha-signals.svg" alt="No results" />
+      </div>
+      <h3 class="no-results-title">No Markets Found</h3>
+      <p class="no-results-subtitle">No markets found for "{{ searchQuery }}"</p>
+    </div>
+  </div>
+</div>

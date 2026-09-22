@@ -1,0 +1,60 @@
+.gift-card-outer {
+  width: 136px;
+  height: 126px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.border-effect {
+  width: 144px;
+  height: 134px;
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  z-index: 0;
+  border-radius: 18px;
+  top: -4px;
+  left: -4px;
+}
+
+.gift-card-inner {
+  z-index: 1;
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+}
+
+.voucher-icon {
+  background: #fff;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+}
+
+.gift-card-container {
+  flex-wrap: wrap;
+  border-radius: 18px;
+  background: rgb(255, 255, 255, 0.2);
+  column-gap: 10px;
+  row-gap: 10px;
+  width: 298px;
+}
+
+.redeem-btn-container {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.redeem-btn {
+  border-radius: 8px;
+  background: #fff;
+  border: none;
+  height: 48px;
+  width: 100%;
+}
+
+.redeem-btn:disabled {
+  color: #a3a3a3 !important;
+  background: #fff !important;
+}

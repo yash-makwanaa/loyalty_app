@@ -1,0 +1,76 @@
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  background-color: #ccc;
+  opacity: 0.8;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+
+.dropdown-icon {
+  transition: transform 0.3s ease;
+}
+
+.action-input {
+  background-color: #eaeaf3;
+  border-radius: 12px;
+  flex: 1;
+  width: 100%;
+  height: auto !important;
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.select-tool-btn {
+  border: 1px solid #ccc;
+}
+
+.tool-item {
+  border: 1px solid #737373;
+}
+
+.tools-list button {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  background: #e1e1e1;
+  border-radius: 4px;
+}
+
+.selected-tool textarea {
+  height: 60px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.textarea-field {
+  border: 1px solid #c2c2c2;
+}
+
+.add-btn {
+  border: 1px solid #c2c2c2;
+  width: fit-content;
+}
+
+.select-tool-btn {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.new-agent {
+  background-color: #f8f7f5;
+}

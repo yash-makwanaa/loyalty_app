@@ -1,0 +1,122 @@
+<app-header
+  [showBackBtn]="false"
+  [showRightIcon1]="true"
+  [showRightIcon2]="true"
+  (onRightIcon2Clicked)="openProfile()"
+></app-header>
+
+<div class="activity-container">
+  <!-- Filter Tabs -->
+  <div class="filter-tabs d-flex gap-4 px-4 py-2">
+    <div
+      class="filter-tab normal-regular"
+      [class.active]="selectedGroupId() === null"
+      (click)="selectGroup(null)"
+    >
+      All
+    </div>
+    <div
+      *ngFor="let group of groups()"
+      class="filter-tab normal-regular"
+      [class.active]="selectedGroupId() === group.id"
+      (click)="selectGroup(group)"
+    >
+      {{ group.name }}
+    </div>
+  </div>
+
+  <!-- Category Filters -->
+  <div class="category-filters px-4 py-2">
+    <div class="category-filters-scroll">
+      <div
+        *ngFor="let category of categoryFilters"
+        class="category-filter"
+        [class.active]="(category === 'All' && selectedLabel() === null) || selectedLabel() === category"
+        (click)="selectLabel(category)"
+      >
+        {{ category }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Activities List -->
+  <div class="activities-list px-4">
+    <div *ngIf="isLoading()" class="loading-container">
+      <p>Loading activities...</p>
+    </div>
+
+    <div *ngIf="errorMessage()" class="error-message">
+      <span>{{ errorMessage() }}</span>
+    </div>
+
+    <div *ngIf="!isLoading() && enrichedActivities().length === 0" class="no-activities">
+      <p>No activities found</p>
+    </div>
+
+    <div *ngFor="let activity of enrichedActivities()" class="activity-card" (click)="navigateToMarket(activity)">
+      <!-- User Name and Time -->
+      <div class="activity-header">
+        <div class="activity-user">
+          <div class="user-avatar">
+            <span class="avatar-initial">{{ (activity.userFirstName || activity.userId.slice(0, 1)).toUpperCase() }}</span>
+          </div>
+          <div class="user-info">
+            <span class="user-name">{{ activity.userFirstName || ('User ' + activity.userId.slice(0, 8)) }}</span>
+            <span class="activity-time">{{ formatDate(activity.createdAt) }}</span>
+          </div>
+        </div>
+        <div class="activity-action-badge" [class.buy]="activity.action === 'buy'" [class.sell]="activity.action === 'sell'">
+          {{ activity.action?.toUpperCase() || activity.activityType | titlecase }}
+        </div>
+      </div>
+
+      <!-- Market Question -->
+      <div class="activity-market" *ngIf="activity.market || activity.metadata?.marketTitle || activity.marketId">
+        <div class="market-question" *ngIf="activity.market?.question || activity.metadata?.marketTitle">
+          <span class="question-text">
+            {{ activity.market?.question || activity.metadata?.marketTitle }}
+          </span>
+        </div>
+        
+        <!-- Prediction and Price -->
+        <div class="market-prediction" *ngIf="getPredictionOutcome(activity) && getPredictionOutcome(activity) !== 'Unknown'">
+          <span class="prediction-outcome">
+            {{ getPredictionOutcome(activity) }}
+          </span>
+          <span class="prediction-price" *ngIf="getPredictionPrice(activity) && getPredictionPrice(activity) !== '0.0'">
+            ({{ getPredictionPrice(activity) }}¢)
+          </span>
+        </div>
+
+        <!-- Value and Shares -->
+        <div class="market-stats">
+          <div class="stat-value" *ngIf="calculateValue(activity) && calculateValue(activity) !== '0.00'">
+            <span class="stat-icon">🐬</span>
+            <span class="stat-amount">${{ calculateValue(activity) }}</span>
+          </div>
+          <div class="stat-shares" *ngIf="activity.amount">
+            {{ activity.amount || 0 }} shares
+          </div>
+        </div>
+      </div>
+
+      <!-- Fallback: Show basic info if market data not available -->
+      <div class="activity-details" *ngIf="!activity.market && !activity.metadata?.marketTitle && (activity.marketId || activity.tokenId || activity.action)">
+        <div class="market-info">
+          <span class="market-label">Market:</span>
+          <span class="market-value">{{ (activity.marketId || activity.tokenId || 'Unknown').slice(0, 20) }}...</span>
+        </div>
+        <div class="action-info" *ngIf="activity.action">
+          <span class="action-label">Action:</span>
+          <span class="action-value">{{ activity.action }}</span>
+        </div>
+        <div class="amount-info" *ngIf="activity.amount">
+          <span class="amount-label">Amount:</span>
+          <span class="amount-value">{{ activity.amount }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-bottom-navigation activeTab="Activity"></app-bottom-navigation>

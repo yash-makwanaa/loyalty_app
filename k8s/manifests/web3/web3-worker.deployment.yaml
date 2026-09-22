@@ -1,0 +1,105 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web3-worker-deployment
+  labels:
+    app: web3-worker
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: web3-worker
+  template:
+    metadata:
+      labels:
+        app: web3-worker
+    spec:
+      initContainers:
+        - name: web3-worker-wait-for-redis
+          image: playcent/rediscli:v1
+          command: [
+              "/bin/bash",
+              "-c",
+              "until rdcli
+              -h $REDIS_HOST
+              -p $REDIS_PORT
+              ping | grep PONG;
+              do
+              echo 'Waiting for Redis';
+              sleep 5;
+              done;
+              echo 'Redis is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: web3-config
+            - configMapRef:
+                name: common-config
+        - name: web3-worker-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: web3-config
+      containers:
+        - name: web3-worker
+          image: web3/nodejs
+          resources:
+            limits:
+              cpu: 750m
+              memory: 1024Mi
+            requests:
+              cpu: 500m
+              memory: 512Mi
+          command: ["npm", "run", "worker:dev"]
+          envFrom:
+            - configMapRef:
+                name: web3-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: OPENAI_API_KEY
+            - name: ABLY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ABLY_API_KEY
+            - name: BIRDEYE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: BIRDEYE_API_KEY
+            - name: COIN_GECKO_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: COIN_GECKO_API_KEY
+            - name: ENCRYPT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ENCRYPT_KEY

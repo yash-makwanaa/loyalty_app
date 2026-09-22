@@ -1,0 +1,86 @@
+<div
+  class="position-relative ripple featured-card-container"
+  [ngClass]="!platform?.is_active ? 'featured-card-disabled' : ''"
+  (click)="cardClicked()"
+>
+  <div
+    *ngIf="loading"
+    class="d-flex align-items-center justify-content-center featured-loader-container"
+  >
+    <img class="img-30" src="assets/gif/loader.gif" alt="" />
+  </div>
+  <img [hidden]="loading" (load)="onLoad()" class="w-100" [src]="featuredIcon" alt="" />
+  <div
+    *ngIf="platform?.connection_state?.key?.toLowerCase() !== 'action'"
+    class="position-absolute w-100 platform-details-wrapper"
+  >
+    <div
+      class="d-flex w-100 justify-content-between align-items-center pb-2 pt-4 px-4 content-white"
+    >
+      <div>
+        <h3 class="large-bold m-0 pb-1">{{ platform?.display_name }}</h3>
+        <p class="normal-regular m-0 platform-desc">
+          {{ platform?.description }}
+        </p>
+      </div>
+
+      <button
+        *ngIf="platform?.connection_state?.key?.toLowerCase() === 'default'"
+        class="primary-button small-bold py-2 px-4 platform-state-name"
+      >
+        {{ platform?.connection_state?.value }}
+      </button>
+
+      <button
+        *ngIf="platform?.connection_state?.key?.toLowerCase() === 'view'"
+        class="primary-button small-bold py-2 px-4 platform-state-name"
+      >
+        {{ platform?.connection_state?.value }}
+      </button>
+      <button
+        *ngIf="platform?.connection_state?.key?.toLowerCase() === 'in_process'"
+        class="primary-button small-bold py-2 px-4 platform-state-name"
+      >
+        {{ platform?.connection_state?.value }}
+      </button>
+    </div>
+    <div class="d-flex align-items-center px-4 py-1">
+      <img
+        class="img-17"
+        srcset="
+          assets/images/icons/casho.png    1x,
+          assets/images/icons/casho@2x.png 2x,
+          assets/images/icons/casho@3x.png 3x
+        "
+        alt=""
+      />
+      <span class="mx-1 tiny-bold text-transform-none content-warning"
+        >{{ platform?.bonus_points }} pts,
+      </span>
+      <span class="content-tertiary tiny-regular">connection bonus&nbsp;&nbsp;</span>
+      <span class="content-tertiary tiny-regular" *ngIf="platform?.active_bonus !== undefined">
+        |&nbsp;&nbsp; {{ platform?.active_bonus }} pts/day</span
+      >
+    </div>
+  </div>
+  <div
+    *ngIf="platform?.connection_state?.key?.toLowerCase() === 'action'"
+    class="position-absolute text-center w-100 connection-state-action"
+  >
+    <h3 class="large-bold m-0 mb-8 pb-1">{{ platform?.display_name | titlecase }} Receipts</h3>
+    <button
+      (click)="viewDataClicked()"
+      class="d-flex align-items-center ripple justify-content-center background-warning small-bold py-2 px-4 view-data-btn"
+    >
+      <img
+        class="me-2 img-24"
+        srcset="
+          assets/images/icons/material-symbols_add-alert.png    1x,
+          assets/images/icons/material-symbols_add-alert@2x.png 2x,
+          assets/images/icons/material-symbols_add-alert@3x.png 3x
+        "
+        alt=""
+      />Attention Required
+    </button>
+  </div>
+</div>

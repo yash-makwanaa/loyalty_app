@@ -1,0 +1,33 @@
+.section-title {
+  font-size: 16px;
+}
+
+.task-container {
+  gap: 24px;
+}
+.tabs {
+  overflow: scroll;
+  gap: 24px;
+  min-width: max-content;
+}
+.active-tab {
+  background-color: gray;
+  color: #fff;
+  border-radius: 16px;
+}
+.tab {
+  font-size: 14px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tabs-container {
+  width: 100vw;
+}
+
+.no-task-message {
+  font-size: 16px;
+  height: 70vh;
+  color: #737373;
+}

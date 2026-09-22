@@ -1,0 +1,27 @@
+<div class="text-center pt-8">
+  <div class="pt-8">
+    <img
+      class="mb-3"
+      srcset="
+        assets/images/notification.png    1x,
+        assets/images/notification@2x.png 2x,
+        assets/images/notification@3x.png 3x
+      "
+      alt=""
+    />
+
+    <h2 class="big-bold my-5">We hate spammy notification too</h2>
+    <p class="normal-regular content-secondary">
+      We respect your privacy—no spam, <br />only important updates.
+    </p>
+  </div>
+
+  <div class="d-flex flex-column button-container p-4">
+    <button (click)="allowNotifications()" class="normal-bold primary-button ripple">
+      Allow Notification
+    </button>
+    <a (click)="goToHome()" class="pt-5 small-regular content-secondary text-decoration-none ripple"
+      >Maybe later</a
+    >
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<app-header
+  [showBackBtn]="true"
+  [showCenterIcon]="true"
+  [bkgClass]="'background-primary'"
+></app-header>
+<div class="header-padding px-4">
+  <h2 *ngIf="!isError" class="mt-6 large-bold title">Verify OTP</h2>
+  <h2 *ngIf="isError" class="mt-6 large-bold title content-negative">Incorrect OTP</h2>
+  <div class="text-center">
+    <div class="mb-5" [ngClass]="{ 'otp-error': isError }">
+      <ng-otp-input
+        (onInputChange)="onOtpChange($event)"
+        name="OTP"
+        [config]="{
+          disableAutoFocus: true,
+          length: 6,
+          allowNumbersOnly: true,
+          inputClass: 'otp-input-field',
+          containerClass: isError ? 'otp-error' : ''
+        }"
+      ></ng-otp-input>
+    </div>
+    <div *ngIf="resendTimer > 0; else elseContent">
+      <p class="small-semi-bold content-secondary">
+        OTP has been sent to
+        <span class="content-brand ripple" (click)="back()"
+          >{{ country.dial_code }} {{ phoneNumber }}</span
+        >
+      </p>
+      <p class="small-semi-bold content-secondary">
+        Resend OTP in
+        <span class="content-brand">00:{{ resendTimer | number : '2.0-0' }} seconds</span>
+      </p>
+    </div>
+    <ng-template #elseContent>
+      <p class="small-semi-bold content-secondary">
+        OTP sent to {{ country.dial_code }} {{ phoneNumber }}
+      </p>
+      <a (click)="resendOTP()" class="small-semi-bold content-brand ripple">Resend OTP</a>
+    </ng-template>
+  </div>
+  <div class="background-primary px-4 py-6 button-container">
+    <button
+      [disabled]="!otp || clicked"
+      (click)="verifyOTP()"
+      class="normal-bold ripple primary-button w-100"
+    >
+      Continue
+    </button>
+  </div>
+</div>

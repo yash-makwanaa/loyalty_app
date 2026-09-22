@@ -1,0 +1,30 @@
+<div class="order-wrapper mb-3 br-2">
+  <div class="d-flex justify-content-between px-2 py-3 align-items-center">
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">Coin</p>
+      <p class="tiny-regular">{{ order.coin }} <span *ngIf="order.kind">({{ order.kind }})</span></p>
+    </div>
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">USDC Value</p>
+      <p class="tiny-regular">{{ order.usdcValue != null ? ('$' + (order.usdcValue | number:'1.2-2')) : '--' }}</p>
+    </div>
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">Total Balance</p>
+      <p class="tiny-regular">{{ order.total }}</p>
+    </div>
+    <span class="dropdown-btn" (click)="toggleExpand()">
+      <img src="assets/images/icons/down-chevron.svg" alt="" [ngClass]="{ rotated: expanded }" />
+    </span>
+  </div>
+
+  @if (expanded) {
+  <div class="expanded-card">
+    <div class="d-flex justify-content-between px-2 py-3 align-items-center">
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Hold</p>
+        <p class="tiny-regular">{{ order.hold }}</p>
+      </div>
+    </div>
+  </div>
+  }
+</div>

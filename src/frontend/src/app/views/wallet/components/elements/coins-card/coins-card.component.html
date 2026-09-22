@@ -1,0 +1,22 @@
+<div class="p-4 mb-4 coins-card-container">
+  <h3 class="normal-semi-bold m-0 d-flex align-items-center justify-content-between">
+    Total Balance
+  </h3>
+  <p class="big-bold mb-1">
+    <img
+      class="me-1 img-26"
+      srcset="
+        assets/images/icons/casho.png    1x,
+        assets/images/icons/casho@2x.png 2x,
+        assets/images/icons/casho@3x.png 3x
+      "
+      alt=""
+    />{{ (totalPoints$ | async) ?? 0 }}
+  </p>
+  <button
+    (click)="onCashOut()"
+    class="normal-bold background-primary ripple w-100 content-brand p-3 mt-2 cashout-btn"
+  >
+    Cash out
+  </button>
+</div>

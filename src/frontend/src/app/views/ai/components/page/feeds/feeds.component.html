@@ -1,0 +1,25 @@
+<app-header
+  [showBackBtn]="false"
+  [showRightIcon1]="true"
+  [showRightIcon2]="true"
+  (onRightIcon2Clicked)="openProfile()"
+></app-header>
+
+<div class="tabs-wrapper d-flex flex-column">
+  <div class="tabs d-flex gap-4 px-4 py-2">
+    <div
+      class="tab normal-regular"
+      *ngFor="let tab of tabs"
+      [class.active]="selectedTab === tab"
+      (click)="selectedTab = tab"
+    >
+      {{ tab }}
+    </div>
+  </div>
+
+  <div class="tab-content mt-3">
+    <app-wahle-alerts *ngIf="selectedTab === 'Memes'"></app-wahle-alerts>
+    <app-predictions *ngIf="selectedTab === 'Predictions'"></app-predictions>
+    <app-wahle-alerts *ngIf="selectedTab === 'Perps'" [perps]="true"></app-wahle-alerts>
+  </div>
+</div>

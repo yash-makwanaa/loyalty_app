@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-consumer-deployment
+  labels:
+    app: identity-consumer
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: identity-consumer
+  template:
+    metadata:
+      labels:
+        app: identity-consumer
+    spec:
+      initContainers:
+        - name: identity-consumer-wait-for-db
+          image: playcent/psql:v1
+          command: ['sh', '-c',
+            'until pg_isready 
+              -h $POSTGRES_HOST 
+              -p $POSTGRES_PORT 
+              -U $POSTGRES_USER 
+              -d $POSTGRES_DB ;
+            do 
+              echo "waiting for PostgresDB"; 
+              sleep 5; 
+            done;
+            echo "PostgresDB is ready!";'
+          ]
+          envFrom:
+            - configMapRef:
+                name: identity-config
+      containers:
+        - name: identity-consumer
+          image: identity/django
+          command: ["poetry", "run", "consumer"]
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          envFrom:
+            - configMapRef:
+                name: identity-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: identity-secret
+                  key: POSTGRES_PASSWORD

@@ -1,0 +1,9 @@
+<div>
+  @if (!isLoading && orders.length === 0) {
+    <div class="d-flex justify-content-center align-items-center h-70"></div>
+  } @else if (!isLoading) {
+    @for (order of orders; track order.order_id) {
+      <app-order-card [order]="order" (cancelOrder)="cancelOrder($event.coin, $event.orderId)"></app-order-card>
+    }
+  }
+</div>

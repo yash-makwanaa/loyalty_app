@@ -1,0 +1,82 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: amazon-db-dump
+spec:
+  ttlSecondsAfterFinished: 100
+  template:
+    spec:
+      initContainers:
+        - name: amazon-job-wait-for-db
+          image: mongo:5
+          command: 
+            - sh
+            - -c
+            - |
+              until mongo \
+              --host $MONGO_HOST \
+              --port $MONGO_PORT \
+              --eval 'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+                echo 'Waiting for MongoDB';
+                sleep 5;
+              done;
+              echo 'MongoDB is ready!';
+              echo 'dumping database...';
+              mongodump --username $MONGO_INITDB_ROOT_USERNAME \
+              --password $MONGO_INITDB_ROOT_PASSWORD \
+              --host $MONGO_HOST \
+              --port $MONGO_PORT \
+              --db $MONGO_INITDB_DATABASE \
+              --authenticationDatabase admin \
+              --archive=/tmp/amazon-dump/$MONGO_INITDB_DATABASE.archive
+              echo 'dump database complete.';
+          envFrom:
+            - configMapRef:
+                name: amazon-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: amazon-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          volumeMounts:
+            - mountPath: /tmp/amazon-dump
+              name: amazon-dump
+
+      containers:
+        - name: amazon-job-db-upload
+          image: amazon/aws-cli:2.17.7
+          command:
+            - sh
+            - -c
+            - |
+              echo "Uploading dump file to S3...";
+              AWS_ACCESS_KEY_ID=$AWS_S3_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_S3_SECRET_ACCESS_KEY \
+              aws s3 cp /tmp/amazon-dump/$MONGO_INITDB_DATABASE.archive \
+              s3://$AWS_BUCKET_DB_DUMP/$(date +%Y-%m-%d-%H-%M)/amazon.archive --region $AWS_REGION
+              echo "Dump file upload to S3 completed...";
+          envFrom:
+            - configMapRef:
+                name: amazon-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: AWS_S3_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: AWS_S3_ACCESS_KEY_ID
+            - name: AWS_S3_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: AWS_S3_SECRET_ACCESS_KEY
+          volumeMounts:
+            - mountPath: /tmp/amazon-dump
+              name: amazon-dump
+
+      restartPolicy: Never
+      volumes:
+        - name: amazon-dump
+          emptyDir: {}

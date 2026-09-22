@@ -1,0 +1,11 @@
+<div class="transfer-card">
+  <h3 class="status-header font-weight-400 mb-6">Transfer {{ overallStatus | titlecase }}</h3>
+  <div class="d-flex flex-column transfer-tx">
+    <ng-container *ngFor="let item of items">
+      <app-transfer-tx
+        [transaction]="item"
+        (onStatusChange)="onStatusChange($event)"
+      ></app-transfer-tx>
+    </ng-container>
+  </div>
+</div>

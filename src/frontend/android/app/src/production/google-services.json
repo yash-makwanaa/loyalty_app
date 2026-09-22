@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "241730270383",
+    "project_id": "orb-production-e9dc2",
+    "storage_bucket": "orb-production-e9dc2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:241730270383:android:ca04fcdffbd75b0e90105a",
+        "android_client_info": {
+          "package_name": "com.playcent.casho"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "241730270383-4vbj9m2h1q50oqq4ussn7ncfo2mu9u84.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBu0BYx0WrGBQyY3eHfIlZ_11QRm1pn9x0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "241730270383-4vbj9m2h1q50oqq4ussn7ncfo2mu9u84.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,25 @@
+<div class="">
+  <div class="background-brand position-relative connection-card-tile">
+    <div
+      class="position-absolute d-flex align-items-center justify-content-center platform-icon-container"
+    >
+      <div
+        class="position-relative d-flex px-2 py-3 border-radius-6"
+        [ngStyle]="{ 'background-color': platform?.background_color }"
+      >
+        <img class="platform-icon" [src]="platform?.icon" alt="" />
+      </div>
+    </div>
+  </div>
+  <div class="px-4 background-primary platform-details-card">
+    <div class="d-flex justify-content-between platform-name-container">
+      <div class="mb-3">
+        <h3 class="extra-large-bold content-primary m-0">{{ platform?.display_name }}</h3>
+      </div>
+    </div>
+    <div class="text-center">
+      <h3 class="content-primary mb-4 px-8 large-bold">{{ platform?.data_page_description }}</h3>
+      <a class="tiny-regular content-brand text-decoration-none">How does this work?</a>
+    </div>
+  </div>
+</div>

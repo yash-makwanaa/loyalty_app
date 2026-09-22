@@ -1,0 +1,8 @@
+enum TOPICS {
+  TWITTER_CONNECTION = 'TWITTER_CONNECTION',
+  SCHEDULER = 'SCHEDULER',
+  QUEST = 'QUEST',
+  USER = 'USER',
+}
+
+export default TOPICS;

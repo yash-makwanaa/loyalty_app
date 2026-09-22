@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: identity-db-migrate
+spec:
+  ttlSecondsAfterFinished: 100
+  template:
+    spec:
+      initContainers:
+        - name: identity-job-wait-for-db
+          image: playcent/psql:v1
+          command: ['sh', '-c',
+            'until pg_isready 
+              -h $POSTGRES_HOST 
+              -p $POSTGRES_PORT 
+              -U $POSTGRES_USER 
+              -d $POSTGRES_DB ;
+            do 
+              echo waiting for database; 
+              sleep 5; 
+            done;
+            echo database is ready;'
+          ]
+          envFrom:
+            - configMapRef:
+                name: identity-config
+      containers:
+        - name: identity-db-migrate
+          image: identity/django
+          command: ["poetry",  "run", "migrate"]
+          envFrom:
+            - configMapRef:
+                name: identity-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: identity-secret
+                  key: POSTGRES_PASSWORD
+      restartPolicy: Never

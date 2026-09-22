@@ -1,0 +1,78 @@
+<div class="header-padding background-secondary min-height-100">
+  <app-header title="Campaign" [showBackBtn]="true"></app-header>
+  <div *ngIf="campaign$ | async as campaign" class="p-4">
+    <div class="mb-4">
+      <div class="background-brand position-relative campaign-container">
+        <div
+          class="position-absolute d-flex align-items-center justify-content-center campaign-image-container"
+        >
+          <div
+            class="position-relative d-flex align-items-center justify-content-center px-2 py-3 campaign-logo"
+          >
+            <img [src]="campaign?.logo" alt="" />
+          </div>
+        </div>
+      </div>
+      <div class="px-4 background-primary campaign-points-container">
+        <div class="d-flex justify-content-around points-padding">
+          <div class="d-flex align-items-center justify-content-center flex-column">
+            <p class="content-secondary small-regular m-0">Total Points</p>
+            <h3 class="m-0 large-bold">{{ campaign?.totalPoints }} pts</h3>
+          </div>
+          <div class="d-flex align-items-center justify-content-center flex-column">
+            <p class="content-secondary small-regular m-0">Earned Points</p>
+            <h3 class="m-0 large-bold">
+              {{ campaign?.earnedPoints ? campaign?.earnedPoints + ' pts' : '-' }}
+            </h3>
+          </div>
+        </div>
+        <div class="d-flex align-items-center justify-content-center social-icons-container">
+          <a *ngFor="let link of campaign?.links" href="{{ link.url }}">
+            <img class="social-icon" [src]="link.icon" alt=""
+          /></a>
+        </div>
+      </div>
+    </div>
+    <div class="background-primary content-primary p-4 mb-4 card-border">
+      <h3 class="large-bold mb-2">About the campaign</h3>
+      <p class="small-regular m-0 campaign-about-opacity">
+        {{ campaign?.about }}
+      </p>
+    </div>
+
+    <ng-container *ngIf="completedQuests(campaign.quests)?.length == 0">
+      <h3 class="normal-semi-bold m-0">All quests</h3>
+      <app-quests-card
+        *ngFor="let quest of campaign?.quests"
+        [quest]="quest"
+        (click)="openQuestDetails(quest)"
+      >
+      </app-quests-card>
+    </ng-container>
+
+    <ng-container
+      *ngIf="
+        (pendingQuests(campaign.quests)?.length ?? 0 > 0) &&
+        (completedQuests(campaign.quests)?.length ?? 0 > 0)
+      "
+    >
+      <h3 class="normal-semi-bold m-0">Remaining quests</h3>
+      <app-quests-card
+        *ngFor="let quest of pendingQuests(campaign.quests)"
+        [quest]="quest"
+        (click)="openQuestDetails(quest)"
+      >
+      </app-quests-card>
+    </ng-container>
+
+    <ng-container *ngIf="completedQuests(campaign.quests)?.length ?? 0 > 0">
+      <h3 class="normal-semi-bold m-0">Completed quests</h3>
+      <app-quests-card
+        *ngFor="let quest of completedQuests(campaign.quests)"
+        [quest]="quest"
+        (click)="openQuestDetails(quest)"
+      >
+      </app-quests-card>
+    </ng-container>
+  </div>
+</div>

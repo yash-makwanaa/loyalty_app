@@ -1,0 +1,33 @@
+<app-header
+  [showBackBtn]="false"
+  [showRightIcon1]="true"
+  [showRightIcon2]="true"
+  (onRightIcon2Clicked)="openProfile()"
+></app-header>
+
+<div class="chat-background">
+  <div class="tabs d-flex p-4 tabs-fixed">
+    <div
+      class="tab br-4 small-bold"
+      [ngClass]="{ active: activeTab === 'Spot' }"
+      (click)="setTab('Spot')"
+    >
+      Spot
+    </div>
+
+    <div
+      class="tab br-4 small-bold"
+      [ngClass]="{ active: activeTab === 'Hyperliquid perps' }"
+      (click)="setTab('Hyperliquid perps')"
+    >
+      Hyperliquid Perps
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <app-tokens-page *ngIf="activeTab === 'Spot'"></app-tokens-page>
+    <app-perps *ngIf="activeTab === 'Hyperliquid perps'"></app-perps>
+  </div>
+</div>
+
+<app-bottom-navigation activeTab="Market"></app-bottom-navigation>

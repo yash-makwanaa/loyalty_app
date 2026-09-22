@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: questhub-app-deployment
+  labels:
+    app: questhub
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: questhub
+  template:
+    metadata:
+      labels:
+        app: questhub
+    spec:
+      initContainers:
+        - name: questhub-db-check
+          image: playcent/psql:latest
+          command: ['sh', '-c',
+            'until pg_isready 
+              -h $POSTGRES_HOST 
+              -p $POSTGRES_PORT 
+              -U $POSTGRES_USER 
+              -d $POSTGRES_DB ;
+            do 
+              echo "waiting for PostgresDB"; 
+              sleep 2; 
+            done;
+            echo "PostgresDB is ready!";'
+          ]
+          envFrom:
+            - configMapRef:
+                name: questhub-config
+      containers:
+        - name: questhub
+          image: questhub/django
+          args: ["runserver", "0.0.0.0:8020"]
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 8020 # port exposed by the container
+          envFrom:
+            - configMapRef:
+                name: questhub-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: questhub-secret
+                  key: POSTGRES_PASSWORD
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+            - name: IPINFO_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: IPINFO_TOKEN
+            - name: ABLY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ABLY_API_KEY    
+          # livenessProbe:
+          #   httpGet:
+          #     path: /health/live/
+          #     port: 8020
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 3
+          #   periodSeconds: 30
+          # readinessProbe:
+          #   httpGet:
+          #     path: /health/ready/
+          #     port: 8020
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 5
+          #   periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: questhub-service
+spec:
+  selector:
+    app: questhub
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8020 # port exposed by the service
+      targetPort: 8020 # port exposed by the container
+  type: ClusterIP # type of the service
+

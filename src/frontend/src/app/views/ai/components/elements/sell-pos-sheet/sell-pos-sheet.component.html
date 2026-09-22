@@ -1,0 +1,27 @@
+<div class="sheet-container p-3 text-center">
+  <div class="d-flex justify-content-end mt-3">
+    <img src="assets/images/icons/close.svg" alt="" class="mb-6" height="12" (click)="close()" />
+  </div>
+  <div class="text-center mb-3">
+    <img [src]="data.icon" alt="" class="sheet-logo mb-2" width="48" height="48" />
+    <h5>Sell {{ data.outcome }}</h5>
+    <p class="small-regular">{{ data.title }}</p>
+  </div>
+
+  <div
+    class="receive-box p-3 mb-3 d-flex flex-column align-items-center justify-content-center br-3"
+  >
+    <p class="mb-1 content-secondary">Receive</p>
+    <p class="text-success d-flex align-items-center gap-2">
+      ${{ getReceiveAmount() | number:'1.2-2' }}
+    </p>
+    <p class="tiny-regular">Selling {{ data.size | number:'1.2-2' }} shares @ ${{ data.cur_price | number:'1.2-2' }}</p>
+  </div>
+
+  <button
+    class="cashout-btn w-100 mb-2 small-semi-bold content-inverse-primary p-3 br-2"
+    (click)="cashOut(this.data.asset, false, this.data.cur_price)"
+  >
+    Cash out
+  </button>
+</div>

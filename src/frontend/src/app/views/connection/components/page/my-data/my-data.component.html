@@ -1,0 +1,137 @@
+<div class="header-padding background-secondary min-height-100">
+  <app-header title="My Data" [showBackBtn]="true"></app-header>
+  <div class="p-4">
+    <app-connection-card [platform]="platform"></app-connection-card>
+    <app-points-card
+      [platform]="platform"
+      [isRewardsProcessed]="isRewardsProcessed"
+      [points]="points"
+    ></app-points-card>
+
+    <ng-container *ngIf="platformDetails$ | async as platformDetails">
+      <app-time-remaining
+        *ngIf="platformDetails?.sync?.timer_scroll"
+        [remainingDays]="getRemainingDays(platformDetails!)"
+      ></app-time-remaining>
+
+      <app-linked-accounts
+        (setUpClicked)="setUpAccount(false, platformDetails.sync.should_consent)"
+        (disconnectClicked)="deactivateAccount($event)"
+        [maxAccounts]="platformDetails?.accounts?.max_accounts ?? 1"
+        [connectedAccounts]="platformDetails?.accounts?.connected_accounts"
+      ></app-linked-accounts>
+
+      <div
+        class="d-flex align-items-center justify-content-center"
+        *ngIf="platformDetails?.sync?.button_visibility"
+      >
+        <button
+          class="btn-resync p-2 ripple normal-semi-bold setup-account-btn"
+          (click)="setUpAccount(true, platformDetails.sync.should_consent)"
+        >
+          Sync
+        </button>
+      </div>
+      <ng-container
+        *ngIf="
+          platform?.platform_key === 'gmail' &&
+          platformDetails?.sub_platforms?.platform_items?.length
+        "
+      >
+        <h3 class="normal-semi-bold py-4 m-0 d-flex align-items-center justify-content-between">
+          Receipts Found
+        </h3>
+        <div class="d-flex sub-platforms-container">
+          <app-sub-platforms
+            class="w-100 ripple"
+            *ngFor="let platformItem of platformDetails?.sub_platforms?.platform_items"
+            (click)="openHistory(platformItem)"
+            [platformItem]="platformItem"
+          >
+          </app-sub-platforms>
+        </div>
+      </ng-container>
+      <ng-container
+        *ngIf="platform?.platform_key !== 'gmail' && platformDetails?.history?.result?.length"
+      >
+        <h3 class="normal-semi-bold py-4 m-0 d-flex align-items-center justify-content-between">
+          History
+          <span class="content-brand tiny-bold ripple text-transform-none" (click)="goToHistory()">
+            View All
+          </span>
+        </h3>
+        <app-history-summary [records]="platformDetails?.history?.result"></app-history-summary>
+      </ng-container>
+      <div
+        *ngIf="
+          platformDetails?.sub_platforms?.has_pending_jobs ||
+          platformDetails?.history?.has_pending_jobs
+        "
+        class="d-flex align-items-center flex-column background-primary p-5 content-primary my-4 card-border"
+      >
+        <h3 class="mb-8 px-8 py-2 normal-regular text-center">
+          Fetching your data now. Please revisit this page in 5 minutes for an update.
+        </h3>
+        <div class="d-flex align-items-center justify-content-between search-loader-container">
+          <img
+            class="img-48"
+            srcset="
+              assets/images/icons/material-symbols_scan.png    1x,
+              assets/images/icons/material-symbols_scan@2x.png 2x,
+              assets/images/icons/material-symbols_scan@3x.png 3x
+            "
+            alt=""
+          />
+          <div class="position-relative">
+            <img
+              class="img-63"
+              srcset="
+                assets/images/icons/material-symbols_scan.png    1x,
+                assets/images/icons/material-symbols_scan@2x.png 2x,
+                assets/images/icons/material-symbols_scan@3x.png 3x
+              "
+              alt=""
+            />
+            <img
+              class="position-absolute magnifier"
+              srcset="
+                assets/images/icons/magnifier.png    1x,
+                assets/images/icons/magnifier@2x.png 2x,
+                assets/images/icons/magnifier@3x.png 3x
+              "
+              alt=""
+            />
+          </div>
+          <img
+            class="img-48"
+            srcset="
+              assets/images/icons/material-symbols_scan.png    1x,
+              assets/images/icons/material-symbols_scan@2x.png 2x,
+              assets/images/icons/material-symbols_scan@3x.png 3x
+            "
+            alt=""
+          />
+        </div>
+      </div>
+      <div
+        *ngIf="
+          platform?.platform_key !== 'gmail' &&
+          !platformDetails?.history?.result?.length &&
+          !platformDetails?.history?.has_pending_jobs
+        "
+        class="d-flex align-items-center justify-content-center flex-column background-primary p-4 content-primary my-4 card-border"
+      >
+        <img
+          class="img-74"
+          srcset="
+            assets/images/icons/error-icon-1.png    1x,
+            assets/images/icons/error-icon-1@2x.png 2x,
+            assets/images/icons/error-icon-1@3x.png 3x
+          "
+          alt=""
+        />
+        <h3 class="small-semi-bold content-secondary my-2 pb-4">No data available</h3>
+      </div>
+    </ng-container>
+  </div>
+</div>

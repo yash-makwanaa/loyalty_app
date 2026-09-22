@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package taskhub;
+
+service Alert {
+  rpc createAlert (CreateAlertRequest) returns (CreateAlertResponse) {}
+}
+
+message CreateAlertRequest {
+  string userId = 1 ;
+  string tokenTicker = 2;
+  string alertType = 3;
+  double targetPrice = 4;
+  double currentPrice = 5;
+  string action = 6;
+  string intent = 7;
+}
+
+message CreateAlertResponse{
+  bool success =1;
+  string error = 2;
+  string result = 3;
+  CreateAlertRequest args = 4;
+}

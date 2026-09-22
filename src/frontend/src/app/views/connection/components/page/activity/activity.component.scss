@@ -1,0 +1,277 @@
+.activity-container {
+  padding-bottom: 80px; // Space for bottom navigation
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.filter-tabs {
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  
+  .filter-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+    margin-right: 8px;
+    color: #666;
+    font-size: 14px;
+    
+    &.active {
+      background: #7c3aed;
+      color: white;
+      font-weight: 600;
+    }
+    
+    &:hover {
+      background: #f0f0f0;
+    }
+    
+    &.active:hover {
+      background: #6d28d9;
+    }
+  }
+}
+
+.category-filters {
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  
+  .category-filters-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 0;
+    
+    .category-filter {
+      padding: 6px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-block;
+      font-size: 13px;
+      color: #666;
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      
+      &.active {
+        background: #7c3aed;
+        color: white;
+        border-color: #7c3aed;
+        font-weight: 500;
+      }
+      
+      &:hover {
+        background: #e9e9e9;
+        border-color: #d0d0d0;
+      }
+      
+      &.active:hover {
+        background: #6d28d9;
+        border-color: #6d28d9;
+      }
+    }
+  }
+}
+
+.activities-list {
+  padding-top: 16px;
+  
+  .loading-container,
+  .error-message,
+  .no-activities {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+  }
+  
+  .error-message {
+    color: #d32f2f;
+  }
+}
+
+.activity-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  
+  .activity-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      
+      .avatar-initial {
+        color: white;
+        font-weight: 600;
+        font-size: 14px;
+      }
+    }
+    
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      
+      .user-name {
+        font-weight: 600;
+        font-size: 14px;
+        color: #1a1a1a;
+      }
+      
+      .activity-time {
+        font-size: 12px;
+        color: #999;
+      }
+    }
+  }
+  
+  .activity-action-badge {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    &.buy {
+      background: #10b981;
+      color: white;
+    }
+    
+    &.sell {
+      background: #ef4444;
+      color: white;
+    }
+  }
+}
+
+.activity-market {
+  margin-top: 12px;
+  
+  .market-question {
+    margin-bottom: 10px;
+    
+    .question-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1a1a1a;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+  
+  .market-prediction {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    
+    .prediction-outcome {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+    }
+    
+    .prediction-price {
+      font-size: 13px;
+      color: #999;
+    }
+  }
+  
+  .market-stats {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+    
+    .stat-value {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      
+      .stat-icon {
+        font-size: 16px;
+      }
+      
+      .stat-amount {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+    }
+    
+    .stat-shares {
+      font-size: 13px;
+      color: #666;
+    }
+  }
+}
+
+.activity-details {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  
+  .market-info,
+  .action-info,
+  .amount-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+    
+    .market-label,
+    .action-label,
+    .amount-label {
+      color: #999;
+    }
+    
+    .market-value,
+    .action-value,
+    .amount-value {
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+  }
+}

@@ -1,0 +1,76 @@
+.event-card {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: linear-gradient(to right, rgba(108, 78, 254, 0.2), rgba(31, 217, 242, 0.2));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.positive {
+  color: #166534;
+  background-color: #d0f0db;
+  font-weight: 600;
+}
+
+.negative {
+  color: #991b1b;
+  background-color: #fecaca;
+  font-weight: 600;
+}
+
+.truncate-word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 15ch;
+  vertical-align: middle;
+}
+
+.whale-feed {
+  height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+/* Search box styles - aligned with Datalayer variables */
+.search-wrapper {
+  width: 100%;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 8px 8px 8px 12px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--content-primary);
+  font-size: 14px;
+  /* hide native clear button on iOS/WebKit */
+  &::-webkit-search-cancel-button { display: none; }
+}
+
+.clear-btn,
+.submit-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.clear-btn {
+  background: var(--background-secondary);
+  color: var(--content-secondary);
+}
+
+.submit-btn {
+  background: var(--background-brand);
+  color: var(--content-inverse-primary);
+}

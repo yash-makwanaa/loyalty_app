@@ -1,0 +1,192 @@
+.tokens-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f8f7f5;
+  padding-bottom: 0; // Remove if present
+}
+
+.search-container {
+  position: relative;
+  border-radius: 8px;
+  border: 0.5px solid #4361ee;
+  background: #fff;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-bar {
+  width: 100%;
+  padding: 12px 10px 12px 40px;
+  border-radius: 8px;
+  border: none;
+}
+
+.tabs-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  min-width: max-content;
+  margin-bottom: 0;
+  justify-content: flex-start;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 700;
+  background-color: #fff;
+  border-radius: 24px;
+  box-shadow: none;
+  text-align: center;
+  line-height: 1.2;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+  white-space: nowrap;
+  word-break: normal;
+}
+
+.tabs .active {
+  color: #fff;
+  background-color: #6c4efe;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .tab {
+    font-size: 15px;
+    padding: 0 16px;
+    height: 40px;
+  }
+  .tabs {
+    gap: 8px;
+  }
+}
+
+.market-cap {
+  border: 0.5px solid #d8d8d8;
+  border-radius: 2px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  gap: 4px;
+}
+
+.positive {
+  color: green;
+}
+
+.negative {
+  color: red;
+}
+
+.filter-btn {
+  width: 162px;
+  height: 39px;
+  border: 0.5px solid #dbdbdb;
+}
+
+.price-change {
+  text-align: left;
+  width: 20%;
+  overflow-x: auto;
+}
+
+.token-icon {
+  border-radius: 50%;
+}
+
+.bottom-filters {
+  bottom: calc(56px + env(safe-area-inset-bottom));
+  left: 0;
+  position: fixed;
+}
+
+.content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-bottom: 120px; // Ensure last item is visible above fixed bar
+}
+
+.tokens-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.token-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.token-item:hover {
+  background-color: #f8f9fa;
+}
+
+.token-item:last-child {
+  border-bottom: none;
+}
+
+.token-stats {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.market-cap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 0.5px solid #d8d8d8;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.token-name {
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+
+.price-change {
+  text-align: right;
+  min-width: 80px;
+}
+
+.price-change p {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.price-change p:first-child {
+  font-weight: 500;
+  color: #333;
+}
+
+.price-change p:last-child {
+  font-size: 10px;
+  font-weight: 500;
+}

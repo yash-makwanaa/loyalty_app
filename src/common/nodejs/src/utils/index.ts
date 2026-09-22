@@ -1,0 +1,1 @@
+export { convertToSnakeCase } from './convention';

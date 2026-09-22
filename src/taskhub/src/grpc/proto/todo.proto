@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package taskhub;
+
+service ToDo {
+  rpc getToDos (GetToDosRequest) returns (GetToDosResponse) {}
+  rpc addToDo (AddToDoRequest) returns (AddToDoResponse) {}
+  rpc markToDo (MarkTodoRequest) returns (MarkTodoResponse) {}
+}
+
+
+message GetToDosRequest {
+  string userId = 1;
+}
+
+message AddToDoRequest {
+  string name = 1;
+  repeated string items = 2;
+  string userId = 3;
+}
+
+message MarkTodoRequest {
+  string id = 1;
+}
+
+message AddToDoResponse{
+  bool success =1;
+  string error = 2;
+  string result = 3;
+  AddToDoRequest args = 4;
+}
+
+message GetToDosResponse {
+  bool success =1;
+  string error = 2;
+  repeated ToDoList result = 3;
+  GetToDosRequest args = 4;
+}
+
+message ToDoItem {
+  string id = 1;
+  string name = 2;
+  string parentId = 3;
+  string userId = 4;
+  bool checked = 5;
+}
+
+message ToDoList {
+  string id = 1;
+  string listName = 2;
+  repeated ToDoItem items = 3;
+}
+
+message MarkTodoResponse{
+  bool success =1;
+  string error = 2;
+  ToDoItem result =3;  
+  MarkTodoRequest args = 4;
+}

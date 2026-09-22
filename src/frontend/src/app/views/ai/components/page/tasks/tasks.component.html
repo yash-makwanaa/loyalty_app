@@ -1,0 +1,91 @@
+<div class="header-padding background-secondary min-height-100">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header title="Tasks" [showBackBtn]="true"></app-header>
+
+  <div class="tabs-container position-absolute p-4">
+    <div class="tabs-wrapper overflow-x-scroll">
+      <div class="tabs d-flex align-items-center mb-5">
+        <div
+          class="tab font-weight-700"
+          [class.active-tab]="activeTab === 'scheduled'"
+          (click)="activeTab = 'scheduled'"
+        >
+          Scheduled Tasks
+        </div>
+        <div
+          class="tab font-weight-700"
+          [class.active-tab]="activeTab === 'completed'"
+          (click)="activeTab = 'completed'"
+        >
+          Completed Tasks
+        </div>
+        <div
+          class="tab font-weight-700"
+          [class.active-tab]="activeTab === 'failed'"
+          (click)="activeTab = 'failed'"
+        >
+          Failed Tasks
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="activeTab === 'scheduled'" class="d-flex flex-column task-container">
+      <ng-container *ngIf="scheduledTasks$ | async as scheduledTasks">
+        <p
+          *ngIf="!scheduledTasks.length"
+          class="d-flex font-weight-600 justify-content-center align-items-center no-task-message"
+        >
+          No scheduled tasks to show.
+        </p>
+        <app-task-card
+          *ngFor="let task of scheduledTasks"
+          [task]="task"
+          [isCompleted]="false"
+          [isFailed]="false"
+        ></app-task-card>
+      </ng-container>
+    </div>
+
+    <div *ngIf="activeTab === 'completed'" class="d-flex flex-column task-container">
+      <ng-container *ngIf="completedTasks$ | async as completedTasks">
+        <p
+          *ngIf="!completedTasks.length"
+          class="d-flex font-weight-600 justify-content-center align-items-center no-task-message"
+        >
+          No completed tasks to show.
+        </p>
+        <app-task-card
+          *ngFor="let task of completedTasks"
+          [task]="task"
+          [isCompleted]="true"
+          [isFailed]="false"
+        ></app-task-card>
+      </ng-container>
+    </div>
+
+    <div *ngIf="activeTab === 'failed'" class="d-flex flex-column task-container">
+      <ng-container *ngIf="failedTasks$ | async as failedTasks">
+        <p
+          *ngIf="!failedTasks.length"
+          class="d-flex font-weight-600 justify-content-center align-items-center no-task-message"
+        >
+          No failed tasks to show.
+        </p>
+        <app-task-card
+          *ngFor="let task of failedTasks"
+          [task]="task"
+          [isCompleted]="false"
+          [isFailed]="true"
+        ></app-task-card>
+      </ng-container>
+    </div>
+  </div>
+</div>

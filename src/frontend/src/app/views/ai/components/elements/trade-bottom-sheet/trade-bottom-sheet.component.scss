@@ -1,0 +1,42 @@
+.trade-sheet {
+  background: #fff;
+  border-radius: 12px 12px 0 0;
+}
+
+.confirm-btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.quick-btn {
+  background: #f3f3f3;
+  border: none;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+}
+
+.market-title {
+  max-width: 35ch;
+}
+
+.amount {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.text-success {
+  color: #28a745;
+}
+
+.me-2 {
+  margin-right: 0.5rem;
+}

@@ -1,0 +1,23 @@
+<app-header
+  [showBackBtn]="true"
+  [showCenterTitle]="true"
+  [centerTitle]="'Polymarket-Orders'"
+></app-header>
+<div>
+  <div class="tabs d-flex p-4 tabs-fixed justify-content-between">
+    <div
+      class="tab br-4 small-bold"
+      *ngFor="let tab of tabs"
+      [ngClass]="{ active: activeTab === tab }"
+      (click)="setTab(tab)"
+    >
+      {{ tab }}
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <app-poly-positions *ngIf="activeTab === 'Positions'"></app-poly-positions>
+    <app-poly-open-orders *ngIf="activeTab === 'Open Orders'"></app-poly-open-orders>
+    <app-poly-history *ngIf="activeTab === 'History'"></app-poly-history>
+  </div>
+</div>

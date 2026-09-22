@@ -1,0 +1,18 @@
+.wallet-card {
+  background: linear-gradient(66.02deg, #1566df 0%, #21c5db 84.01%);
+  color: #fff;
+  width: 261px;
+  height: 125px;
+  border-radius: 12px;
+  div > p {
+    width: 120px;
+  }
+}
+
+.address-copied {
+  top: -25px;
+  right: 10px;
+  background-color: #fff;
+  color: #000;
+  border-radius: 12px;
+}

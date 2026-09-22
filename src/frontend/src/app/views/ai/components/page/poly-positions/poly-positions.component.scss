@@ -1,0 +1,44 @@
+.dropdown-btn img.rotated {
+  transform: rotate(180deg);
+}
+
+.positive {
+  color: #166534;
+}
+
+.negative {
+  color: #991b1b;
+}
+
+.mr-50 {
+  margin-right: 50px;
+}
+
+.btn {
+  border-radius: 8px;
+  background: blueviolet;
+  color: #fff;
+  height: 25px;
+  width: fit-content;
+  padding: 16px 20px;
+}
+
+.title-ellipsis {
+  display: inline-block;
+  max-width: 20ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.floating-view {
+  position: fixed;
+  bottom: 40px;
+  right: 20px;
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}

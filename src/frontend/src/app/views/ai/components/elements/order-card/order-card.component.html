@@ -1,0 +1,65 @@
+<div class="order-wrapper mb-3 br-2">
+  <div class="d-flex justify-content-between px-2 py-3 align-items-center">
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">Coin</p>
+      <p class="tiny-regular">{{ order.coin }}</p>
+    </div>
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">Time</p>
+      <p class="tiny-regular">{{ order.timestamp | date : 'dd/MM/yyyy - HH:mm:ss' }}</p>
+    </div>
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">Type</p>
+      <p class="tiny-regular">{{ order.order_type || '--' }}</p>
+    </div>
+    <span class="dropdown-btn" (click)="toggleExpand()">
+      <img src="assets/images/icons/down-chevron.svg" alt="" [ngClass]="{ rotated: expanded }" />
+    </span>
+  </div>
+
+  @if (expanded) {
+  <div class="expanded-card">
+    <div class="mb-2 d-flex justify-content-between px-2 align-items-center">
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Direction</p>
+        <p class="tiny-regular">{{ order.side }}</p>
+      </div>
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Price</p>
+        <p class="tiny-regular">{{ order.limit_price }}</p>
+      </div>
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Trigger Conditions</p>
+        <p class="tiny-regular">{{ order.trigger_condition || 'N/A' }}</p>
+      </div>
+    </div>
+
+    <div class="mb-2 d-flex justify-content-between px-2 align-items-center">
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Size</p>
+        <p class="tiny-regular">{{ order.size }}</p>
+      </div>
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Filled Size</p>
+        <p class="tiny-regular">--</p>
+      </div>
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">TP/SL</p>
+        <p class="tiny-regular">{{ order.trigger_price || '--' }}</p>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between px-2 align-items-center">
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Status</p>
+        <p class="tiny-regular">{{ order.status || '--' }}</p>
+      </div>
+    </div>
+    <div class="text-start px-3 py-2">
+      @if(order.status != 'canceled'){
+      <div class="cancel-btn normal-bold" (click)="onCancelOrder()">Cancel</div>
+      }
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,166 @@
+<div>
+  <app-header title="Create a workflow" [showBackBtn]="true"></app-header>
+
+  <div class="d-flex align-items-center justify-content-center p-6">
+    <img src="assets/images/icons/workflow-icon.svg" class="new-workflow-icon" />
+  </div>
+
+  <form [formGroup]="workflowForm" class="header-padding bottom-padding px-4 py-3">
+    <label>Workflow Name *</label>
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5">
+      <input
+        class="input"
+        matInput
+        placeholder="Name (eg: Email Agent)"
+        formControlName="name"
+        maxlength="100"
+      />
+      <mat-hint align="end"> {{ workflowForm.get('name')?.value?.length || 0 }} / 100 </mat-hint>
+      <mat-error *ngIf="workflowForm.get('name')?.hasError('required')">
+        Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <label class="label">Workflow description *</label>
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5">
+      <input
+        matInput
+        placeholder="eg: Summarize emails"
+        formControlName="description"
+        maxlength="150"
+      />
+      <mat-hint align="end">
+        {{ workflowForm.get('description')?.value?.length || 0 }} / 150
+      </mat-hint>
+      <mat-error *ngIf="workflowForm.get('description')?.hasError('required')">
+        Description is required
+      </mat-error>
+    </mat-form-field>
+
+    <label class="label">Trigger</label>
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5">
+      <input
+        matInput
+        placeholder="Trigger edit coming soon"
+        formControlName="trigger"
+        maxlength="150"
+        [disabled]="true"
+      />
+      <mat-hint align="end"> {{ workflowForm.get('trigger')?.value?.length || 0 }} / 150 </mat-hint>
+    </mat-form-field>
+
+    <label class="label">Actions</label>
+    <div cdkDropList (cdkDropListDropped)="drop($event)" formArrayName="actions">
+      <div
+        *ngFor="let actionGroup of actions.controls; let i = index; trackBy: trackByFn"
+        [formGroup]="getActionGroup(i)"
+        class="action-block"
+        cdkDrag
+      >
+        <ng-container *ngIf="getActionGroup(i) as group">
+          <div *ngIf="!group.get('tool')?.value">
+            <div class="d-flex align-items-center p-2 mb-3 gap-12">
+              <img
+                src="assets/images/icons/remove-icon.svg"
+                (click)="removeAction(i)"
+                class="remove-btn me-2"
+              />
+
+              <div
+                class="select-tool-btn br-8 w-100 py-2 px-4 gap-12 background-primary d-flex align-items-center justify-content-center font-14"
+                (click)="toggleToolMenu(i)"
+              >
+                Select a tool
+                <img
+                  src="assets/images/icons/dropdown-icon.svg"
+                  class="dropdown-icon ms-2"
+                  [ngClass]="{ 'rotate-180': group.get('showTools')?.value }"
+                />
+              </div>
+
+              <div
+                class="drag-handle d-flex align-items-center justify-content-center ms-2"
+                cdkDragHandle
+                *ngIf="actions.length > 1"
+              >
+                <img src="assets/images/icons/set-order.svg" alt="" />
+              </div>
+            </div>
+
+            <div
+              class="tools-list mb-4 d-flex flex-wrap gap-12"
+              *ngIf="group.get('showTools')?.value"
+            >
+              <div
+                *ngFor="let toolOption of tools"
+                (click)="selectTool(i, toolOption)"
+                class="tool-item br-8 gap-10 py-2 px-6 font-14 font-weight-400 d-flex align-items-center justify-content-center"
+              >
+                <img *ngIf="toolOption.icon" [src]="toolOption.icon" class="tool-icon" />
+                {{ toolOption.name }}
+              </div>
+            </div>
+          </div>
+
+          <div
+            *ngIf="group.get('tool')?.value"
+            class="selected-tool w-100 p-2 d-flex mb-3 gap-12 font-14 font-weight-400 content-primary"
+          >
+            <img
+              src="assets/images/icons/remove-icon.svg"
+              (click)="removeAction(i)"
+              class="remove-btn me-2"
+            />
+
+            <mat-form-field
+              appearance="outline"
+              hideRequiredMarker
+              class="w-100 textarea-field br-8 d-flex align-items-center"
+            >
+              <div class="w-100 d-flex align-items-center">
+                <img [src]="group.get('tool')?.value?.icon" class="tool-icon me-2" />
+                <textarea
+                  matInput
+                  cdkTextareaAutosize
+                  formControlName="prompt"
+                  class="action-input font-14 font-weight-400 py-1 px-2"
+                  placeholder="Enter the prompt here..."
+                  maxlength="100"
+                ></textarea>
+              </div>
+            </mat-form-field>
+
+            <div
+              class="drag-handle d-flex align-items-center justify-content-center ms-2"
+              cdkDragHandle
+              *ngIf="actions.length > 1"
+            >
+              <img src="assets/images/icons/set-order.svg" alt="Drag" />
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center">
+      <div
+        class="add-btn py-2 px-5 mb-5 br-8 gap-12 d-flex justify-content-center align-items-center font-14 font-weight-400"
+        (click)="addAction()"
+      >
+        <img src="assets/images/icons/add-icon.svg" class="add-icon" />
+        Add action
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4" (click)="onSubmit()">
+      <button
+        mat-raised-button
+        color="primary"
+        class="w-100 mt-1 mb-5"
+        [disabled]="!workflowForm.valid"
+      >
+        Submit workflow
+      </button>
+    </div>
+  </form>
+</div>

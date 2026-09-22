@@ -1,0 +1,376 @@
+<div class="header-padding background-secondary min-height-100">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header title="My Profile" [showBackBtn]="true"></app-header>
+  <div
+    *ngIf="user$ | async as user"
+    class="d-flex flex-column align-items-center justify-content-center"
+  >
+    <div
+      class="my-2 d-flex align-items-center justify-content-center large-bold position-relative profile-icon-wrapper"
+    >
+      <img
+        class="position-absolute"
+        srcset="
+          assets/images/icons/profile-bg.png    1x,
+          assets/images/icons/profile-bg@2x.png 2x,
+          assets/images/icons/profile-bg@3x.png 3x
+        "
+        alt=""
+      />
+      <span class="user-initials">
+        {{ user.first_name?.charAt(0) }}{{ user.last_name?.charAt(0) }}</span
+      >
+    </div>
+    <h3 class="profile-name large-bold my-1 m-0">
+      {{ user.first_name }}&nbsp;{{ user.last_name }}
+    </h3>
+    <p class="m-0 content-primary small-regular">{{ user.phone_number }}</p>
+  </div>
+  <div class="p-4">
+    <h3 class="normal-semi-bold content-secondary">Account</h3>
+    <div class="background-primary content-primary my-4 card-border">
+      <div class="d-flex align-items-center px-4 py-5 ripple" (click)="openPersonalDetails()">
+        <img
+          class="me-3"
+          srcset="
+            assets/images/icons/profile-edit.png    1x,
+            assets/images/icons/profile-edit@2x.png 2x,
+            assets/images/icons/profile-edit@3x.png 3x
+          "
+          alt=""
+        />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Personal details
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5 ripple" (click)="openReferral()">
+        <img
+          class="me-3"
+          srcset="
+            assets/images/icons/referral-icon.png    1x,
+            assets/images/icons/referral-icon@2x.png 2x,
+            assets/images/icons/referral-icon@3x.png 3x
+          "
+          alt=""
+        />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Refer a Friend
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5">
+        <img
+          class="me-3"
+          srcset="
+            assets/images/icons/notification.png    1x,
+            assets/images/icons/notification@2x.png 2x,
+            assets/images/icons/notification@3x.png 3x
+          "
+          alt=""
+        />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Notifications
+          <div class="toggle-container d-flex align-items-center justify-content-center">
+            <label class="toggle-switch" for="checkbox">
+              <input
+                type="checkbox"
+                id="checkbox"
+                [checked]="notificationsEnabled"
+                (change)="toggleNotifications($event)"
+              />
+              <div class="toggle-slider toggle-round"></div>
+            </label>
+          </div>
+        </h3>
+      </div>
+
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5 ripple" (click)="openConnections()">
+        <img class="me-3" srcset="assets/images/icons/connections.svg" alt="" />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Connections
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5 ripple" (click)="openWallet()">
+        <img
+          class="me-3"
+          srcset="
+            assets/images/icons/wallet.png    1x,
+            assets/images/icons/wallet@2x.png 2x,
+            assets/images/icons/wallet@3x.png 3x
+          "
+          alt=""
+        />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Wallet
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5 ripple">
+        <img class="me-3" srcset="assets/images/icons/perps-order.svg" alt="" />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+          (click)="openPerpsorders()"
+        >
+          Perps orders
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5 ripple">
+        <img class="me-3" srcset="assets/images/icons/predict-icon.svg" alt="" />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+          (click)="openPolyMarket()"
+        >
+          Polymarket orders
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+    </div>
+    <h3 class="normal-semi-bold content-secondary">Tools</h3>
+    <div class="background-primary content-primary my-4 card-border">
+      <div class="d-flex align-items-center px-4 py-5" (click)="openAgentStore()">
+        <img
+          class="me-3"
+          srcset="
+            assets/images/icons/agents-store-icon.png    1x,
+            assets/images/icons/agents-store-icon@2x.png 2x,
+            assets/images/icons/agents-store-icon@3x.png 3x
+          "
+          alt=""
+        />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Agent Store
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5" (click)="openSignals()">
+        <img class="me-3" srcset="assets/images/icons/alpha-signals.svg" alt="" />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Alpha Signals
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5" (click)="openNewsFeed()">
+        <img class="me-3" srcset="assets/images/icons/feed-icon.svg" alt="" />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          News Feed
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+
+      <hr color="#DFDFDF" />
+      <div class="d-flex align-items-center px-4 py-5" (click)="openAIResearch()">
+        <img class="me-3" srcset="assets/images/icons/pods.svg" alt="" />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          AI Research
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </div>
+    </div>
+    <h3 class="normal-semi-bold content-secondary">Support</h3>
+    <div class="background-primary content-primary my-4 card-border">
+      <a
+        href="https://support.casho.co/"
+        class="d-flex align-items-center px-4 py-5 text-decoration-none color-unset"
+      >
+        <img
+          class="me-3"
+          srcset="
+            assets/images/icons/email.png    1x,
+            assets/images/icons/email@2x.png 2x,
+            assets/images/icons/email@3x.png 3x
+          "
+          alt=""
+        />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Help & Support
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </a>
+      <hr color="#DFDFDF" />
+      <a
+        href="https://casho.co/pages/terms-of-service.html"
+        class="d-flex align-items-center px-4 py-5 text-decoration-none color-unset"
+      >
+        <img
+          class="me-3"
+          srcset="
+            assets/images/icons/document.png    1x,
+            assets/images/icons/document@2x.png 2x,
+            assets/images/icons/document@3x.png 3x
+          "
+          alt=""
+        />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Terms of use
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </a>
+      <hr color="#DFDFDF" />
+      <a
+        href="https://casho.co/pages/privacy.html"
+        class="d-flex align-items-center px-4 py-5 text-decoration-none color-unset"
+      >
+        <img
+          class="me-3"
+          srcset="
+            assets/images/icons/privacy.png    1x,
+            assets/images/icons/privacy@2x.png 2x,
+            assets/images/icons/privacy@3x.png 3x
+          "
+          alt=""
+        />
+        <h3
+          class="m-0 normal-semi-bold d-flex align-items-center justify-content-between flex-grow-1"
+        >
+          Privacy policy
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </h3>
+      </a>
+    </div>
+    <div class="d-flex flex-column py-4">
+      <button class="normal-bold primary-button ripple" (click)="logout()">Logout</button>
+    </div>
+    <p
+      class="m-0 mt-8 text-center tiny-regular content-secondary ripple"
+      (click)="openDeleteAccount()"
+    >
+      Delete account
+    </p>
+    <p class="m-0 mt-5 text-center tiny-regular version-text">Version 0.1</p>
+  </div>
+</div>

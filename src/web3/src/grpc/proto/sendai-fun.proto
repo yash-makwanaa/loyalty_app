@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package web3;
+
+service SendAI {
+  rpc swapTokens (SwapTokensRequest) returns (SwapTokensResponse) {}
+  rpc transfer (TransferRequest) returns (TransferResponse) {}
+}
+
+
+message SwapTokensRequest{
+  string userId = 1;
+  string buyTokenTicker = 2;
+  double amount = 3;
+  string sellTokenTicker = 4;
+  string buyTokenAddress = 5;
+  string sellTokenAddress = 6;
+}
+
+message SwapTokensResponse{
+  bool success =1;
+  string error = 2;
+  TransactionDetails result = 3;
+  SwapTokensRequest args = 4;
+}
+
+message TransactionDetails{
+  string transactionId = 1;
+  string sellToken = 2;
+  string buyToken = 3;
+  double amount = 4;
+  string sellTokenLogo = 5;
+  string buyTokenLogo = 6;
+}
+
+message TransferRequest{
+  string userId = 1;
+  double amount = 2;
+  string recipientAddress = 3;
+  string tokenTicker = 4;
+  string tokenAddress = 5;
+}
+
+message TransferResponse{
+  bool success =1;
+  string error = 2;
+  TransferDetails result = 3;
+  TransferRequest args = 4;
+}
+
+message TransferDetails{
+  string transactionId = 1;
+  double amount = 2;
+  string tokenLogo = 3;
+  string token = 4;
+}

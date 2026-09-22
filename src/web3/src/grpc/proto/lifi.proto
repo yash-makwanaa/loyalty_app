@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package web3;
+
+service Lifi {
+  rpc exchangeTokens (ExchangeTokensRequest) returns (ExchangeTokensResponse) {}
+}
+
+// message ExchangeTokensRequest {
+    // string userId = 1;
+  //   repeated ExchangeTokensParams swaps = 2;
+  // }
+  
+  message ExchangeTokensRequest {
+    string buyTokenTicker = 1;
+    string amount = 2;
+    string sellTokenTicker = 3;
+    string buyTokenAddress = 4;
+    string sellTokenAddress = 5;
+    string fromChain = 6;
+    string toChain = 7;
+    string userId = 8;
+    string walletType = 9;
+}
+
+// message ExchangeTokensResponse {
+//   repeated ExchangeTokensResult results = 1;
+// }
+
+message ExchangeTokensResponse{
+  bool success =1;
+  string error = 2;
+  ExchangeTransactionDetails result = 3;
+  ExchangeTokensRequest args = 4;
+}
+
+message ExchangeTransactionDetails{
+  repeated string transactionIds = 1;
+  string sellToken = 2;
+  string buyToken = 3;
+  string amount = 4;
+  string sellTokenLogo = 5;
+  string buyTokenLogo = 6;
+  string fromChain = 8;
+  string toChain = 9;
+}

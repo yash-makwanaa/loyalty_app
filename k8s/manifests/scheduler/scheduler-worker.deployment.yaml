@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scheduler-worker-deployment
+  labels:
+    app: scheduler-worker
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: scheduler-worker
+  template:
+    metadata:
+      labels:
+        app: scheduler-worker
+    spec:
+      initContainers:
+        - name: scheduler-worker-wait-for-redis
+          image: playcent/rediscli:v1
+          command: [
+              "/bin/bash",
+              "-c",
+              "until rdcli
+              -h $REDIS_HOST
+              -p $REDIS_PORT
+              ping | grep PONG;
+              do
+              echo 'Waiting for Redis';
+              sleep 5;
+              done;
+              echo 'Redis is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: scheduler-config
+            - configMapRef:
+                name: common-config
+        - name: scheduler-worker-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: scheduler-config
+            - configMapRef:
+                name: common-config
+      containers:
+        - name: scheduler-worker
+          image: scheduler/nodejs
+          resources:
+            limits:
+              cpu: 750m
+              memory: 1024Mi
+            requests:
+              cpu: 500m
+              memory: 512Mi
+          command: ["npm", "run", "worker:dev"]
+          envFrom:
+            - configMapRef:
+                name: scheduler-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: scheduler-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD

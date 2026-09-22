@@ -1,0 +1,52 @@
+.buttons {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+  background: #fff;
+}
+
+.btn {
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  width: 162px;
+  height: 38px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.token-report {
+  width: 160px;
+  height: 38px;
+}
+span {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.positive {
+  color: #166534;
+  background-color: #d0f0db;
+}
+
+.negative {
+  color: #991b1b;
+  background-color: #fecaca;
+}
+
+.description-text.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.read-more {
+  color: #6b7cff;
+}
+
+.description-text {
+  overflow: hidden;
+}

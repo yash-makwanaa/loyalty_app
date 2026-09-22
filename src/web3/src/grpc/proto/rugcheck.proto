@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package web3;
+
+service RugCheck {
+  rpc getTokenReport (GetTokenReportRequest) returns (GetTokenReportResponse) {}
+}
+
+message GetTokenReportRequest{
+  string tokenAddress = 1;
+}
+
+message GetTokenReportResponse{
+    bool success =1;
+    string error = 2;
+    Report result = 3;
+    GetTokenReportRequest args = 4 ;
+}
+
+message Report{
+  string mint = 1;
+  string tokenProgram = 2;
+  string tokenType = 3;
+  repeated Risk risks = 4;
+  int32 score = 5;
+  int32 score_normalised = 6;  
+}
+
+message Risk{
+  string name = 1;
+  string value = 2;
+  string description = 3;
+  int32 score = 4;
+  string level = 5;
+}

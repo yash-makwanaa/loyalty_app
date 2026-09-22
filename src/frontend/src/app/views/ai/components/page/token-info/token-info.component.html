@@ -1,0 +1,107 @@
+<div class="container w-100 h-100 d-flex flex-column">
+  <app-header
+    [showBackBtn]="true"
+    [showCenterTitle]="true"
+    [centerTitle]="token?.name"
+  ></app-header>
+
+  <div class="token-content">
+    <div class="p-4 token-description">
+      <div class="d-flex justify-content-between mb-8">
+        <div class="d-flex align-items-center gap-4">
+          <div class="d-flex flex-column">
+            <p class="normal-regular mb-0">{{ token?.ticker }}</p>
+            <p class="grey-color normal-regular mb-0">{{ token?.name }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="token-info d-flex align-items-center justify-content-between mb-4">
+        <div class="price-info d-flex flex-column gap-10">
+          <div class="font-24 font-weight-500 text-left">
+            ${{ token?.price ?? 0 | formatValues }}
+          </div>
+          @if(token?.change_24h) {
+          <div
+            class="change font-10 font-weight-500 text-left"
+            [ngClass]="{
+              positive: parseChange(token?.change_24h ?? 0 | formatValues) > 0,
+              negative: parseChange(token?.change_24h ?? 0 | formatValues) < 0
+            }"
+          >
+            {{ parseChange(token?.change_24h ?? 0 | formatValues) > 0 ? '▲' : '▼' }}
+            {{ token?.change_24h ?? 0 | formatValues }}%
+          </div>
+          }
+        </div>
+      </div>
+
+      <app-perps-chart [candles]="candles" [selectedInterval]="selectedInterval"> </app-perps-chart>
+
+      <div class="interval-buttons mt-3 d-flex justify-content-center">
+        <button
+          class="small-semi-bold py-2 px-4"
+          *ngFor="let interval of intervals"
+          (click)="onIntervalChange(interval)"
+          [class.active]="selectedInterval === interval"
+        >
+          {{ interval }}
+        </button>
+      </div>
+
+      <div class="section mt-4">
+        <p class="normal-semi-bold">About</p>
+        <div class="d-flex flex-column justify-content-between mb-2">
+          @if (token?.funding_rate) {
+          <div class="d-flex justify-content-between mb-2">
+            <span class="normal-regular label">Funding rate</span>
+            <span class="normal-regular"> ${{ token?.funding_rate ?? 0 | formatValues }} </span>
+          </div>
+          }
+
+          <div class="d-flex justify-content-between mb-2">
+            <span class="normal-regular label">24h Volume</span>
+            <span class="normal-regular">${{ token?.volume_24h ?? 0 | formatValues }}</span>
+          </div>
+          @if(token?.open_interest){
+          <div class="d-flex justify-content-between mb-2">
+            <span class="normal-regular label">Open interest</span>
+            <span class="normal-regular">${{ token?.open_interest ?? 0 | formatValues }}</span>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if(!token?.is_canonical) {
+  <div class="d-flex justify-content-center px-4 buttons mt-5 disabled">
+    <div
+      class="btn d-flex align-items-center justify-content-center content-inverse-primary br-12"
+      (click)="tradeToken(token, 'Long')"
+    >
+      Long
+    </div>
+    <div
+      class="btn d-flex align-items-center justify-content-center content-inverse-primary br-12"
+      (click)="tradeToken(token, 'Short')"
+    >
+      Short
+    </div>
+  </div>
+  } @if(token?.is_canonical) {
+  <div class="d-flex justify-content-center px-4 buttons mt-5">
+    <div
+      class="btn d-flex align-items-center justify-content-center content-inverse-primary br-12"
+      (click)="tradeToken(token, 'Buy')"
+    >
+      Buy
+    </div>
+    <div
+      class="btn d-flex align-items-center justify-content-center content-inverse-primary br-12"
+      (click)="tradeToken(token, 'Sell')"
+    >
+      Sell
+    </div>
+  </div>
+  }
+</div>

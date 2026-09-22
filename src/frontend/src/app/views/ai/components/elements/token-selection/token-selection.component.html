@@ -1,0 +1,118 @@
+<div class="token-selection-container">
+  <!-- Header -->
+  <div class="header">
+    <h3 class="title">Exchange {{ type }}</h3>
+    <button class="close-button" (click)="onClose()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Chain Selection -->
+  <div class="chain-selection">
+    <div class="chain-list">
+      <button
+        *ngFor="let chain of availableChains"
+        class="chain-button"
+        [class.active]="selectedChain.id === chain.id"
+        (click)="onChainSelect(chain)"
+      >
+        <img [src]="chain.logoURI" [alt]="chain.name" class="chain-logo" />
+        <span class="chain-name">{{ chain.name }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <div class="search-field">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search by token or address"
+        [(ngModel)]="searchQuery"
+        (input)="onSearchChange()"
+      />
+    </div>
+  </div>
+
+  <!-- Filter and Sort Controls -->
+  <div class="filter-controls">
+    <div class="sort-options">
+      <button 
+        class="sort-btn" 
+        [class.active]="sortBy === 'volume'"
+        (click)="onSortChange('volume')"
+      >
+        Volume
+      </button>
+      <button 
+        class="sort-btn" 
+        [class.active]="sortBy === 'marketCap'"
+        (click)="onSortChange('marketCap')"
+      >
+        Market Cap
+      </button>
+      <button 
+        class="sort-btn" 
+        [class.active]="sortBy === 'name'"
+        (click)="onSortChange('name')"
+      >
+        Name
+      </button>
+    </div>
+    
+    <div class="verified-toggle">
+      <label class="checkbox-container">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="showVerifiedOnly"
+          (change)="onVerifiedToggle()"
+        />
+        <span class="checkmark"></span>
+        Verified Only
+      </label>
+    </div>
+  </div>
+
+  <!-- Token List -->
+  <div class="token-list">
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Loading tokens...</p>
+    </div>
+
+    <div *ngIf="!isLoading && tokens.length === 0 && hasSearched" class="empty-state">
+      <mat-icon class="empty-icon">search_off</mat-icon>
+      <p class="empty-text">No tokens found</p>
+    </div>
+
+    <div *ngIf="!isLoading && tokens.length > 0" class="tokens">
+      <button
+        *ngFor="let token of tokens"
+        class="token-item"
+        (click)="onTokenSelect(token)"
+      >
+        <img [src]="token.logoURI" [alt]="token.symbol" class="token-logo" />
+        <div class="token-info">
+          <div class="token-symbol">
+            {{ token.symbol }}
+            <span *ngIf="token.verified" class="verified-badge">✓</span>
+          </div>
+          <div class="token-name">{{ token.name }}</div>
+        </div>
+        <div class="token-details">
+          <div class="token-price" *ngIf="token.priceUSD">
+            ${{ token.priceUSD }}
+          </div>
+          <div class="token-volume" *ngIf="token.volumeUSD24H && sortBy === 'volume'">
+            Vol: ${{ formatNumber(token.volumeUSD24H) }}
+          </div>
+          <div class="token-marketcap" *ngIf="token.marketCapUSD && sortBy === 'marketCap'">
+            MC: ${{ formatNumber(token.marketCapUSD) }}
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>

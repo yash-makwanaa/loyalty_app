@@ -1,0 +1,23 @@
+.featured-voucher-container {
+  column-gap: 16px;
+  overflow-x: scroll;
+  padding-bottom: 20px;
+  padding-right: 16px;
+
+  app-voucher-card {
+    min-width: 135px;
+    height: 155px;
+  }
+}
+
+.custom-border::after {
+  background: linear-gradient(-135deg, #fff 10px, transparent 0),
+    linear-gradient(135deg, #fff 10px, transparent 0);
+  background-size: 8px 15px;
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 100%;
+  height: 15px;
+}

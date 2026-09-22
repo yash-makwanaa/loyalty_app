@@ -1,0 +1,196 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: casho-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: backend.staging.casho.co
+      http:
+        paths:
+          - path: /api/user/
+            pathType: Prefix
+            backend:
+              service:
+                name: identity-service
+                port:
+                  number: 8000
+          - path: /api/connect-hub/
+            pathType: Prefix
+            backend:
+              service:
+                name: connecthub-service
+                port:
+                  number: 8010
+          - path: /api/gmail/
+            pathType: Prefix
+            backend:
+              service:
+                name: gmail-service
+                port:
+                  number: 3010
+          - path: /api/amazon/
+            pathType: Prefix
+            backend:
+              service:
+                name: amazon-service
+                port:
+                  number: 3020
+          # - path: /api/flipkart/
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: flipkart-service
+          #       port:
+          #         number: 3040
+          # - path: /api/twitter/
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: twitter-service
+          #       port:
+          #         number: 3050
+          # - path: /api/discord/
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: discord-service
+          #       port:
+          #         number: 3060
+          # - path: /api/steam/
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: steam-service
+          #       port:
+          #         number: 3070
+          # - path: /api/reward/
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: reward-service
+          #       port:
+          #         number: 3080
+          # - path: /api/quest-hub/
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: questhub-service
+          #       port:
+          #         number: 8020
+          # - path: /api/netflix/
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: netflix-service
+          #       port:
+          #         number: 3090
+          # - path: /api/takeout/
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: takeout-service
+          #       port:
+          #         number: 3100
+          - path: /api/web3/
+            pathType: Prefix
+            backend:
+              service:
+                name: web3-service
+                port:
+                  number: 3110
+          - path: /api/task-hub/
+            pathType: Prefix
+            backend:
+              service:
+                name: taskhub-service
+                port:
+                  number: 3120
+          - path: /api/insight-hub/
+            pathType: Prefix
+            backend:
+              service:
+                name: insighthub-service
+                port:
+                  number: 3140
+          - path: /api/perps/
+            pathType: Prefix
+            backend:
+              service:
+                name: perps-service
+                port:
+                  number: 8020
+          - path: /api/polymarket/
+            pathType: Prefix
+            backend:
+              service:
+                name: polymarket-service
+                port:
+                  number: 3150
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: casho-grpc-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: grpc.staging.casho.co
+      http:
+        paths:
+          - path: /taskhub
+            pathType: Prefix
+            backend:
+              service:
+                name: taskhub-grpc-service
+                port:
+                  number: 3121
+          - path: /web3
+            pathType: Prefix
+            backend:
+              service:
+                name: web3-grpc-service
+                port:
+                  number: 3111
+          - path: /notification
+            pathType: Prefix
+            backend:
+              service:
+                name: notification-grpc-service
+                port:
+                  number: 3131
+          - path: /gmail
+            pathType: Prefix
+            backend:
+              service:
+                name: gmail-grpc-service
+                port:
+                  number: 3011
+          - path: /insighthub
+            pathType: Prefix
+            backend:
+              service:
+                name: insighthub-grpc-service
+                port:
+                  number: 3141
+          - path: /perps
+            pathType: Prefix
+            backend:
+              service:
+                name: perps-grpc-service
+                port:
+                  number: 8021
+          - path: /polymarket
+            pathType: Prefix
+            backend:
+              service:
+                name: polymarket-grpc-service
+                port:
+                  number: 3151

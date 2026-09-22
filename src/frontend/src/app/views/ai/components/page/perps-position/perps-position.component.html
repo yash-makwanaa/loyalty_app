@@ -1,0 +1,9 @@
+<div>
+  @if (!isLoading && orders.length === 0) {
+    <div class="d-flex justify-content-center align-items-center h-70"></div>
+  } @else if (!isLoading) {
+    @for (position of orders; track position) {
+      <app-position-card [order]="position" (closePosition)="closePosition($event.coin)"></app-position-card>
+    }
+  }
+</div>

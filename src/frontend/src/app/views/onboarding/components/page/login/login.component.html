@@ -1,0 +1,55 @@
+<app-header [showBackBtn]="true" [showCenterIcon]="true"></app-header>
+<div class="header-padding px-4">
+  <form [formGroup]="loginFormGroup" (ngSubmit)="onSubmit()">
+    <h2 class="mt-6 large-bold title">What's your number?</h2>
+    <div class="d-flex align-items-center">
+      <div
+        (click)="openBottomSheet()"
+        class="d-flex align-items-center country-code-container me-3 ripple"
+      >
+        <img class="country-flag mx-2" [src]="country.src" alt="" />
+        <span class="small-semi-bold">{{ country.dial_code }}</span
+        ><img
+          class="ms-auto me-2"
+          srcset="
+            assets/images/icons/down-chevron.png    1x,
+            assets/images/icons/down-chevron@2x.png 2x,
+            assets/images/icons/down-chevron@3x.png 3x
+          "
+          alt=""
+        />
+      </div>
+      <mat-form-field appearance="outline" class="w-100">
+        <input
+          type="tel"
+          matInput
+          formControlName="phone"
+          minlength="7" 
+          maxlength="12"
+          placeholder="Enter Your Phone Number"
+        />
+      </mat-form-field>
+    </div>
+    <mat-checkbox class="mt-4 tiny-regular" formControlName="check">
+      <span class="content-secondary"
+        >I've read and agreed to Datalayer
+        <a
+          href="https://casho.co/pages/terms-of-service.html"
+          class="content-primary text-decoration-none"
+          >Terms of Use</a
+        >, and
+        <a href="https://casho.co/pages/privacy.html" class="content-primary text-decoration-none"
+          >Privacy Policy</a
+        >
+      </span>
+    </mat-checkbox>
+    <div class="background-primary px-4 py-6 button-container">
+      <button
+        [disabled]="!loginFormGroup.valid || clicked"
+        class="normal-bold primary-button w-100"
+      >
+        Continue
+      </button>
+    </div>
+  </form>
+</div>

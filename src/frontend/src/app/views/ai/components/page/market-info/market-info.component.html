@@ -1,0 +1,69 @@
+<app-header
+  [showBackBtn]="true"
+  [showCenterTitle]="true"
+  [centerTitle]="'Market Description'"
+></app-header>
+<div class="p-4" *ngIf="market">
+  <div class="event-header d-flex gap-2 mb-3">
+    <img [src]="market.icon" alt="icon" class="me-2" width="24" height="24" />
+    <span class="event-title normal-semi-bold">{{ market.question }}</span>
+  </div>
+  <div class="large-bold content-brand my-3">{{ getOutcomeData(market) }} Chance</div>
+  <div>
+    <p class="normal-semi-bold">About</p>
+    <div class="d-flex justify-content-between mb-2" *ngIf="market.volume">
+      <span>Volume</span>
+      <span>{{ market.volume }}</span>
+    </div>
+    <div class="d-flex justify-content-between mb-2">
+      <span>Liquidity</span>
+      <span>{{ market.liquidity }}</span>
+    </div>
+    <div class="d-flex justify-content-between mb-2">
+      <span>Start Date</span>
+      <span>{{ market.startDate | date }}</span>
+    </div>
+    <div class="d-flex justify-content-between mb-2">
+      <span>End Date</span>
+      <span>{{ market.endDate | date }}</span>
+    </div>
+  </div>
+  <div class="description mb-4">
+    <p class="normal-semi-bold section-title">Description</p>
+
+    <p class="tiny-regular description-text mb-0" [class.clamp]="!showFullDescription">
+      {{ market.description }}
+    </p>
+
+    <a class="read-more tiny-regular" *ngIf="shouldShowReadMore" (click)="toggleDescription()">
+      {{ showFullDescription ? 'Read less' : 'Read more' }}
+    </a>
+  </div>
+
+  <!-- Bottom fixed buttons like Token page -->
+  <div class="buttons d-flex justify-content-center gap-4 px-4 pb-4 background-primary">
+    <div
+      class="btn d-flex align-items-center justify-content-center content-inverse-primary br-12 token-report"
+      (click)="createMarketInsight()"
+    >
+      AI Research
+    </div>
+  </div>
+
+  <ng-container *ngFor="let price of market.outcomePrices | normalizeValue; let i = index">
+    <div *ngIf="i % 2 === 0" class="d-flex align-items-center outcome gap-3 mb-2">
+      <div
+        class="positive px-3 py-3 br-2 text-center small-regular flex-1"
+        (click)="tradeToken(market, 'Buy', market.outcomes[i])"
+      >
+        Buy {{ market.outcomes[i] }} {{ price }}
+      </div>
+      <div
+        class="negative px-3 py-3 br-2 text-center small-regular flex-1"
+        (click)="tradeToken(market, 'Buy', market.outcomes[i + 1])"
+      >
+        Buy {{ market.outcomes[i + 1] }} {{ (market.outcomePrices | normalizeValue)[i + 1] }}
+      </div>
+    </div>
+  </ng-container>
+</div>

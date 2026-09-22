@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web3-consumer-deployment
+  labels:
+    app: web3-consumer
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: web3-consumer
+  template:
+    metadata:
+      labels:
+        app: web3-consumer
+    spec:
+      initContainers:
+        - name: web3-consumer-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 2;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+
+          envFrom:
+            - configMapRef:
+                name: web3-config
+      containers:
+        - name: web3-consumer
+          image: web3/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 1024Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          command: ["npm", "run", "consumer:dev"]
+          envFrom:
+            - configMapRef:
+                name: web3-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: WEB3_AUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: WEB3_AUTH_CLIENT_ID
+            - name: WEB3_VERIFIER
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: WEB3_VERIFIER
+            - name: ENCRYPT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ENCRYPT_KEY

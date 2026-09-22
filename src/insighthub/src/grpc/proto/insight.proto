@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package insighthub;
+
+service Insight {
+  rpc dailyInsight (DailyInsightRequest) returns (DailyInsightResponse) {}
+}
+
+message DailyInsightRequest {
+}
+
+message DailyInsightResponse{
+  bool success =1;
+  string error = 2;
+  string result = 3;
+  DailyInsightRequest args = 4;
+}

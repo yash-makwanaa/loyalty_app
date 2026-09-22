@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: perps-pv
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 600Mi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "${PWD}/tmp/perps"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: perps-pvc
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 600Mi

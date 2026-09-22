@@ -1,0 +1,52 @@
+<div
+  *ngIf="brand$ | async as brand"
+  class="bottom-padding min-height-100"
+  [ngStyle]="{ 'background-color': brand.background_color }"
+>
+  <app-header [title]="brand.display_name" [bkgColor]="true" [showBackBtn]="true"></app-header>
+  <div class="text-center">
+    <div class="voucher-icon mx-auto d-flex align-items-center justify-content-center mt-8 mb-5">
+      <img class="voucher-brand-logo" [src]="brand.logo" alt="" />
+    </div>
+    <h3 class="content-inverse-primary large-regular">Select your reward</h3>
+    <div class="d-flex p-2 mx-auto gift-card-container">
+      <div
+        *ngFor="let voucher of brand.vouchers"
+        class="gift-card-outer ripple position-relative"
+        [ngStyle]="{ opacity: voucher.is_active ? '1' : '0.5' }"
+        (click)="selectVoucher(voucher)"
+      >
+        <div
+          *ngIf="
+            selectedVoucher?.id === voucher.id &&
+            selectedVoucher?.value_denominations === voucher.value_denominations
+          "
+          class="position-absolute border-effect"
+        ></div>
+        <div
+          class="gift-card-inner d-flex align-items-center justify-content-center flex-column w-100 h-100"
+        >
+          <h3 class="small-semi-bold content-secondary m-0">Gift card</h3>
+          <p class="content-primary extra-large-bold m-0">₹{{ voucher.value_denominations }}</p>
+          <p class="content-secondary tiny-semi-bold m-0">{{ voucher.reward_points }} points</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-4 redeem-btn-container" [ngStyle]="{ 'background-color': brand.background_color }">
+    <button
+      [disabled]="selectedVoucher === undefined"
+      class="redeem-btn ripple mb-4 normal-bold"
+      [ngStyle]="{ color: brand.background_color }"
+      (click)="redeemPoints()"
+    >
+      Redeem
+    </button>
+    <!-- <div
+      class="d-flex align-items-center justify-content-between tiny-regular content-inverse-primary"
+    >
+      <span (click)="openHowItWorks()">How it works</span>
+      <span (click)="openTerms()">T&C</span>
+    </div> -->
+  </div>
+</div>

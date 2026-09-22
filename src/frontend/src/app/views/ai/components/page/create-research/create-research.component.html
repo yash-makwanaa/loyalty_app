@@ -1,0 +1,94 @@
+<div class="create-research-page h-100">
+  <app-header title="Generate" [showBackBtn]="true"></app-header>
+  <div class="d-flex flex-column page-content px-4 mt-7">
+    <p class="normal-bold">What do you want to Research about?</p>
+    <p class="tiny-regular content-secondary">
+      Spin up a new interactive audio research report on any token.
+    </p>
+  </div>
+
+  <form [formGroup]="researchForm" class="header-padding bottom-padding px-4 py-3">
+    <label class="label">Token Ticker *</label>
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5 form-field">
+      <input
+        class="input"
+        matInput
+        placeholder="symbol ( eg: btc)"
+        formControlName="ticker"
+        maxlength="100"
+      />
+      <mat-hint align="end"> {{ researchForm.get('ticker')?.value?.length || 0 }} / 100 </mat-hint>
+      <mat-error *ngIf="researchForm.get('ticker')?.hasError('required')">
+        Token Ticker is required
+      </mat-error>
+    </mat-form-field>
+
+    <label class="label">Token Name *</label>
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5 form-field">
+      <input
+        class="input"
+        matInput
+        placeholder="eg: Solana"
+        formControlName="name"
+        maxlength="100"
+      />
+      <mat-hint align="end"> {{ researchForm.get('name')?.value?.length || 0 }} / 100 </mat-hint>
+      <mat-error *ngIf="researchForm.get('name')?.hasError('required')">
+        Token Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <label class="label">Token Address</label>
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5 form-field">
+      <input
+        class="input"
+        matInput
+        placeholder="eg: 9BB6NFEcjBCtnNLF.....dQbgpump"
+        formControlName="address"
+        maxlength="100"
+      />
+      <mat-hint align="end"> {{ researchForm.get('address')?.value?.length || 0 }} / 100 </mat-hint>
+    </mat-form-field>
+
+    <label class="label">Chain *</label>
+    <div class="chain-dropdown d-flex flex-column align-items-center">
+      <div
+        class="selected-option normal-regular d-flex align-items-center justify-content-center background-primary w-100 py-4"
+        (click)="toggleDropdown()"
+      >
+        <p class="mb-0">{{ selectedChain || 'Select' }}</p>
+        <img
+          src="assets/images/icons/filter-chain.svg"
+          alt=""
+          class="arrow"
+          [class.up]="dropdownOpen"
+        />
+      </div>
+
+      <ul
+        class="dropdown-list d-flex flex-column align-items-center normal-regular w-100 background-primary br-12 mt-2"
+        *ngIf="dropdownOpen"
+      >
+        <li
+          *ngFor="let chain of chains"
+          (click)="selectChain(chain); $event.stopPropagation()"
+          class="chain d-flex align-items-center justify-content-center w-100 py-2 px-3 gap-2"
+        >
+          <img *ngIf="chain.displayName !== 'Other'" [src]="chain.icon" width="20" height="20" />
+          {{ chain.displayName }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4" (click)="onSubmit()">
+      <button
+        mat-raised-button
+        color="primary"
+        class="submit-btn w-100 mt-1 mb-5 py-3 normal-bold br-8"
+        [disabled]="!researchForm.valid"
+      >
+        Generate
+      </button>
+    </div>
+  </form>
+</div>

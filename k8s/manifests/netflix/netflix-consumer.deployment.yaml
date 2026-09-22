@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: netflix-consumer-deployment
+  labels:
+    app: netflix-consumer
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: netflix-consumer
+  template:
+    metadata:
+      labels:
+        app: netflix-consumer
+    spec:
+      initContainers:
+        - name: netflix-consumer-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 2;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+
+          envFrom:
+            - configMapRef:
+                name: netflix-config
+      containers:
+        - name: netflix-consumer
+          image: netflix-engine/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          command: ["npm", "run", "consumer"]
+          envFrom:
+            - configMapRef:
+                name: netflix-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: netflix-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD

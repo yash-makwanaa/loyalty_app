@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskhub-worker-deployment
+  labels:
+    app: taskhub-worker
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: taskhub-worker
+  template:
+    metadata:
+      labels:
+        app: taskhub-worker
+    spec:
+      initContainers:
+        - name: taskhub-worker-wait-for-redis
+          image: playcent/rediscli:v1
+          command: [
+              "/bin/bash",
+              "-c",
+              "until rdcli
+              -h $REDIS_HOST
+              -p $REDIS_PORT
+              ping | grep PONG;
+              do
+              echo 'Waiting for Redis';
+              sleep 5;
+              done;
+              echo 'Redis is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: taskhub-config
+            - configMapRef:
+                name: common-config
+        - name: taskhub-worker-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: taskhub-config
+      containers:
+        - name: taskhub-worker
+          image: taskhub/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          command: ["npm", "run", "worker:dev"]
+          envFrom:
+            - configMapRef:
+                name: taskhub-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: taskhub-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: OPENAI_API_KEY
+            - name: ABLY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ABLY_API_KEY
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+            - name: INTERNAL_SERVICE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: INTERNAL_SERVICE_SECRET_KEY

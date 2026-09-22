@@ -1,0 +1,106 @@
+<div class="swap-page-container">
+  <div class="swap-container" role="form" aria-label="Swap & Bridge">
+    <!-- You Pay Section -->
+    <div class="pay-section">
+      <div class="section-header">
+        <label class="section-label">You Pay</label>
+        <div class="balance-info" *ngIf="availableBalance">
+          <span class="balance-text">Balance: {{ availableBalance }} {{ fromToken.symbol }}</span>
+        </div>
+      </div>
+      
+      <div class="amount-card" aria-labelledby="you-pay-label">
+        <div class="amount-input-container">
+          <input
+            type="number"
+            class="amount-input"
+            [(ngModel)]="fromAmount"
+            (input)="onAmountChange()"
+            (focus)="onInputFocus()"
+            (blur)="onInputBlur()"
+            placeholder="0"
+            step="0.000001"
+            min="0"
+            aria-labelledby="you-pay-label"
+          />
+          <div class="usd-value" *ngIf="usdValue">${{ usdValue }}</div>
+        </div>
+        <div class="token-selector" (click)="onFromTokenClick()" role="button" tabindex="0" aria-label="Select token to pay">
+          <div class="token-info">
+            <img [src]="fromToken.logoURI" [alt]="fromToken.symbol" class="token-logo" />
+            <div class="token-details">
+              <div class="token-symbol">{{ fromToken.symbol }}</div>
+              <div class="token-name">{{ fromToken.name }}</div>
+            </div>
+          </div>
+          <mat-icon class="chevron-down">keyboard_arrow_down</mat-icon>
+        </div>
+      </div>
+      
+      <!-- Percentage Buttons -->
+      <div class="percentage-buttons" *ngIf="availableBalance" role="group" aria-label="Quick amount">
+        <button class="pill-btn" (click)="setPercentAmount(0.25)" aria-label="Set twenty five percent">25%</button>
+        <button class="pill-btn" (click)="setPercentAmount(0.5)" aria-label="Set fifty percent">50%</button>
+        <button class="pill-btn" (click)="setPercentAmount(0.75)" aria-label="Set seventy five percent">75%</button>
+        <button class="pill-btn" (click)="setMaxAmount()" aria-label="Set max">Max</button>
+      </div>
+    </div>
+
+    <!-- Swap Button -->
+    <div class="swap-button-container">
+      <button class="swap-button" (click)="swapTokens()" aria-label="Swap tokens">
+        <mat-icon>swap_vert</mat-icon>
+      </button>
+    </div>
+
+    <!-- You Receive Section -->
+    <div class="receive-section">
+      <div class="section-header">
+        <label id="you-receive-label" class="section-label">You Receive</label>
+      </div>
+      
+      <div class="amount-card receive-card" [class.loading]="isLoadingQuote" aria-live="polite" [attr.aria-busy]="isLoadingQuote" aria-labelledby="you-receive-label">
+        <div class="amount-input-container">
+          <input
+            type="number"
+            class="amount-input"
+            [value]="toAmount"
+            readonly
+            placeholder="0"
+            aria-readonly="true"
+          />
+          <div class="usd-value" *ngIf="toUsdValue">${{ toUsdValue }}</div>
+        </div>
+        <div class="token-selector" (click)="onToTokenClick()" role="button" tabindex="0" aria-label="Select token to receive">
+          <div class="token-info">
+            <img [src]="toToken.logoURI" [alt]="toToken.symbol" class="token-logo" />
+            <div class="token-details">
+              <div class="token-symbol">{{ toToken.symbol }}</div>
+              <div class="token-name">{{ toToken.name }}</div>
+            </div>
+          </div>
+          <mat-icon class="chevron-down">keyboard_arrow_down</mat-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote error banner -->
+    <div class="quote-error" *ngIf="quoteError" role="alert">{{ quoteError }}</div>
+
+    <!-- Exchange Button -->
+    <button
+      class="exchange-button"
+      [class.loading]="isExchanging"
+      [disabled]="!fromAmount || (parseFloat(fromAmount) || 0) <= 0 || isExchanging || isLoadingQuote"
+      (click)="onExchange()"
+      aria-label="Execute exchange"
+    >
+      <div class="button-content">
+        <mat-spinner *ngIf="isExchanging" diameter="20" class="loading-spinner"></mat-spinner>
+        <span *ngIf="!isExchanging && !isLoadingQuote" class="button-text">Exchange</span>
+        <span *ngIf="isExchanging" class="button-text">Transaction processing</span>
+        <span *ngIf="isLoadingQuote" class="button-text">Getting quote...</span>
+      </div>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: identity-db-dump
+spec:
+  ttlSecondsAfterFinished: 100
+  template:
+    spec:
+      initContainers:
+        - name: identity-job-wait-for-db
+          image: playcent/psql:latest
+          command:
+            - sh
+            - -c
+            - |
+              until pg_isready -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER -d $POSTGRES_DB; do
+                echo "Waiting for database...";
+                sleep 2;
+              done;
+              echo "Database is ready."
+              echo "Copying database $POSTGRES_DB";
+              PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -h $POSTGRES_HOST \
+                -p $POSTGRES_PORT -U $POSTGRES_USER \
+                -d $POSTGRES_DB -f /tmp/identity-dump/$POSTGRES_DB.sql;
+              echo "Copying database $POSTGRES_DB complete."
+          envFrom:
+            - configMapRef:
+                name: identity-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: identity-secret
+                  key: POSTGRES_PASSWORD
+          volumeMounts:
+            - mountPath: /tmp/identity-dump
+              name: identity-dump
+      containers:
+        - name: identity-job-db-upload
+          image: amazon/aws-cli:2.17.7
+          command:
+            - sh
+            - -c
+            - |
+              echo "Uploading dump file to S3...";
+              AWS_ACCESS_KEY_ID=$AWS_S3_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_S3_SECRET_ACCESS_KEY \
+              aws s3 cp /tmp/identity-dump/$POSTGRES_DB.sql \
+              s3://$AWS_BUCKET_DB_DUMP/$(date +%Y-%m-%d-%H-%M)/identity.sql --region $AWS_REGION
+              echo "Dump file upload to S3 completed...";
+          envFrom:
+            - configMapRef:
+                name: identity-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: AWS_S3_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: AWS_S3_ACCESS_KEY_ID
+            - name: AWS_S3_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: AWS_S3_SECRET_ACCESS_KEY
+          volumeMounts:
+            - mountPath: /tmp/identity-dump
+              name: identity-dump
+      restartPolicy: Never
+      volumes:
+        - name: identity-dump
+          emptyDir: {}

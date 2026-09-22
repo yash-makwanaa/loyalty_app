@@ -1,0 +1,43 @@
+<div class="background-primary px-4 pb-4 data-connection-card-container">
+  <div class="pt-8 px-6 pb-6 platform-logo-container">
+    <div class="d-flex align-items-center justify-content-center">
+      <img class="platform-data-icon" [src]="data.platform.icon" alt="" />
+    </div>
+  </div>
+  <div class="pb-4">
+    <h1 class="extra-large-bold pb-8 px-6 text-center mb-2">
+      Connect {{ data.platform.template_variables.app_name }} to Datalayer & Automate Your Workflow
+    </h1>
+    <div *ngFor="let term of terms; let i = index" class="mb-7">
+      <div class="d-flex justify-content-between align-items-center ripple" (click)="toggle(i)">
+        <div class="normal-semi-bold">{{ term.title }}</div>
+        <img
+          id="term-icon-{{ i }}"
+          class="img-24"
+          srcset="
+            assets/images/icons/down-chevron.png    1x,
+            assets/images/icons/down-chevron@2x.png 2x,
+            assets/images/icons/down-chevron@3x.png 3x
+          "
+          alt=""
+        />
+      </div>
+      <div id="term-content-{{ i }}" class="tiny-regular content-secondary mt-3 px-4 terms-content">
+        <ul>
+          <li *ngFor="let content of term.contents">{{ content }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="background-primary position-fixed py-5 px-4 bottom-0 left-0 right-0">
+  <button class="normal-bold primary-button w-100 ripple" (click)="closeBottomSheet(true)">
+    Consent
+  </button>
+  <button
+    class="background-primary normal-bold content-brand ripple w-100 mt-2 decline-btn"
+    (click)="closeBottomSheet(false)"
+  >
+    Decline
+  </button>
+</div>

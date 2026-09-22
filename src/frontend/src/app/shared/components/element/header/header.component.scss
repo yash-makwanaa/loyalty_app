@@ -1,0 +1,23 @@
+.header-container {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-top: env(safe-area-inset-top);
+}
+
+.icon-left {
+  width: 24px;
+}
+
+.referral-tile {
+  border-radius: 30px;
+  border: 1px solid #eaeaf3;
+}
+
+.primary-back-icon {
+  filter: invert(1);
+}
+
+.inverse-primary-title-color {
+  color: var(--content-inverse-primary);
+}

@@ -1,0 +1,11 @@
+# Use the official Alpine image
+FROM alpine:3.18
+
+# Install PostgreSQL 14 client
+RUN apk update && \
+    apk add --no-cache \
+    postgresql14-client \
+    bash
+
+# Set the default command to use the PostgreSQL client
+CMD ["sh"]

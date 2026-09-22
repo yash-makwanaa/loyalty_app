@@ -1,0 +1,105 @@
+<div class="swap-info d-flex align-items-center">
+  <div class="chip">
+    <div class="logo-wrapper position-relative">
+      <img
+        height="18"
+        width="18"
+        [src]="swap?.sellTokenLogo"
+        onerror="this.src = 'assets/images/icons/ic_unknown_ticker.svg'"
+        alt=""
+        class="token-logo"
+      />
+      <div class="chain-logo-wrapper">
+        <img
+          height="8"
+          width="8"
+          [src]="getChainIcon(swap?.fromChain)"
+          onerror="this.src = 'assets/images/icons/ic_unknown_chain.svg'"
+          alt=""
+          class="chain-logo-absolute"
+        />
+      </div>
+    </div>
+
+    <div class="d-flex flex-column swap-items">
+      <div class="mb-0 token-amount align-items-center" (click)="toggleAmount()">
+        <span class="font-weight-400">{{ formatAmount(swap?.amount) }}</span>
+      </div>
+      <p class="mb-0 font-weight-400">{{ swap?.sellTokenTicker }}</p>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column">
+    <p>Swap</p>
+    <img src="assets/images/icons/arrow-icon.svg" />
+  </div>
+
+  <div class="chip">
+    <div class="logo-wrapper position-relative">
+      <img
+        height="18"
+        width="18"
+        [src]="swap?.buyTokenLogo"
+        onerror="this.src = 'assets/images/icons/ic_unknown_ticker.svg'"
+        alt=""
+        class="token-logo"
+      />
+      <div class="chain-logo-wrapper">
+        <img
+          height="8"
+          width="8"
+          [src]="getChainIcon(swap?.fromChain)"
+          onerror="this.src = 'assets/images/icons/ic_unknown_chain.svg'"
+          alt=""
+          class="chain-logo-absolute"
+        />
+      </div>
+    </div>
+
+    <div class="d-flex flex-column">
+      <div class="mb-0 token-amount swap-items align-items-center" (click)="toggleAmount()">
+        <span class="font-weight-400">{{
+      txStatuses?.[0]?.receivingAmount && txStatuses?.[0]?.receivingDecimals
+        ? formatTokenAmount(txStatuses[0].receivingAmount, txStatuses[0].receivingDecimals)
+        : formatAmount(swap?.amount)
+        }}</span>
+      </div>
+      <p class="mb-0 font-weight-400">{{ swap?.buyTokenTicker }}</p>
+    </div>
+  </div>
+
+  <div class="d-flex icons">
+    <div (click)="redirectToTxLink()">
+      <img width="16" height="16" src="assets/images/icons/link-icon.svg" alt="" />
+    </div>
+    <img
+      class="status-icon"
+      width="16"
+      height="16"
+      [srcset]="getStatusIcon(swap?.status)"
+      alt=""
+      (click)="toggleErrorPopup()"
+      [class.clickable]="
+        swap?.status === 'Failed' || swap?.status === 'Not_Found' || swap?.status === 'Invalid'
+      "
+    />
+  </div>
+
+  <div
+    class="transaction-popup d-flex align-items-center justify-content-center position-fixed w-100 h-100 z-index-2"
+    *ngIf="showErrorPopup"
+  >
+    <div class="popup-content background-primary text-center py-6 px-8">
+      <p class="popup-message content-primary font-14 font-weight-400 mb-5">Transaction failed</p>
+      <div class="error-message content-primary font-12 font-weight-400 mb-5">
+        {{ errorMessage }}
+      </div>
+      <button
+        class="popup-button content-inverse-primary font-14 font-weight-400 px-4 py-2"
+        (click)="closeErrorPopup()"
+      >
+        OK
+      </button>
+    </div>
+  </div>
+</div>

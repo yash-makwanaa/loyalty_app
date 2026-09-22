@@ -1,0 +1,106 @@
+<div class="background-secondary page-container">
+  <app-header
+    [showBackBtn]="false"
+    [showRightIcon1]="true"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+
+  <div class="p-4 mt-60">
+    <h3 class="normal-semi-bold m-0 mb-3">All Markets</h3>
+
+    <form class="search-wrapper mb-2" role="search" (submit)="onSearch(); $event.preventDefault()">
+      <div class="search-field">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search events..."
+          autocomplete="off"
+          inputmode="text"
+          [attr.aria-label]="'Search prediction markets'"
+          [value]="searchText"
+          (input)="searchText = $any($event.target).value"
+        />
+        <button
+          type="button"
+          class="clear-btn"
+          *ngIf="searchText?.length"
+          (click)="clearSearch()"
+          aria-label="Clear search"
+        >×</button>
+        <button type="submit" class="submit-btn" aria-label="Search">Search</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="whale-feed px-5 py-2 background-secondary" (scroll)="onScrollFetchMore($event)">
+  <div
+    *ngFor="let event of events"
+    class="event-card mb-5 br-3 p-4"
+    (click)="handleEventClick(event)"
+  >
+    <div class="event-header d-flex align-items-center justify-content-between mb-3">
+      <div class="d-flex align-items-center gap-2">
+        <img [src]="event.icon" alt="icon" width="24" height="24" />
+        <span class="event-title small-semi-bold">{{ event.title }}</span>
+      </div>
+
+      <app-progress-bar
+        *ngIf="event.markets.length === 1"
+        [value]="getPriceValue(event)"
+        [radius]="50"
+        [stroke]="8"
+        [color]="getProgressBarColor(getPriceValue(event))"
+        background="#e5e5e5"
+        class="ms-2"
+      ></app-progress-bar>
+    </div>
+
+    <div class="markets mb-2">
+      <ng-container *ngIf="event.markets.length > 1; else singleMarket">
+        <div
+          *ngFor="let market of getTopMarkets(event.markets)"
+          class="market-card d-flex justify-content-between mb-3"
+        >
+          <div class="market-title small-regular mb-2 truncate-word">
+            {{ market.question }}
+          </div>
+
+          <div class="outcomes d-flex gap-3">
+            <div
+              *ngFor="let item of getOutcomeData(market); let i = index"
+              class="d-flex align-items-center"
+            >
+              <span *ngIf="i === 0" class="tiny-semi-bold me-1">{{ item.price }}</span>
+              <span
+                class="outcome-label px-2 py-1 gap-3"
+                [ngClass]="{ positive: i === 0, negative: i === 1 }"
+              >
+                {{ item.label }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #singleMarket>
+        <div class="outcomes d-flex justify-content-between mt-4 gap-4">
+          <div *ngFor="let item of getOutcomeData(event.markets[0]); let i = index" class="flex-1">
+            <span
+              class="d-flex w-100 px-3 py-3 br-2 justify-content-center"
+              [ngClass]="{ positive: i === 0, negative: i === 1 }"
+            >
+              {{ item.label }}
+            </span>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="market-volume tiny-regular content-secondary mt-4">
+      ${{ event.volume | formatValues }} Vol.
+    </div>
+  </div>
+  </div>
+  <app-bottom-navigation [activeTab]="'Predict'"></app-bottom-navigation>
+</div>

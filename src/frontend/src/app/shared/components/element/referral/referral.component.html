@@ -1,0 +1,28 @@
+<div class="background-primary d-flex flex-column align-items-center pt-6 my-4 border-radius-16">
+  <h3 class="extra-large-bold m-0">Refer and Earn</h3>
+  <p class="normal-regular d-flex align-items-center">
+    50
+    <img
+      class="mx-1"
+      srcset="
+        assets/images/icons/casho.png    1x,
+        assets/images/icons/casho@2x.png 2x,
+        assets/images/icons/casho@3x.png 3x
+      "
+      alt=""
+    />
+    for every successful referral
+  </p>
+  <button (click)="onReferClick()" class="py-2 px-8 ripple normal-semi-bold mb-5 refer-now-btn">
+    Refer now
+  </button>
+  <img
+    class=" "
+    [srcset]="
+      showIcon1
+        ? 'assets/images/refer-and-earn-1.png    1x, assets/images/refer-and-earn-1@2x.png 2x, assets/images/refer-and-earn-1@3x.png 3x'
+        : 'assets/images/refer-and-earn.png    1x, assets/images/refer-and-earn@2x.png 2x, assets/images/refer-and-earn@3x.png 3x'
+    "
+    alt=""
+  />
+</div>

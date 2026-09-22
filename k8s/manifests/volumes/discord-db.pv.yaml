@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: discord-pv
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 700Mi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "${PWD}/tmp/discord"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: discord-pvc
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 700Mi
+

@@ -1,0 +1,53 @@
+<app-header
+  [showBackBtn]="false"
+  [showCenterIcon]="true"
+  [bkgClass]="'background-primary'"
+></app-header>
+<div class="header-padding bottom-padding px-4">
+  <div *ngIf="isLoading()" class="loading-container">
+    <p>Loading...</p>
+  </div>
+
+  <div *ngIf="!isLoading() && group()" class="content">
+    <h2 class="mt-6 mb-4 large-bold title">You're in!</h2>
+
+    <!-- Group Info -->
+    <div class="group-header mb-6">
+      <img
+        *ngIf="group()?.imageUrl"
+        [src]="group()?.imageUrl"
+        [alt]="group()?.name"
+        class="group-image-large"
+      />
+      <h3 class="group-title mt-4">{{ group()?.name }}</h3>
+      <p class="group-stats">
+        {{ members().length }} members • {{ group()?.memberCount || 0 }} total
+      </p>
+    </div>
+
+    <!-- Members List -->
+    <div class="members-list mb-6">
+      <div
+        *ngFor="let member of members(); let i = index"
+        class="member-item"
+      >
+        <div class="member-avatar" [style.background]="getAvatarColor(member.userId)">
+          {{ getMemberInitial(member) }}
+        </div>
+        <div class="member-info">
+          <p class="member-name">{{ getMemberDisplayName(member) }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next Button -->
+    <button class="next-btn w-100" (click)="onNext()">
+      Next
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading() && errorMessage()" class="error-container">
+    <p class="error-text">{{ errorMessage() }}</p>
+  </div>
+</div>
+

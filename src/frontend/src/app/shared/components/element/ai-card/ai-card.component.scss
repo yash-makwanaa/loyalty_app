@@ -1,0 +1,39 @@
+.ai-chat-card {
+  border-radius: 14px;
+  background: rgb(248, 242, 255, 0.8);
+}
+
+.chat-ai-agent-icon {
+  width: 24px;
+}
+
+.chat-input {
+  border: none;
+  padding: 12px 14px;
+  color: #f6f6f6;
+  border-radius: 16px;
+  border-bottom-left-radius: 0;
+}
+
+.chat-input:disabled {
+  background: transparent !important;
+}
+
+.chat-input-box {
+  border-radius: 16px;
+  border-bottom-left-radius: 0;
+  border: 1px solid #f6f6f6;
+  width: 95%;
+}
+
+.chat-btn {
+  right: 14px;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

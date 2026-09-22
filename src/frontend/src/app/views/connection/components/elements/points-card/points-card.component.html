@@ -1,0 +1,21 @@
+<div class="background-primary p-4 content-primary my-4 card-border">
+  <h3 class="mb-2 points-earned-text">Points earned</h3>
+  <h3
+    *ngIf="!isRewardsProcessed"
+    class="mb-0 rewards-processing-text d-flex align-items-center justify-content-between"
+  >
+    Points are processing
+    <span class="loader"></span>
+  </h3>
+  <p *ngIf="isRewardsProcessed" class="d-flex align-items-center points-earned m-0">
+    <img
+      class="me-1 img-28"
+      srcset="
+        assets/images/icons/casho.png    1x,
+        assets/images/icons/casho@2x.png 2x,
+        assets/images/icons/casho@3x.png 3x
+      "
+      alt=""
+    />{{ (totalPoints$ | async) ?? '' }}
+  </p>
+</div>

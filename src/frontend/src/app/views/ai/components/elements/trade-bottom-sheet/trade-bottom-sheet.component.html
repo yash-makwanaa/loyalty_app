@@ -1,0 +1,53 @@
+<div class="trade-sheet p-4">
+  <div>
+    <h3>{{ data.market.action }}</h3>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="small-semi-bold market-title">{{ data.market.question }}</h3>
+    <img src="assets/images/icons/close.svg" alt="" class="mb-6" height="12" (click)="close()" />
+  </div>
+
+  <div class="trade-amount d-flex justify-content-between align-items-center mb-3 p-4">
+    <div class="icon-btn" (click)="decreaseAmount(1)">
+      <img src="assets/images/icons/decrement.svg" alt="" width="30" height="30" />
+    </div>
+
+    <div class="d-flex flex-column align-items-center">
+      <p class="content-inactive amount">{{ this.amount }}</p>
+      <p class="content-secondary normal-bold">Shares</p>
+    </div>
+
+    <div class="icon-btn" (click)="increaseAmount(1)">
+      <img src="assets/images/icons/increment.svg" alt="" width="30" height="30" />
+    </div>
+  </div>
+  <div class="d-flex align-items-center justify-content-center mb-4">
+    <p class="small-semi-bold content-secondary">
+      Buying {{ amount }} shares @
+      {{ getCurrentPrice() }}
+    </p>
+  </div>
+
+  <!-- Dollar value and winnings display -->
+  <div class="d-flex flex-column align-items-center mb-4" *ngIf="amount > 0">
+    <div class="d-flex align-items-center mb-2">
+      <span class="small-semi-bold content-secondary me-2">Cost:</span>
+      <span class="small-semi-bold">${{ getDollarValue() | number:'1.2-2' }}</span>
+    </div>
+    <div class="d-flex align-items-center">
+      <span class="small-semi-bold content-secondary me-2">To win:</span>
+      <span class="small-semi-bold text-success">${{ getPotentialWinnings() | number:'1.2-2' }}</span>
+    </div>
+  </div>
+
+
+  <button class="confirm-btn w-100 py-3" (click)="confirmTrade()">
+    Buy {{ getCurrentOutcome() }}
+  </button>
+
+  <p class="tiny-regular text-center mt-3">
+    By trading, you agree to the
+    <a href="#">Terms of Use</a>.
+  </p>
+</div>

@@ -1,0 +1,7 @@
+enum TOPICS {
+  SCHEDULER = 'SCHEDULER',
+  INSIGHT_HUB = 'INSIGHT_HUB',
+  WEB3 = 'WEB3',
+}
+
+export default TOPICS;

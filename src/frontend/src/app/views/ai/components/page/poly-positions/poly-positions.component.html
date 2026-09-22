@@ -1,0 +1,59 @@
+<div class="positions-container p-4">
+  <div class="" *ngFor="let pos of positions">
+    <div *ngIf="!pos.redeemable" class="order-wrapper br-3 p-3 mb-3">
+      <div class="d-flex justify-content-between mb-5">
+        <div class="d-flex gap-3" (click)="navigateToMarketByCondition(pos.condition_id)">
+          <img [src]="pos.icon" alt="" class="logo" width="20" height="20" />
+          <div class="small-semi-bold title-ellipsis">{{ pos.title }}</div>
+        </div>
+        <div class="d-flex gap-3">
+          <div class="d-flex flex-column small-regular align-items-center">
+            <p class="mb-0">
+              ${{ pos.cur_price | formatValues }}
+            </p>
+            <p
+              class="change"
+              [ngClass]="{ negative: pos.percent_pnl < 0, positive: pos.percent_pnl > 0 }"
+            >
+              {{ pos.percent_pnl > 0 ? '+' : '' }}{{ pos.percent_pnl | formatValues }}%
+            </p>
+          </div>
+          <span class="dropdown-btn" (click)="$event.stopPropagation(); toggleExpand(pos.condition_id)">
+            <img
+              src="assets/images/icons/down-chevron.svg"
+              alt=""
+              [ngClass]="{ rotated: expandedMap[pos.condition_id] }"
+            />
+          </span>
+        </div>
+      </div>
+
+      <div class="card-footer" *ngIf="expandedMap[pos.condition_id]">
+        <div class="small-regular w-100 mb-2">
+          ${{ pos.initial_value | formatValues }} on
+          <span class="yes">{{ pos.outcome }}</span>
+          to win ${{ pos.size | formatValues }}
+        </div>
+
+        <div class="d-flex justify-content-between align-items-flex-end tiny-regular">
+          <div class="d-flex gap-3">
+            <div class="d-flex flex-column">
+              <p class="content-secondary">AVG</p>
+              <p class="tiny-semi-bold">${{ pos.avg_price | formatValues }}</p>
+            </div>
+            <div class="d-flex flex-column">
+              <p class="content-secondary">NOW</p>
+              <p class="tiny-semi-bold">${{ pos.cur_price | formatValues }}</p>
+            </div>
+          </div>
+
+          <div class="actions d-flex align-items-center btn">
+            <span class="small-semi-bold" (click)="openSellSheet(pos)">Sell</span>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

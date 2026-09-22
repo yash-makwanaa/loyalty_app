@@ -1,0 +1,28 @@
+<div class="wallet-card p-5">
+  <h6 class="small-regular">{{ wallet.walletType }}</h6>
+  <div class="d-flex align-items-center justify-content-between">
+    <p class="tiny-regular mb-0 text-truncate">{{ wallet.publicAddress }}</p>
+    <div class="d-flex align-items-center position-relative">
+      <img
+        (click)="copyPublicAddress(wallet.publicAddress)"
+        class="me-5 ripple"
+        srcset="
+          assets/images/icons/copy.png    1x,
+          assets/images/icons/copy@2x.png 2x,
+          assets/images/icons/copy@3x.png 3x
+        "
+        alt=""
+      />
+      <img
+        class="opacity-60"
+        srcset="
+          assets/images/icons/settings.png    1x,
+          assets/images/icons/settings@2x.png 2x,
+          assets/images/icons/settings@3x.png 3x
+        "
+        alt=""
+      />
+      <div *ngIf="showCopiedText" class="position-absolute address-copied px-3">Copied</div>
+    </div>
+  </div>
+</div>

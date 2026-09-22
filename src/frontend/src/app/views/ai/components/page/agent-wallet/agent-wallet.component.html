@@ -1,0 +1,83 @@
+<div class="header-padding wallet-container min-height-100">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header title="Wallet" [showBackBtn]="true"></app-header>
+  <div class="content-primary px-4 pt-4">
+    <h1 class="mb-1 large-bold">Agent wallets</h1>
+    <p class="mb-3 font-14 content-secondary">
+      Fund these wallets to allow the agent to interact with blockchains
+    </p>
+    <p class="d-flex justify-content-center amount">${{ total$ | async | number : '1.2-2' }}</p>
+
+    <div
+      class="action-btn-container normal-bold my-8 d-flex align-items-center justify-content-center"
+    >
+      <div
+        class="send-btn ripple d-flex align-items-center font-weight-400 font-14"
+        (click)="openAddresses()"
+      >
+        <img
+          class="mb-2"
+          srcset="
+            assets/images/icons/deposit.png    1x,
+            assets/images/icons/deposit@2x.png 2x,
+            assets/images/icons/deposit@3x.png 3x
+          "
+          alt=""
+        />
+        DEPOSIT
+      </div>
+      <div class="receive-btn ripple d-flex align-items-center font-weight-400 font-14 opacity-60">
+        <img
+          class="mb-2"
+          srcset="
+            assets/images/icons/send.png    1x,
+            assets/images/icons/send@2x.png 2x,
+            assets/images/icons/send@3x.png 3x
+          "
+          alt=""
+        />
+        SEND
+      </div>
+      <div class="receive-btn ripple d-flex align-items-center font-weight-400 font-14" (click)="openSwap()">
+        <img
+          class="mb-2"
+          srcset="
+            assets/images/icons/trade.png    1x,
+            assets/images/icons/trade@2x.png 2x,
+            assets/images/icons/trade@3x.png 3x
+          "
+          alt=""
+        />
+        TRADE
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="wallet-tabs tiny-bold text-transform-none py-5">
+    <span class="active">Tokens</span>
+    <span>NFTs</span>
+    <span>Pools</span>
+    <span>Activities</span>
+  </div> -->
+
+  <!-- <div class="content-secondary small-bold text-center">No tokens to show</div> -->
+  <div class="wallet-img d-flex justify-content-center">
+    <img
+      class="mb-2"
+      srcset="
+        assets/images/wallet.png    1x,
+        assets/images/wallet@2x.png 2x,
+        assets/images/wallet@3x.png 3x
+      "
+      alt=""
+    />
+  </div>
+</div>

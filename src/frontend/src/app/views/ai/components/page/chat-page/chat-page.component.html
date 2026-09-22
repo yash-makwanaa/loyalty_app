@@ -1,0 +1,73 @@
+<div class="header-padding position-relative chat-background w-100 chat-page-container">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header
+    [showRightIcon1]="true"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+    [centerTitle]="agentDetails?.text"
+    [showCenterTitle]="true"
+    [showBackBtn]="true"
+  ></app-header>
+  <div class="content-primary position-relative p-4">
+    <div
+      *ngIf="agentDetails"
+      class="d-flex align-items-center justify-content-center flex-column agent-prompt"
+    >
+      <div
+        class="background-primary d-flex align-items-center justify-content-center agent-img img-64"
+      >
+        <img class="img-40" [srcset]="agentDetails.imgSrcset" alt="" />
+      </div>
+      <p class="small-regular content-primary m-3 text-center">
+        {{ agentDetails.placeholderText }}
+      </p>
+    </div>
+    <ng-container *ngFor="let message of messages$ | async">
+      <app-user-message
+        *ngIf="message.role === 'human' && message.content !== null"
+        [message]="message.content"
+      ></app-user-message>
+      <app-assistant-message
+        *ngIf="message.role === 'ai' && message.content !== null"
+        [message]="message.content"
+      ></app-assistant-message>
+    </ng-container>
+
+    <div *ngIf="isAssistantResponding$ | async" class="d-flex align-items-center p-2">
+      <img
+        class="img-24"
+        srcset="
+          assets/images/icons/assistant.png    1x,
+          assets/images/icons/assistant@2x.png 2x,
+          assets/images/icons/assistant@3x.png 3x
+        "
+        alt=""
+      />
+      <div class="ms-3">
+        <img src="assets/gif/assistant-typing.gif" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <div
+    [ngStyle]="
+      isTextareaFocused ? { bottom: '0' } : { bottom: 'calc(env(safe-area-inset-bottom) + 52px)' }
+    "
+    class="position-fixed chat-background w-100 px-2 py-4 chatbox-input chat-component-input"
+  >
+    <app-chat-input
+      [aiTasks]="agentDetails?.agentPrompts || aiTasks"
+      (onTextareaFocusChanged)="onTextareaFocusChange($event)"
+      (message)="onSendMessage($event)"
+    ></app-chat-input>
+  </div>
+  <app-bottom-navigation *ngIf="!isTextareaFocused" activeTab="Chat"></app-bottom-navigation>
+</div>

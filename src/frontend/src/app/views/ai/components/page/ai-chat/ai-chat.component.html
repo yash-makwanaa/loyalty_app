@@ -1,0 +1,65 @@
+<div class="header-padding position-relative background-secondary w-100 page-container">
+ 
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header title="AI" [showBackBtn]="true"></app-header>
+  <div
+    *ngIf="type === AITASKTYPE.PLATFORMINSIGHTS"
+    class="content-primary position-relative p-4 z-index-2"
+  >
+    <h3 class="extra-large-bold text-center">LLM Insights</h3>
+    <div class="d-flex py-2 mb-5 llm-insights-card-container">
+      <div
+        *ngFor="let platform of platforms$ | async"
+        class="d-flex align-items-center background-primary ps-4 llm-insights-card ripple"
+      >
+        <img class="me-3 platform-icon-img" [src]="platform.icon" alt="" />{{
+          platform.display_name
+        }}
+        Insights
+      </div>
+    </div>
+
+    <h3 class="extra-large-bold text-center">Visual Insights</h3>
+    <div class="py-2 px-1 platform-insights-container">
+      <div
+        *ngFor="let platform of getPlatforms(platforms$ | async)"
+        (click)="openInsights(platform)"
+        class="d-flex align-items-center ripple justify-content-center platform-insight position-relative"
+        [ngClass]="isInsightAvailable(platform) ? 'active' : ''"
+      >
+        <img
+          *ngIf="isInsightAvailable(platform)"
+          srcset="
+            assets/images/platform-icon-bg.png    1x,
+            assets/images/platform-icon-bg@2x.png 2x,
+            assets/images/platform-icon-bg@3x.png 3x
+          "
+          alt=""
+        />
+        <img
+          *ngIf="!isInsightAvailable(platform)"
+          srcset="
+            assets/images/platform-icon-inactive-bg.png    1x,
+            assets/images/platform-icon-inactive-bg@2x.png 2x,
+            assets/images/platform-icon-inactive-bg@3x.png 3x
+          "
+          alt=""
+        />
+        <img
+          [ngClass]="isInsightAvailable(platform) ? 'active-insight' : 'inactive-insight'"
+          class="position-absolute"
+          [src]="platform.icon"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+</div>

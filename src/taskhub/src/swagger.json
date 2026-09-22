@@ -1,0 +1,385 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Casho Swagger",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/api"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Taskhub",
+      "description": "All api endpoints related to the task-hub data connection"
+    }
+  ],
+  "paths": {
+    "/task-hub/connect": {
+      "get": {
+        "tags": [
+          "Taskhub"
+        ],
+        "summary": "Gets the auth url for task-hub permissions",
+        "description": "Update an existing pet by Id",
+        "operationId": "get auth url",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoogleAuthUrl"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/task-hub/verify-code":{
+      "post":{
+        "tags": [
+          "Taskhub"
+        ],
+        "summary": "Provide the retrived code from task-hub verification for further processin of data",
+        "description": "Code is retrived and the task-hub account is created or updated accordingly",
+        "operationId": "post the code for process",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "requestBody":{
+          "required": true,
+          "content": {
+            "application/json": {  
+              "schema": {
+                "$ref": "#/components/schemas/verify-code"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/message"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/task-hub/deactivate-account":{
+      "post":{
+        "tags": [
+          "Taskhub"
+        ],
+        "summary": "Provide the email for the user which is to be deactivated",
+        "description": "email is retrived and the task-hub account is deactivated for the specific user",
+        "operationId": "email for the account to deactivate",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/deactivate-account-body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deactivate-account-response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/task-hub/view": {
+      "get": {
+        "tags": [
+          "Taskhub"
+        ],
+        "summary": "Gets the Taskhub platform data",
+        "description": "get all the data from all the connected accounts ",
+        "operationId": "get platform view data",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/view"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+     "/task-hub/records": {
+      "get": {
+        "tags": [
+          "Taskhub"
+        ],
+        "summary": "Gets platforms orders history",
+        "description": "get all the orders for  all the connected accounts ",
+        "operationId": "get platform orders data",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "parameters":[
+          {
+             "name": "limit",
+             "in": "query",
+             "description": "the platform for which orders is needed",
+             "required": true,
+             "schema": {
+               "type": "number"
+             }
+          },
+          {
+             "name": "offset",
+             "in": "query",
+             "description": "the platform for which orders is needed",
+             "required": true,
+             "schema": {
+               "type": "number"
+             }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/records"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "GoogleAuthUrl": {
+        "type": "object",
+        "properties": {
+          "google_auth_url": {
+            "type": "string"
+          }
+        }
+      },
+      "message": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "ok"
+          }
+        }
+      },
+      "verify-code": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "deactivate-account-body": {
+        "type": "object",
+        "properties": {
+          "user_email": {
+            "type": "string"
+          }
+        }
+      },
+      "deactivate-account-response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string"
+          },
+          "user_email": {
+            "type": "string"
+          },
+          "platforms": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "lastFetch": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "records": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "refresh_token": {
+            "type": "string"
+          },
+          "last_sync": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "pending_job_count": {
+            "type": "integer"
+          }
+        }
+      },
+       "view": {
+        "type": "object",
+        "properties": {
+          "points": {
+            "type": "object",
+            "properties":{
+              "value":{
+                "type":"number"
+              },
+              "decimals":{
+                "type":"number"
+              }
+            }
+          },
+          "accounts":{
+            "type":"object",
+            "properties":{
+              "connected_accounts":{
+                "type":"array",
+                "items":{
+                  "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string"
+          },
+          "user_email": {
+            "type": "string"
+          },
+          "platforms": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "last_fetch": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "records": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "refresh_token": {
+            "type": "string"
+          },
+          "last_sync": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "pending_job_count": {
+            "type": "integer"
+          }
+        }
+                }
+              },
+              "max_accounts":{
+                "type":"number"
+              }
+            }
+          },
+          "sub_platforms":{
+            "type":"object",
+            "properties":{
+              "has_pending_jobs":{
+                "type":"boolean"
+              },
+              "platform_items":{
+                "type":"array",
+                "items":{
+                  "type":"object",
+                  "properties":{
+                    "display_name":{"type":"string"},
+                    "platform": {"type":"string"},
+                    "icon": {"type":"string"},
+                    "records": {"type":"number"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "records":{
+        "type":"array",
+        "items":{
+          "type":"object",
+          "properties":{
+            "title":{
+              "type":"string" 
+            },
+            "subtitle":{
+              "type":"string"
+            },
+            "date":{
+              "type":"string"
+            },
+            "weight":{
+              "type":"string"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+        "BearerAuth": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+  }
+}

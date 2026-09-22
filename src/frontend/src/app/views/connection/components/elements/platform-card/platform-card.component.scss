@@ -1,0 +1,25 @@
+.platform-icon-wrapper {
+  min-height: 50px;
+  min-width: 50px;
+}
+
+.platform-icon-wrapper > img {
+  max-width: 40px;
+}
+
+.platform-content-wrapper {
+  white-space: nowrap;
+  border-top: 1px solid #eaeaf3;
+}
+
+.state-border-top {
+  border-top: 1px solid #eaeaf3;
+}
+
+.coming-soon-wrapper {
+  border-top: 1px solid #eaeaf3;
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

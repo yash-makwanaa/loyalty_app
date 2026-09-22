@@ -1,0 +1,47 @@
+.data-connection-card-container {
+  height: calc(100% - 124px);
+  overflow-y: scroll;
+  color: #000;
+}
+
+.platform-logo-container {
+  background-color: white;
+  position: sticky;
+  top: 0;
+}
+
+.casho-logo-img {
+  height: 53px;
+  width: 53px;
+}
+
+.arrow-icon-container {
+  width: 60px;
+}
+
+.arrow-icon-container .icon-1 {
+  left: 6px;
+}
+
+.arrow-icon-container .icon-2 {
+  left: 19px;
+}
+
+.arrow-icon-container .icon-3 {
+  left: 32px;
+}
+
+.platform-data-icon {
+  max-width: 55px;
+}
+
+.terms-content {
+  transition-duration: 4s;
+  white-space: pre-line;
+}
+
+.decline-btn {
+  border-radius: 8px;
+  border: 1px solid #6c4efe;
+  height: 48px;
+}

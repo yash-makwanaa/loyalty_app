@@ -1,0 +1,125 @@
+<div class="header-padding background-secondary min-height-100">
+  <app-header title="About the quest" [showBackBtn]="true"></app-header>
+
+  <div *ngIf="quest$ | async as quest" class="p-4">
+    <div class="background-primary content-primary mb-3 card-border">
+      <div class="p-1 d-flex align-items-center justify-content-center quest-banner-wrapper">
+        <img class="w-100" [src]="quest.bannerSrc" alt="" />
+      </div>
+      <p class="tiny-bold text-transform-none m-0 ps-4 pt-1 pb-2">{{ quest.info }}</p>
+    </div>
+
+    <!-- <h3 class="normal-semi-bold">Steps to the quest</h3> -->
+    <div class="background-primary content-primary p-4 mb-3 d-flex align-items-center card-border">
+      <div class="flex-grow-1">
+        <h3 class="tiny-bold text-transform-none m-0">
+          Connect your {{ platform?.display_name | titlecase }} account
+        </h3>
+      </div>
+      <button
+        (click)="openSetup()"
+        *ngIf="platform?.connection_state?.key !== 'view'"
+        class="background-brand ripple py-2 px-3 tiny-bold text-transform-none connect-btn"
+      >
+        Connect
+      </button>
+      <img
+        class="img-30"
+        *ngIf="platform?.connection_state?.key == 'view'"
+        srcset="
+          assets/images/icons/tabler_circle-check-filled.png    1x,
+          assets/images/icons/tabler_circle-check-filled@2x.png 2x,
+          assets/images/icons/tabler_circle-check-filled@3x.png 3x
+        "
+        alt=""
+      />
+    </div>
+
+    <ng-container *ngIf="pendingActions(quest.actions)?.length !== 0">
+      <h3
+        class="normal-semi-bold"
+        [ngStyle]="{ opacity: platform?.connection_state?.key !== 'view' ? '0.5' : '1' }"
+      >
+        Tasks
+      </h3>
+      <div
+        [ngStyle]="{ opacity: platform?.connection_state?.key !== 'view' ? '0.5' : '1' }"
+        *ngFor="let action of pendingActions(quest.actions); let i = index"
+        class="background-primary content-primary p-4 mb-3 d-flex align-items-center card-border"
+      >
+        <div>
+          <img class="action-icon" alt="" [src]="action.icon" />
+        </div>
+        <div class="px-3 flex-grow-1">
+          <h3 class="tiny-bold text-transform-none m-0 mb-2">
+            {{ action.action_display_text }}
+          </h3>
+          <div class="d-flex align-items-center">
+            <img
+              srcset="
+                assets/images/icons/casho.png    1x,
+                assets/images/icons/casho@2x.png 2x,
+                assets/images/icons/casho@3x.png 3x
+              "
+              alt=""
+            />
+            <span class="tiny-bold text-transform-none ms-1">{{ action?.points }}</span>
+          </div>
+        </div>
+        <button
+          (click)="questAction(action)"
+          [disabled]="this.platform?.connection_state?.key !== 'view' || action?.completed"
+          class="background-primary py-2 ripple px-3 tiny-bold text-transform-none content-brand action-btn"
+        >
+          {{ action.action_text }}
+        </button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="completedActions(quest.actions)?.length ?? 0 > 0">
+      <h3 class="normal-semi-bold">Completed tasks</h3>
+      <div
+        *ngFor="let action of completedActions(quest.actions); let i = index"
+        class="background-primary content-primary mb-3 card-border"
+      >
+        <div class="d-flex align-items-center p-4">
+          <div>
+            <img class="action-icon" alt="" [src]="action.icon" />
+          </div>
+          <div class="px-3 flex-grow-1">
+            <h3 class="tiny-bold text-transform-none m-0 mb-2">
+              {{ action.action_display_text }}
+            </h3>
+            <div class="d-flex align-items-center" *ngIf="!action.completed">
+              <img
+                srcset="
+                  assets/images/icons/casho.png    1x,
+                  assets/images/icons/casho@2x.png 2x,
+                  assets/images/icons/casho@3x.png 3x
+                "
+                alt=""
+              />
+              <span class="tiny-bold text-transform-none ms-1">{{ action?.points }}</span>
+            </div>
+          </div>
+          <img
+            class="img-30"
+            *ngIf="action?.completed"
+            srcset="
+              assets/images/icons/tabler_circle-check-filled.png    1x,
+              assets/images/icons/tabler_circle-check-filled@2x.png 2x,
+              assets/images/icons/tabler_circle-check-filled@3x.png 3x
+            "
+            alt=""
+          />
+        </div>
+        <div
+          *ngIf="action?.completed"
+          class="content-primary mx-3 py-3 tiny-regular points-earned-border"
+        >
+          <b class="tiny-bold text-transform-none">{{ action?.points }} points</b> earned
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<app-header
+  [showBackBtn]="true"
+  title="Personal details"
+  [bkgClass]="'background-primary'"
+></app-header>
+<div class="header-padding bottom-padding px-4">
+  <form [formGroup]="personalDetailsFormGroup" class="py-3">
+    <mat-form-field hideRequiredMarker="hideRequiredMarker" appearance="outline" class="w-100 mt-5">
+      <mat-label>First Name</mat-label>
+      <input formControlName="firstName" matInput placeholder="First Name" />
+    </mat-form-field>
+    <mat-form-field hideRequiredMarker="hideRequiredMarker" appearance="outline" class="w-100 mt-5">
+      <mat-label>Last Name</mat-label>
+      <input formControlName="lastName" matInput placeholder="Last Name" />
+    </mat-form-field>
+    <mat-form-field hideRequiredMarker="hideRequiredMarker" appearance="outline" class="w-100 mt-5">
+      <mat-label>Gender</mat-label>
+      <mat-select formControlName="gender">
+        <mat-option value="M">Male</mat-option>
+        <mat-option value="F">Female</mat-option>
+        <mat-option value="O">Other</mat-option>
+        <mat-option value="N">Prefer not to say</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field hideRequiredMarker="hideRequiredMarker" appearance="outline" class="w-100 mt-5">
+      <mat-label>Date of Birth</mat-label>
+      <input
+        [max]="today"
+        formControlName="dob"
+        matInput
+        #dateInput
+        [matDatepicker]="picker"
+        (focus)="picker.open()"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker (closed)="dateInput.blur()"></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field hideRequiredMarker="hideRequiredMarker" appearance="outline" class="w-100 mt-5">
+      <mat-label>Country</mat-label>
+      <input
+        matInput
+        formControlName="country"
+        name="country"
+        placeholder="Country *"
+        autocomplete="country"
+        [matAutocomplete]="country"
+      />
+      <mat-autocomplete #country="matAutocomplete" [displayWith]="displayCountryName">
+        <mat-option
+          *ngFor="let country of filteredCountries"
+          [value]="country"
+          class="ms-1 subtitle-label w-100"
+        >
+          {{ country.name }}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+    <mat-form-field hideRequiredMarker="hideRequiredMarker" appearance="outline" class="w-100 mt-5">
+      <mat-label>ZIP</mat-label>
+      <input formControlName="zip" maxlength="6" matInput placeholder="ZIP" />
+    </mat-form-field>
+  </form>
+</div>

@@ -1,0 +1,37 @@
+.market-cap {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  gap: 4px;
+  color: #8d8d8d;
+}
+
+.positive {
+  color: green !important;
+}
+
+.negative {
+  color: red !important;
+}
+
+.price-change {
+  text-align: left;
+  width: 20%;
+  overflow-x: auto;
+}
+
+.token-icon {
+  border-radius: 50%;
+}
+
+.filters {
+  padding-right: 16px;
+
+  .filter-btn {
+    padding: 4px 10px;
+  }
+}
+
+.tokens-list {
+  height: calc(100vh - 200px);
+  overflow-y: auto;
+}

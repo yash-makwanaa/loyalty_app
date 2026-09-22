@@ -1,0 +1,33 @@
+.reminder-card {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(to right, rgba(108, 78, 254, 0.2), rgba(31, 217, 242, 0.2));
+  border-radius: 12px;
+  transition: 0.3s;
+  padding: 20px;
+}
+
+.reminder-info {
+  gap: 8px;
+}
+
+.success {
+  gap: 4px;
+}
+span {
+  font-size: 12px;
+}
+.dateTime {
+  border-radius: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.577);
+  display: inline-block;
+  padding: 0px 5px;
+  background: linear-gradient(to bottom, rgba(255, 123, 202, 0.1), rgba(255, 197, 111, 0.1));
+  font-size: 8px;
+}
+
+.ellipse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}

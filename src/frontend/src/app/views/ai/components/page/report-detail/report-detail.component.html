@@ -1,0 +1,158 @@
+<div class="report-detail" *ngIf="report && !isLoading; else loadingOrEmpty">
+  <app-header
+    [showBackBtn]="true"
+    [showCenterTitle]="true"
+    [centerTitle]="getReportTitle()"
+  ></app-header>
+
+  <div class="p-4 content-primary">
+    <!-- Report Status -->
+    <div class="status-section mb-4" *ngIf="isReportInProgress()">
+      <div class="loading-box gray-background p-4 br-3 text-center">
+        <img src="assets/gif/loader-1.gif" alt="Loading" width="60" class="mb-3" />
+        <p class="normal-regular mb-0">Generating report... This may take up to 5 minutes</p>
+      </div>
+    </div>
+
+    <!-- Failed Report -->
+    <div class="status-section mb-4" *ngIf="isReportFailed()">
+      <div class="error-box gray-background p-4 br-3 text-center">
+        <p class="normal-regular mb-0 text-danger">Report generation failed. Please try again.</p>
+      </div>
+    </div>
+
+    <!-- Completed Report Content -->
+    <div *ngIf="isReportCompleted()">
+      <!-- Report Header -->
+      <div class="report-header mb-4">
+        <div class="d-flex flex-column">
+          <p class="mb-0 normal-semi-bold">{{ getReportTitle() }}</p>
+          <p class="mb-0 font-10 font-weight-400 content-secondary">{{ getReportDate() | date : 'medium' }}</p>
+        </div>
+      </div>
+
+      <!-- Recommendation (for token reports) -->
+      <div class="recommendation-section mb-4" *ngIf="reportType === 'token' && getRecommendation()">
+        <div 
+          class="recommendation-box mb-3"
+          [ngClass]="{
+            'positive': getRecommendation() === 'Buy',
+            'negative': getRecommendation() === 'Sell',
+            'neutral': getRecommendation() === 'Hold'
+          }"
+        >
+          <span class="recommendation-text">{{ getRecommendation() }}</span>
+        </div>
+        <p class="mb-0 small-semi-bold" *ngIf="getHeadline()">{{ getHeadline() }}</p>
+      </div>
+
+      <!-- Price Info (for token reports) -->
+      <div class="price-info-section mb-4" *ngIf="reportType === 'token' && (getCurrentPrice() !== null || getPriceChange24h() !== null)">
+        <div class="px-4 py-3 gray-background br-3">
+          <div class="d-flex justify-content-between">
+            <div class="d-flex flex-column" *ngIf="getCurrentPrice() !== null">
+              <p class="mb-0 font-weight-500 font-12">Current Price</p>
+              <p class="mb-0 font-weight-500 font-10">{{ getCurrentPrice() }}</p>
+            </div>
+            <div class="d-flex flex-column" *ngIf="getPriceChange24h() !== null">
+              <p class="mb-0 font-weight-500 font-12">24h Change</p>
+              <p 
+                class="mb-0 font-weight-500 font-10"
+                [ngClass]="{
+                  'positive': getPriceChange24h()?.startsWith('+'),
+                  'negative': getPriceChange24h()?.startsWith('-')
+                }"
+              >
+                {{ getPriceChange24h() }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trading Parameters (for token reports) -->
+      <div class="trading-params-section mb-4" *ngIf="reportType === 'token' && (getEntryPrice() !== null || getTargetPrice() !== null || getStopLoss() !== null)">
+        <div class="d-flex justify-content-between">
+          <div class="d-flex flex-column" *ngIf="getEntryPrice() !== null">
+            <p class="mb-0 font-weight-500 font-12">ENTRY</p>
+            <p class="mb-0 font-weight-500 font-12">{{ getEntryPrice() }}</p>
+          </div>
+          <div class="d-flex flex-column" *ngIf="getTargetPrice() !== null">
+            <p class="mb-0 font-weight-500 font-12">Take Profit</p>
+            <p class="mb-0 font-weight-500 font-12">{{ getTargetPrice() }}</p>
+          </div>
+          <div class="d-flex flex-column" *ngIf="getStopLoss() !== null">
+            <p class="mb-0 font-weight-500 font-12">STOP LOSS</p>
+            <p class="mb-0 font-weight-500 font-12">{{ getStopLoss() }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thesis (for token reports) -->
+      <div class="thesis-section mb-4" *ngIf="reportType === 'token' && getThesis() && getThesis()!.length > 0">
+        <h4 class="mb-3 normal-semi-bold">Thesis</h4>
+        <ul class="thesis-list">
+          <li *ngFor="let t of getThesis()!" class="mb-3">
+            <strong class="font-12 font-weight-500">{{ t.title }}:</strong> {{ t.description }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- Confidence and Duration (for token reports) -->
+      <div class="confidence-section mb-4" *ngIf="reportType === 'token' && (getConfidence() !== null || getDuration() !== null)">
+        <div class="confidence-box gray-background p-4 br-3">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="font-12 font-weight-500">CONFIDENCE</span>
+            <span class="font-12 font-weight-500">Duration</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="font-12 font-weight-500">{{ getConfidence() || 0 }}%</span>
+            <span class="font-12 font-weight-500">{{ getDuration() || 'N/A' }}</span>
+          </div>
+          <div class="progress-section" *ngIf="getConfidence() !== null">
+            <div class="progress-bar">
+              <div class="fill" [style.width.%]="getConfidence() || 0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Insight Summary (for predictions) -->
+      <div class="market-insight-section mb-5" *ngIf="reportType === 'market' && getReportSummary()">
+        <div class="px-4 py-3 gray-background br-3">
+          <h4 class="mb-3 normal-semi-bold">Market Analysis</h4>
+          <div class="market-summary" [innerHTML]="getFormattedSummary()"></div>
+        </div>
+      </div>
+
+      <!-- Token Report Summary (for tokens) -->
+      <div class="summary-section mb-5" *ngIf="reportType === 'token' && getReportSummary()">
+        <div class="px-4 py-3 gray-background br-3">
+          <h4 class="mb-3 normal-semi-bold">Summary</h4>
+          <p class="small-regular mb-0">{{ getReportSummary() }}</p>
+        </div>
+      </div>
+
+      <!-- Report Content (for tokens only) -->
+      <div class="content-section mb-5" *ngIf="reportType === 'token' && getReportContent()">
+        <h4 class="mb-3 normal-semi-bold">Analysis</h4>
+        <div class="content-box gray-background p-4 br-3">
+          <div class="report-content" [innerHTML]="getReportContent()"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingOrEmpty>
+  <div class="loading-container d-flex align-items-center justify-content-center h-100">
+    <div class="text-center">
+      <img src="assets/gif/loader-1.gif" alt="Loading" width="80" class="mb-3" *ngIf="isLoading" />
+      <p class="normal-regular content-primary" *ngIf="isLoading">Loading report...</p>
+      <div *ngIf="error && !isLoading" class="error-state">
+        <p class="normal-regular content-negative mb-3">{{ error }}</p>
+      </div>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: connecthub-db-migrate
+spec:
+  ttlSecondsAfterFinished: 100
+  template:
+    spec:
+      initContainers:
+        - name: connecthub-db-check
+          image: playcent/psql:latest
+          command: ['sh', '-c',
+            'until pg_isready 
+              -h $POSTGRES_HOST 
+              -p $POSTGRES_PORT 
+              -U $POSTGRES_USER 
+              -d $POSTGRES_DB ;
+            do 
+              echo waiting for database; 
+              sleep 2; 
+            done;
+            echo database is ready;'
+          ]
+          envFrom:
+            - configMapRef:
+                name: connecthub-config
+      containers:
+        - name: connecthub-db-migrate
+          image: connecthub/django
+          command: ["poetry",  "run", "migrate"]
+          envFrom:
+            - configMapRef:
+                name: connecthub-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: connecthub-secret
+                  key: POSTGRES_PASSWORD
+      restartPolicy: Never

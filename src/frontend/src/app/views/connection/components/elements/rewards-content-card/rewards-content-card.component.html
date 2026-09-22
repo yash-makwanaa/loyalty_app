@@ -1,0 +1,17 @@
+<div class="my-3">
+  <div class="background-primary p-4 d-flex align-items-center card-border rewards-content-card">
+    <div class="pe-4 max-width-80">
+      <h4 class="content-primary normal-semi-bold m-0">
+        {{ formatString(record?.title ?? record?.subtitle) }}
+      </h4>
+      <p *ngIf="record?.title" class="content-secondary tiny-regular m-0 word-break-all">
+        {{ formatString(record?.subtitle) }}
+      </p>
+    </div>
+    <div class="d-flex align-items-center justify-content-center p-1 ms-auto border-radius-8">
+      <span class="mx-1 tiny-bold text-tranform-none content-primary"
+        >{{ record?.weight }} pts</span
+      >
+    </div>
+  </div>
+</div>

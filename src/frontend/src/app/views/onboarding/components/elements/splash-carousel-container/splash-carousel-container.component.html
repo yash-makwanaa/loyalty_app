@@ -1,0 +1,11 @@
+<div class="d-flex flex-column align-items-center w-100 h-100">
+  <div class="mt-8">
+    <h2 *ngIf="titleText" class="extra-large-bold mb-1 content-primary">{{ titleText }}</h2>
+    <p class="normal-regular content-secondary sub-text m-0">
+      {{ subText }}
+    </p>
+  </div>
+  <div class="d-flex align-items-center justify-content-center h-100">
+    <img *ngIf="imgSrc" class="iphone-img" [srcset]="imgSrc" alt="" />
+  </div>
+</div>

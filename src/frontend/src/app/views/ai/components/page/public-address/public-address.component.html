@@ -1,0 +1,46 @@
+<div class="header-padding background-secondary min-height-100">
+  <app-header title="Receive" [showBackBtn]="true"></app-header>
+  <div class="content-primary p-4">
+    <div
+      *ngFor="let wallet of wallets$ | async"
+      class="wallet-address d-flex align-items-center mb-3"
+    >
+      <img
+        height="32"
+        width="32"
+        [src]="getIcon(wallet?.walletType)"
+        onerror="this.src = 'assets/images/icons/ic_unknown_chain.svg'"
+        alt=""
+        class="chain-logo-absolute"
+      />
+      <div class="flex-grow-1 mx-3">
+        <h5 class="normal-semi-bold content-primary mb-0">{{ wallet.walletType }}</h5>
+        <p class="tiny-regular content-secondary text-truncate mb-0">
+          {{ formatAddress(wallet.publicAddress) }}
+        </p>
+      </div>
+      <img
+        class="px-2"
+        srcset="
+          assets/images/icons/qr_icon.png    1x,
+          assets/images/icons/qr_icon@2x.png 2x,
+          assets/images/icons/qr_icon@3x.png 3x
+        "
+        alt=""
+      />
+      <img
+        class="px-3"
+        (click)="copyPublicAddress(wallet.publicAddress)"
+        srcset="
+          assets/images/icons/copy_icon.png    1x,
+          assets/images/icons/copy_icon@2x.png 2x,
+          assets/images/icons/copy_icon@3x.png 3x
+        "
+        alt=""
+      />
+      <div *ngIf="showCopiedText" class="position-absolute receive-address-copied px-3">Copied</div>
+    </div>
+  </div>
+
+  <app-supported-chains></app-supported-chains>
+</div>

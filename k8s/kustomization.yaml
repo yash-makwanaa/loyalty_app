@@ -1,0 +1,121 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  # - ./kafka/kafka.yaml
+  # - ./kafka/zookeeper.yaml
+
+  - ./redis/redis.yaml
+
+  - ./manifests/common/mongo-shell.deployment.yaml
+
+  - ./manifests/connecthub/connecthub-env.yaml
+  - ./manifests/identity/identity-env.yaml
+  # - ./manifests/gmail/gmail-env.yaml
+  # - ./manifests/amazon/amazon-env.yaml
+  - ./manifests/scheduler/scheduler-env.yaml
+  # - ./manifests/flipkart/flipkart-env.yaml
+  # - ./manifests/twitter/twitter-env.yaml
+  # - ./manifests/discord/discord-env.yaml
+  # - ./manifests/steam/steam-env.yaml
+  # - ./manifests/reward/reward-env.yaml
+  - ./manifests/common/connect-bonus-env.yaml
+  - ./manifests/common/common-env.yaml
+  # - ./manifests/questhub/questhub-env.yaml
+  # - ./manifests/netflix/netflix-env.yaml
+  # - ./manifests/takeout/takeout-env.yaml
+  - ./manifests/web3/web3-env.yaml
+  - ./manifests/taskhub/taskhub-env.yaml
+  - ./manifests/notification/notification-env.yaml
+  - ./manifests/insighthub/insighthub-env.yaml
+  - ./manifests/perps/perps-env.yaml
+  - ./manifests/polymarket/polymarket-env.yaml
+
+  # - ./manifests/connecthub/connecthub-db.deployment.yaml
+  # - ./manifests/identity/identity-db.deployment.yaml
+  # - ./manifests/gmail/gmail-db.deployment.yaml
+  # - ./manifests/amazon/amazon-db.deployment.yaml
+  # - ./manifests/scheduler/scheduler-db.deployment.yaml
+  # - ./manifests/flipkart/flipkart-db.deployment.yaml
+  # - ./manifests/twitter/twitter-db.deployment.yaml
+  # - ./manifests/discord/discord-db.deployment.yaml
+  # - ./manifests/steam/steam-db.deployment.yaml
+  # - ./manifests/reward/reward-db.deployment.yaml
+  # - ./manifests/questhub/questhub-db.deployment.yaml
+  # - ./manifests/netflix/netflix-db.deployment.yaml
+  # - ./manifests/takeout/takeout-db.deployment.yaml
+  # - ./manifests/web3/web3-db.deployment.yaml
+  # - ./manifests/taskhub/taskhub-db.deployment.yaml
+  # - ./manifests/insighthub/insighthub-db.deployment.yaml
+  # - ./manifests/perps/perps-db.deployment.yaml
+  # - ./manifests/polymarket/polymarket-db.deployment.yaml
+
+  - ./manifests/connecthub/connecthub-db.job.yaml
+  - ./manifests/identity/identity-db.job.yaml
+  # - ./manifests/questhub/questhub-db.job.yaml
+  - ./manifests/perps/perps-db.job.yaml
+
+  - ./manifests/connecthub/connecthub-app.deployment.yaml
+  - ./manifests/identity/identity-app.deployment.yaml
+  # - ./manifests/gmail/gmail-app.deployment.yaml
+  # - ./manifests/amazon/amazon-app.deployment.yaml
+  # - ./manifests/flipkart/flipkart-app.deployment.yaml
+  # - ./manifests/twitter/twitter-app.deployment.yaml
+  # - ./manifests/discord/discord-app.deployment.yaml
+  # - ./manifests/steam/steam-app.deployment.yaml
+  # - ./manifests/reward/reward-app.deployment.yaml
+  # - ./manifests/questhub/questhub-app.deployment.yaml
+  # - ./manifests/netflix/netflix-app.deployment.yaml
+  # - ./manifests/takeout/takeout-app.deployment.yaml
+  - ./manifests/web3/web3-app.deployment.yaml
+  - ./manifests/taskhub/taskhub-app.deployment.yaml
+  - ./manifests/insighthub/insighthub-app.deployment.yaml
+  - ./manifests/perps/perps-app.deployment.yaml
+  - ./manifests/polymarket/polymarket-app.deployment.yaml
+
+  - ./manifests/connecthub/connecthub-consumer.deployment.yaml
+  - ./manifests/identity/identity-consumer.deployment.yaml
+  # - ./manifests/gmail/gmail-consumer.deployment.yaml
+  - ./manifests/notification/notification-consumer.deployment.yaml
+  # - ./manifests/amazon/amazon-consumer.deployment.yaml
+  - ./manifests/scheduler/scheduler-consumer.deployment.yaml
+  # - ./manifests/flipkart/flipkart-consumer.deployment.yaml
+  # - ./manifests/twitter/twitter-consumer.deployment.yaml
+  # - ./manifests/discord/discord-consumer.deployment.yaml
+  # - ./manifests/steam/steam-consumer.deployment.yaml
+  # - ./manifests/reward/reward-consumer.deployment.yaml
+  # - ./manifests/questhub/questhub-consumer.deployment.yaml
+  # - ./manifests/netflix/netflix-consumer.deployment.yaml
+  # - ./manifests/takeout/takeout-consumer.deployment.yaml
+  - ./manifests/web3/web3-consumer.deployment.yaml
+  - ./manifests/taskhub/taskhub-consumer.deployment.yaml
+  - ./manifests/insighthub/insighthub-consumer.deployment.yaml
+  - ./manifests/perps/perps-consumer.deployment.yaml
+  - ./manifests/polymarket/polymarket-consumer.deployment.yaml
+
+  # - ./manifests/gmail/gmail-worker.deployment.yaml
+  # - ./manifests/amazon/amazon-worker.deployment.yaml
+  - ./manifests/scheduler/scheduler-worker.deployment.yaml
+  # - ./manifests/flipkart/flipkart-worker.deployment.yaml
+  # - ./manifests/discord/discord-worker.deployment.yaml
+  # - ./manifests/netflix/netflix-worker.deployment.yaml
+  # - ./manifests/takeout/takeout-worker.deployment.yaml
+  - ./manifests/web3/web3-worker.deployment.yaml
+  - ./manifests/taskhub/taskhub-worker.deployment.yaml
+  - ./manifests/insighthub/insighthub-worker.deployment.yaml
+
+  - ./manifests/taskhub/taskhub-observer.deployment.yaml
+  - ./manifests/insighthub/insighthub-observer.deployment.yaml
+  - ./manifests/polymarket/polymarket-observer.deployment.yaml
+
+  - ./manifests/taskhub/taskhub-grpc.deployment.yaml
+  - ./manifests/web3/web3-grpc.deployment.yaml
+  - ./manifests/notification/notification-grpc.deployment.yaml
+  # - ./manifests/gmail/gmail-grpc.deployment.yaml
+  - ./manifests/insighthub/insighthub-grpc.deployment.yaml
+  - ./manifests/perps/perps-grpc.deployment.yaml
+  - ./manifests/polymarket/polymarket-grpc.deployment.yaml
+
+  - ./manifests/livekit/livekit.deployment.yaml
+
+  - ./manifests/ingress.yaml

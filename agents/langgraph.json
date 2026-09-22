@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "chat": "./app/supervisor.py:graph"
+  },
+  "env":".env"
+}

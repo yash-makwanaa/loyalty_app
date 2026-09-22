@@ -1,0 +1,63 @@
+<div class="order-wrapper mb-3 br-2">
+  <div class="d-flex justify-content-between px-2 py-3 align-items-center">
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">Coin</p>
+      <p class="tiny-regular">{{ order.coin }}</p>
+    </div>
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">Size</p>
+      <p class="tiny-regular">{{ order.size }}</p>
+    </div>
+    <div class="flex-1 py-1 px-2">
+      <p class="tiny-semi-bold">PNL(ROE%)</p>
+      <p class="tiny-regular">{{ order.unrealized_pnl }} ({{ order.return_on_equity }}%)</p>
+    </div>
+    <span class="dropdown-btn" (click)="toggleExpand()">
+      <img src="assets/images/icons/down-chevron.svg" alt="" [ngClass]="{ rotated: expanded }" />
+    </span>
+  </div>
+
+  @if (expanded) {
+  <div class="expanded-card">
+    <div class="mb-2 d-flex justify-content-between px-2 align-items-center">
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Entry Price</p>
+        <p class="tiny-regular">{{ order.entry_price }}</p>
+      </div>
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Mark Price</p>
+        <p class="tiny-regular">--</p>
+      </div>
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Liq. Price</p>
+        <p class="tiny-regular">{{ order.liquidation_price }}</p>
+      </div>
+    </div>
+
+    <div class="mb-2 d-flex justify-content-between px-2 align-items-center">
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Position Value</p>
+        <p class="tiny-regular">{{ order.position_value }}</p>
+      </div>
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Margin</p>
+        <p class="tiny-regular">{{ order.margin_used }}</p>
+      </div>
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">TP/SL</p>
+        <p class="tiny-regular">--</p>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between px-2 align-items-center">
+      <div class="flex-1 py-1 px-2">
+        <p class="tiny-semi-bold">Funding</p>
+        <p class="tiny-regular">{{ order.cumulative_funding }}</p>
+      </div>
+    </div>
+    <div class="text-start px-3 py-2">
+      <div class="cancel-btn normal-bold" (click)="onClosePosition()">Close</div>
+    </div>
+  </div>
+  }
+</div>

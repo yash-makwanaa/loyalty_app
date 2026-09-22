@@ -1,0 +1,160 @@
+<div [ngClass]="bkgClass || ''" class="header-container w-100" [class.sticky]="isSticky">
+  <div class="d-flex p-4 align-items-center">
+    <div class="d-flex align-items-center">
+      <ng-container *ngIf="!showMenuIcon; else menuIcon">
+        <ng-container *ngIf="showBackBtn; else logo">
+          <img
+            [ngClass]="bkgColor ? 'primary-back-icon' : ''"
+            (click)="onBackClick(); back()"
+            class="icon-left ripple"
+            srcset="
+              assets/images/icons/back.png    1x,
+              assets/images/icons/back@2x.png 2x,
+              assets/images/icons/back@3x.png 3x
+            "
+            alt=""
+          />
+        </ng-container>
+        <ng-template #logo>
+          <img
+            class="ripple"
+            width="24"
+            height="28"
+            srcset="
+              assets/images/logos/header-logo.png    1x,
+              assets/images/logos/header-logo@2x.png 2x,
+              assets/images/logos/header-logo@3x.png 3x
+            "
+            alt=""
+          />
+        </ng-template>
+      </ng-container>
+      <ng-template #menuIcon>
+        <img
+          (click)="onMenuClick()"
+          srcset="
+            assets/images/icons/menu-icon.png    1x,
+            assets/images/icons/menu-icon@2x.png 2x,
+            assets/images/icons/menu-icon@3x.png 3x
+          "
+          alt=""
+        />
+      </ng-template>
+      <h3
+        class="mb-0 ms-4 normal-semi-bold"
+        [ngClass]="bkgColor ? 'inverse-primary-title-color' : 'content-primary'"
+        *ngIf="title"
+      >
+        {{ title }}
+      </h3>
+    </div>
+
+    <div class="d-flex align-items-center mx-auto">
+      <img
+        *ngIf="showCenterIcon"
+        width="24"
+        height="28"
+        srcset="
+          assets/images/logos/header-logo.png    1x,
+          assets/images/logos/header-logo@2x.png 2x,
+          assets/images/logos/header-logo@3x.png 3x
+        "
+        alt=""
+      />
+      <h3 class="mb-0 text-center normal-semi-bold" *ngIf="showCenterTitle">
+        {{ centerTitle }}
+      </h3>
+    </div>
+
+    <div class="d-flex align-items-center header-right">
+      <div
+        (click)="onVouchersClick()"
+        *ngIf="vouchersCount && vouchersCount > 0"
+        class="me-3 ripple d-flex align-items-center justify-content-center small-semi-bold"
+      >
+        <img
+          class="me-1"
+          srcset="
+            assets/images/icons/voucher.png    1x,
+            assets/images/icons/voucher@2x.png 2x,
+            assets/images/icons/voucher@3x.png 3x
+          "
+          alt=""
+        />{{ vouchersCount }}
+      </div>
+      <div
+        *ngIf="showRightIcon1"
+        (click)="onRightIcon1Click()"
+        class="me-3 ripple d-flex align-items-center justify-content-center"
+        style="min-width: 24px; min-height: 24px; cursor: pointer;"
+      >
+        <ng-container *ngTemplateOutlet="customRightIcon1 || null"></ng-container>
+        <ng-content select="[headerRightIcon1]"></ng-content>
+        <img
+          *ngIf="!customRightIcon1 && !hasCustomRightIcon1()"
+          srcset="
+            assets/images/icons/mi_notification.png    1x,
+            assets/images/icons/mi_notification@2x.png 2x,
+            assets/images/icons/mi_notification@3x.png 3x
+          "
+          alt=""
+        />
+      </div>
+      <div
+        *ngIf="showRightIcon2"
+        (click)="onRightIcon2Click()"
+        class="d-flex align-items-center ripple justify-content-center position-relative tiny-bold profile-icon"
+      >
+        <img
+          class="w-100"
+          alt=""
+          srcset="
+            assets/images/icons/profile-icon.png    1x,
+            assets/images/icons/profile-icon@2x.png 2x,
+            assets/images/icons/profile-icon@3x.png 3x
+          "
+        />
+      </div>
+      <div
+        *ngIf="referral"
+        class="d-flex align-items-center background-primary small-bold p-2 referral-tile"
+      >
+        <img
+          class="me-1 ripple img-17"
+          srcset="
+            assets/images/icons/casho.png    1x,
+            assets/images/icons/casho@2x.png 2x,
+            assets/images/icons/casho@3x.png 3x
+          "
+          alt=""
+        />
+        {{ referral.total_referral_points }}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+        <img
+          class="me-1 ripple"
+          srcset="
+            assets/images/icons/ci_users.png    1x,
+            assets/images/icons/ci_users@2x.png 2x,
+            assets/images/icons/ci_users@3x.png 3x
+          "
+          alt=""
+        />{{ referral.referral_used_count }}
+      </div>
+      <div class="d-flex align-items-center">
+        <img
+          *ngIf="showAddIcon"
+          (click)="onAddIconClick()"
+          class="ripple"
+          srcset="
+            assets/images/icons/plus-icon.png    1x,
+            assets/images/icons/plus-icon@2x.png 2x,
+            assets/images/icons/plus-icon@3x.png 3x
+          "
+          alt=""
+        />
+        <h3 class="mb-0 content-primary normal-semi-bold" *ngIf="recordsCount">
+          {{ recordsCount }} Records
+        </h3>
+      </div>
+    </div>
+  </div>
+</div>

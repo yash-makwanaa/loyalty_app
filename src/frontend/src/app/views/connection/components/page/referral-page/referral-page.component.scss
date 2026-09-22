@@ -1,0 +1,30 @@
+.referral-page-container {
+  min-height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-image: image-set(
+    url('/assets/images/referral-bg.png') 1x,
+    url('/assets/images/referral-bg@2x.png') 2x,
+    url('/assets/images/referral-bg@3x.png') 3x
+  );
+}
+
+.referral-link-card {
+  border: 1px solid #eaeaf3;
+  border-radius: 12px;
+}
+
+.share-text {
+  border-radius: 12px;
+  color: white;
+}
+
+.copied-text {
+  bottom: 5%;
+  left: 0;
+  right: 0;
+  background: #000000c2;
+  width: fit-content;
+  color: white;
+  border-radius: 6px;
+}

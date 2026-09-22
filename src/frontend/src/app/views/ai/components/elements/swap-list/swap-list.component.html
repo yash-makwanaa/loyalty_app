@@ -1,0 +1,11 @@
+<div class="swap-card">
+  <p class="status-header font-weight-400 mb-6">Swap {{ overallStatus | titlecase }}</p>
+  <div class="d-flex flex-column swap-tx">
+    <div *ngFor="let item of items">
+      <app-swap-tx
+        [swap]="item"
+        (onStatusChange)="onStatusChange($event)"
+      ></app-swap-tx>
+    </div>
+  </div> 
+</div>

@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flipkart-app-deployment
+  labels:
+    app: flipkart
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: flipkart
+  template:
+    metadata:
+      labels:
+        app: flipkart
+    spec:
+      initContainers:
+        - name: flipkart-app-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 2;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+
+          envFrom:
+            - configMapRef:
+                name: flipkart-config
+      containers:
+        - name: flipkart
+          image: flipkart/nodejs
+          args: ["start:inspect"]
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 3040 # port exposed by the container
+          envFrom:
+            - configMapRef:
+                name: flipkart-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: flipkart-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+          # livenessProbe:
+          #   httpGet:
+          #     path: /health/live/
+          #     port: 3040
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 2
+          #   periodSeconds: 5
+          # readinessProbe:
+          #   httpGet:
+          #     path: /health/ready/
+          #     port: 3040
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 2
+          #   periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flipkart-service
+spec:
+  selector:
+    app: flipkart
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3040 # port exposed by the service
+      targetPort: 3040 # port exposed by the container
+  type: ClusterIP # type of the service

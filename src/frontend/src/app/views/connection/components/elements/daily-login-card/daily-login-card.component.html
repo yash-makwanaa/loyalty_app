@@ -1,0 +1,63 @@
+<div
+  *ngIf="claimed !== undefined"
+  class="d-flex align-items-center background-primary justify-content-between position-relative p-4 mt-7 border-radius-16 claim-card-container"
+>
+  <div class="d-flex align-items-center">
+    <img
+      *ngIf="!claimed"
+      class="solar-login-icon me-2"
+      srcset="
+        assets/images/icons/solar_login-3-bold-duotone.png    1x,
+        assets/images/icons/solar_login-3-bold-duotone@2x.png 2x,
+        assets/images/icons/solar_login-3-bold-duotone@3x.png 3x
+      "
+      alt=""
+    />
+    <img
+      *ngIf="claimed"
+      class="me-2 cup-icon"
+      srcset="
+        assets/images/icons/cup.png    1x,
+        assets/images/icons/cup@2x.png 2x,
+        assets/images/icons/cup@3x.png 3x
+      "
+      alt=""
+    />
+    <div>
+      <h3 *ngIf="claimed" class="normal-semi-bold m-0">Next reward</h3>
+      <h3 *ngIf="!claimed" class="normal-semi-bold m-0">Daily login</h3>
+      <span *ngIf="!claimed" class="content-secondary small-regular">Earn rewards from</span>
+    </div>
+  </div>
+  <button
+    *ngIf="!claimed"
+    (click)="onClaim()"
+    class="d-flex align-items-center ripple normal-bold secondary-button p-2 claim-btn"
+  >
+    Claim
+    <img
+      class="ms-2 me-1"
+      srcset="
+        assets/images/icons/casho.png    1x,
+        assets/images/icons/casho@2x.png 2x,
+        assets/images/icons/casho@3x.png 3x
+      "
+      alt=""
+    /><span class="tiny-bold text-tranform-none content-primary">{{
+      (user$ | async)?.login_bonus
+    }}</span>
+  </button>
+  <div *ngIf="claimed" class="d-flex align-items-center btn-timer p-2 tiny-bold claimed-timer">
+    <img
+      class="me-1"
+      srcset="
+        assets/images/icons/clock-1.png    1x,
+        assets/images/icons/clock-1@2x.png 2x,
+        assets/images/icons/clock-1@3x.png 3x
+      "
+      alt=""
+    />
+    <span class="remaining-time"> {{ remainingTime }}</span>
+    <span class="sec-text">Sec</span>
+  </div>
+</div>

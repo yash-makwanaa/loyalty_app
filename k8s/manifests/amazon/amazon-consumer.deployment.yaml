@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: amazon-consumer-deployment
+  labels:
+    app: amazon-consumer
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: amazon-consumer
+  template:
+    metadata:
+      labels:
+        app: amazon-consumer
+    spec:
+      initContainers:
+        - name: amazon-consumer-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 2;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+
+          envFrom:
+            - configMapRef:
+                name: amazon-config
+      containers:
+        - name: amazon-consumer
+          image: amazon/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          command: ["npm", "run", "consumer:dev"]
+          envFrom:
+            - configMapRef:
+                name: amazon-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: amazon-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD

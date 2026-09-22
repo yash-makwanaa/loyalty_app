@@ -1,0 +1,86 @@
+<div
+  class="header-padding bottom-padding position-relative w-100 background-secondary voucher-details-page"
+>
+  <app-header title="Voucher" [showBackBtn]="true"></app-header>
+  <div class="d-flex align-items-center justify-content-center voucher-card-img m-4">
+    <img
+      class="w-100"
+      srcset="
+        assets/images/voucher-card-bg.png    1x,
+        assets/images/voucher-card-bg@2x.png 2x,
+        assets/images/voucher-card-bg@3x.png 3x
+      "
+      alt=""
+    />
+    <div
+      class="content-primary d-flex align-items-center justify-content-center flex-column position-absolute voucher-data-wrapper"
+    >
+      <img class="voucher-brand-logo pb-2" [src]="claimedVoucher.logo" alt="" />
+      <h3 class="m-0 tiny-regular mb-3">Voucher worth</h3>
+      <p class="m-0 extra-large-bold">₹{{ claimedVoucher.amount }}</p>
+    </div>
+  </div>
+  <div class="background-primary p-4 m-4 border-radius-16">
+    <h3 class="normal-semi-bold m-0">Voucher Code</h3>
+    <div
+      *ngIf="!isValidHttpUrl(claimedVoucher.voucher_code)"
+      (click)="copyVoucherCode(claimedVoucher.voucher_code)"
+      class="mt-3 p-4 d-flex align-items-center justify-content-between ripple voucher-code-border"
+    >
+      <p class="m-0 me-1 tiny-regular">{{ claimedVoucher.voucher_code }}</p>
+      <img
+        class="copy-icon"
+        srcset="
+          assets/images/icons/uil_copy-alt.png    1x,
+          assets/images/icons/uil_copy-alt@2x.png 2x,
+          assets/images/icons/uil_copy-alt@3x.png 3x
+        "
+        alt=""
+      />
+    </div>
+    <a
+      *ngIf="isValidHttpUrl(claimedVoucher.voucher_code)"
+      [href]="claimedVoucher.voucher_code"
+      class="mt-3 p-4 d-flex align-items-center justify-content-between ripple voucher-code-border"
+    >
+      <p class="m-0 me-1 tiny-regular">{{ claimedVoucher.voucher_code }}</p>
+      <img
+        class="link-icon"
+        srcset="
+          assets/images/icons/gravity-ui_link.png    1x,
+          assets/images/icons/gravity-ui_link@2x.png 2x,
+          assets/images/icons/gravity-ui_link@3x.png 3x
+        "
+        alt=""
+      />
+    </a>
+  </div>
+  <div class="background-primary p-4 content-primary m-4 card-border">
+    <h3 class="normal-semi-bold">Transaction details</h3>
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="">
+        <h3 class="mb-2 tiny-bold content-secondary text-transform-none">Date:</h3>
+        <p class="mb-0 small-regular">{{ claimedVoucher.date | date : 'dd MMM, yy' }}</p>
+      </div>
+      <div class="">
+        <h3 class="mb-2 tiny-bold content-secondary text-transform-none">Amt.debited</h3>
+        <p class="mb-0 small-regular">{{ claimedVoucher.reward_points }} tokens</p>
+      </div>
+      <div class="">
+        <h3 class="mb-2 tiny-bold content-secondary text-transform-none">Expiry date</h3>
+        <p class="mb-0 small-regular">
+          {{ claimedVoucher.validity | date : 'dd MMM, yy' }}
+        </p>
+      </div>
+    </div>
+  </div>
+  <div
+    *ngIf="context == Context.claimVoucher"
+    class="background-secondary px-4 py-6 button-container"
+  >
+    <button class="normal-bold primary-button ripple w-100" (click)="goToVouchers()">Done</button>
+  </div>
+  <div *ngIf="showCopiedText" class="position-fixed mx-auto text-center p-1 copied-text">
+    <h3 class="m-0">Voucher Code Copied</h3>
+  </div>
+</div>

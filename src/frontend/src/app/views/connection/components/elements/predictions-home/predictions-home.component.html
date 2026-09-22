@@ -1,0 +1,25 @@
+<div class="predictions-container p-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="normal-semi-bold m-0">Predictions</h3>
+    <img src="assets/images/icons/right-chevron.png" width="16" height="16" class="ripple" (click)="openPredict()" alt="Go to Predictions" />
+  </div>
+
+  <div class="list">
+    <div class="prediction-item br-12 background-primary" *ngFor="let e of events" (click)="openEvent(e)">
+      <div class="d-flex align-items-center gap-3 p-3">
+        <img
+          class="event-icon br-12"
+          [src]="e.icon || e.image || 'assets/images/icons/logo-not-found.svg'"
+          alt="event icon"
+          width="36"
+          height="36"
+        />
+        <div class="d-flex flex-column">
+          <span class="event-title small-semi-bold content-primary">{{ e.title }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

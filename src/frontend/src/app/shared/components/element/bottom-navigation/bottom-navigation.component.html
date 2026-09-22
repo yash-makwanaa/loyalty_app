@@ -1,0 +1,13 @@
+<div class="d-flex w-100 py-2 background-primary content-primary tiny-bold bottom-nav-panel">
+  <div
+    *ngFor="let tab of tabs; let i = index"
+    (click)="navigate(tab.routerLink)"
+    class="text-center ripple flex-grow-1"
+    [ngClass]="isInactive(tab.title) ? 'in-active' : ''"
+  >
+    <img [srcset]="isInactive(tab.title) ? tab.icon : tab.iconActive" alt="" />
+    <div [ngClass]="{ 'content-brand': !isInactive(tab.title) }">
+      {{ tab.title }}
+    </div>
+  </div>
+</div>

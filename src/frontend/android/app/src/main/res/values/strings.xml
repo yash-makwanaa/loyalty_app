@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Datalayer AI</string>
+  <string name="title_activity_main">Datalayer AI</string>
+  <string name="package_name">com.playcent.casho</string>
+  <string name="custom_url_scheme">com.playcent.casho</string>
+  <string name="platform_text">Stay in the app while %1$s is doing it\'s thing</string>
+  <string name="loader_progress_text">%1$s%% Complete</string>
+  <string name="applink_host">cashoco.app.link</string>
+  <string name="applink_host_alternate">cashoco-alternate.app.link</string>
+  <string name="branch_key">key_live_hunzpnSHSa13sVMvOAHuQgbdCAhHvo7H</string>
+  <string name="deeplink_scheme">cashoco</string>
+  <string name="connection_text">Hang tight, you need to keep this screen open for the next 4-5 minutes while we work on the connection</string>
+</resources>

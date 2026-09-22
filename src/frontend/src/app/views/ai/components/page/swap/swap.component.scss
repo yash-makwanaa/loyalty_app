@@ -1,0 +1,429 @@
+.swap-page-container {
+  background: var(--background-primary);
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.swap-container {
+  max-width: 100%;
+  margin: 0 auto;
+  
+  // Responsive design inspired by LiFi widget
+  @media (min-width: 768px) {
+    max-width: 480px;
+  }
+  
+  @media (min-width: 1024px) {
+    max-width: 600px;
+  }
+}
+
+// Pay and Receive sections
+.pay-section, .receive-section {
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--content-primary);
+  margin: 0;
+}
+
+.balance-info {
+  .balance-text {
+    font-size: 12px;
+    color: #888888;
+    font-weight: 500;
+  }
+}
+
+.token-card {
+  background: var(--background-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 64px;
+
+  &:hover {
+    border-color: var(--border-brand);
+    background: var(--background-hover);
+  }
+  
+  // Responsive design for mobile
+  @media (max-width: 480px) {
+    padding: 12px;
+    min-height: 56px;
+  }
+}
+
+.token-logo-wrapper {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: inline-block;
+}
+
+.token-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.chain-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--background-primary);
+  border: 1px solid var(--border-primary);
+}
+
+.amount-card {
+  background: var(--background-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+
+  .amount-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    margin-right: 12px;
+  }
+
+  .amount-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--content-primary);
+    width: 100%;
+
+    &::placeholder {
+      color: var(--content-secondary);
+    }
+  }
+
+  .usd-value {
+    font-size: 14px;
+    color: var(--content-secondary);
+    font-weight: 500;
+  }
+}
+
+.token-selector {
+  background: var(--background-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+
+  &:hover {
+    background: var(--background-hover);
+    border-color: var(--border-primary);
+  }
+
+  .token-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .token-logo {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  .token-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .token-symbol {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--content-primary);
+    line-height: 1.2;
+  }
+
+  .token-name {
+    font-size: 12px;
+    color: var(--content-secondary);
+    line-height: 1.2;
+  }
+
+  .chevron-down {
+    color: var(--content-secondary);
+    font-size: 18px;
+  }
+}
+
+// Percentage buttons
+.percentage-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  background: var(--background-secondary);
+  border: 1px solid var(--border-primary);
+  color: var(--content-primary);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--background-hover);
+    border-color: var(--border-primary);
+  }
+
+  &:active {
+    background: var(--background-hover);
+  }
+}
+
+.token-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.token-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.token-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.token-symbol {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--content-primary);
+  line-height: 1.2;
+}
+
+.token-name {
+  font-size: 12px;
+  color: var(--content-secondary);
+  line-height: 1.2;
+}
+
+.amount-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  margin-left: 12px;
+}
+
+.amount-input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--content-primary);
+  width: 100%;
+
+  &::placeholder {
+    color: var(--content-inactive);
+  }
+}
+
+.usd-value {
+  font-size: 12px;
+  color: var(--content-secondary);
+}
+
+.balance-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.balance-amount {
+  font-size: 12px;
+  color: var(--content-secondary);
+}
+
+.balance-icon {
+  font-size: 16px;
+  color: var(--content-secondary);
+  cursor: pointer;
+}
+
+.chevron-right {
+  color: var(--content-secondary);
+  font-size: 20px;
+}
+
+.swap-button-container {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.swap-button {
+  background: var(--background-brand);
+  border: 1px solid var(--background-brand);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 16px rgba(82, 56, 255, 0.3);
+
+  &:hover {
+    background: var(--background-pressed);
+    border-color: var(--background-pressed);
+  }
+
+  mat-icon {
+    color: var(--content-inverse-primary);
+    font-size: 24px;
+  }
+}
+
+.exchange-button {
+  width: 100%;
+  background: linear-gradient(135deg, #6c4af2 0%, #8b5cf6 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 24px;
+  min-height: 56px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.02);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(139, 92, 246, 0.28);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  &:disabled {
+    background: var(--background-primary);
+    color: var(--content-secondary);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    border: 1px solid var(--border-primary);
+  }
+
+  &.loading {
+    background: linear-gradient(135deg, #6c4af2 0%, #8b5cf6 100%);
+    color: #ffffff;
+    cursor: not-allowed;
+  }
+
+  .button-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .loading-spinner {
+    margin-right: 8px;
+  }
+
+  .button-text {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Snackbar styles for different message types
+::ng-deep .warning-snackbar {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+::ng-deep .error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+::ng-deep .success-snackbar {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .swap-container {
+    padding: 16px;
+  }
+
+  .token-card,
+  .amount-card {
+    padding: 12px;
+  }
+
+  .token-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .token-symbol {
+    font-size: 14px;
+  }
+
+  .amount-input {
+    font-size: 18px;
+  }
+}

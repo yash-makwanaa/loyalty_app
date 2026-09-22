@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: perps-grpc-deployment
+  labels:
+    app: perps-grpc
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: perps-grpc
+  template:
+    metadata:
+      labels:
+        app: perps-grpc
+    spec:
+      initContainers:
+        - name: perps-grpc-db-check
+          image: playcent/psql:latest
+          command: ['sh', '-c',
+            'until pg_isready 
+              -h $POSTGRES_HOST 
+              -p $POSTGRES_PORT 
+              -U $POSTGRES_USER 
+              -d $POSTGRES_DB ;
+            do 
+              echo "waiting for PostgresDB"; 
+              sleep 2; 
+            done;
+            echo "PostgresDB is ready!";'
+          ]
+          envFrom:
+            - configMapRef:
+                name: perps-config
+      containers:
+        - name: perps-grpc
+          image: perps/django
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 8021 
+          command: ["poetry", "run", "grpc"]
+          envFrom:
+            - configMapRef:
+                name: perps-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: perps-secret
+                  key: POSTGRES_PASSWORD
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY  
+            - name: ENCRYPT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ENCRYPT_KEY
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: perps-grpc-service
+spec:
+  selector:
+    app: perps-grpc
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8021 # port exposed by the service
+      targetPort: 8021 # port exposed by the container
+  type: ClusterIP # type of the service

@@ -1,0 +1,23 @@
+.claim-voucher {
+  color: #6c4efe;
+  text-align: center;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 28px; /* 175% */
+  border: none;
+  background: unset;
+}
+
+.lock-icon {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+}
+
+.is-disabled {
+  background-color: rgba(48, 48, 50, 0.47) !important;
+  filter: blur(2.5px);
+}

@@ -1,0 +1,63 @@
+<div class="header-padding position-relative background-secondary w-100 page-container">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+    assets/images/home-bg-3.png    1x,
+    assets/images/home-bg-3@2x.png 2x,
+    assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header
+    [showRightIcon1]="true"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+  <div class="content-primary px-4 pt-4">
+    <h1 class="mb-1 big-bold">My Data</h1>
+    <p class="mb-3 normal-regular content-secondary">
+      Connect your accounts to interact with AI agents
+    </p>
+  </div>
+  <div class="d-flex align-items-center ms-4 position-relative overflow-x-scroll">
+    <div
+      class="selection-chip small-bold py-2 px-4 me-3 ripple"
+      [ngClass]="{ active: activeFilter === undefined }"
+      (click)="activeFilter = undefined"
+    >
+      All
+    </div>
+    <ng-container *ngFor="let category of categories$ | async">
+      <div
+        *ngIf="category.platforms?.length"
+        class="selection-chip small-bold py-2 px-4 me-3 ripple"
+        [ngClass]="{ active: activeFilter === category?.display_name }"
+        (click)="activeFilter = category?.display_name"
+      >
+        {{ category?.display_name }}
+      </div>
+    </ng-container>
+  </div>
+  <div class="content-primary px-4 pb-4">
+    <div class="categories-container">
+      <ng-container *ngFor="let category of categories$ | async">
+        <div *ngIf="activeFilter == category?.display_name || activeFilter == undefined">
+          <h3
+            *ngIf="category.platforms?.length"
+            class="d-flex align-items-center normal-semi-bold py-4 m-0"
+          >
+            <img class="me-1" [src]="category?.icon" alt="" /> {{ category?.display_name }}
+          </h3>
+          <app-platform-card
+            *ngFor="let platform of category.platforms"
+            [platform]="platform"
+            (onViewDataClicked)="viewData($event)"
+            (onSetUpClicked)="openSetup($event)"
+          >
+          </app-platform-card>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+<app-bottom-navigation activeTab="Connections"></app-bottom-navigation>

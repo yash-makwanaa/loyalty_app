@@ -1,0 +1,131 @@
+circle {
+  fill: none;
+  stroke-width: 9px;
+  stroke: url(#GradientColor);
+}
+
+@keyframes anim {
+  100% {
+    stroke-dashoffset: 200;
+  }
+}
+
+.title {
+  color: #a6a6a6;
+}
+
+.points-text {
+  color: #fff;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.rotate {
+  animation: rotation 2s infinite linear;
+}
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+.progress-bar-container {
+  width: 176px;
+  height: 176px;
+  filter: drop-shadow(0px 36px 54px rgba(53, 22, 200, 0.29));
+}
+
+.progress-bar-outer-container {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  padding: 9px;
+}
+
+.progress-bar-inner-container {
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.my-reward-btn {
+  width: 94.182px;
+  height: 28px;
+  border-radius: 6.18px;
+  background: var(--background-gradient);
+  color: #fff;
+  border-style: none;
+  z-index: 1;
+}
+
+.points-opacity {
+  opacity: 0.45;
+}
+
+.progress-bar-svg {
+  transform: rotate(-90deg);
+}
+
+.ai-box {
+  width: 80%;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.border-effect-container {
+  width: 84px !important;
+  height: 26px !important;
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  z-index: 0;
+  border-radius: 20px;
+}
+
+.ai-box > span::after {
+  content: '|';
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.lock-icon {
+  width: 6px;
+  height: 8px;
+  margin-left: -2px;
+  margin-top: -2px;
+}
+
+.pro-label {
+  font-size: 4px;
+  color: hsl(0, 0%, 47%);
+  margin-top: 3px;
+}
+
+.briefing-actions {
+  gap: 8px;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.pro-inline {
+  display: inline-flex;
+  vertical-align: middle;
+  gap: 4px;
+}
+
+.tap-icon {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+}

@@ -1,0 +1,25 @@
+<div class="overlay d-flex align-items-center justify-content-center w-100 h-100 position-fixed">
+  <div class="modal background-primary text-center position-relative p-4 br-16">
+    <div class="d-flex align-items-center justify-content-between mb-3 w-100">
+      <div class="create d-flex justify-content-center">
+        <p class="normal-semi-bold mb-0">Create</p>
+      </div>
+      <img
+        src="assets/images/icons/close-icon.svg"
+        class="close-btn ms-3"
+        (click)="onClose()"
+        height="9"
+        width="9"
+      />
+    </div>
+
+    <p class="mb-3 tiny-regular content-secondary">Create your own agent or workflow in minutes</p>
+
+    <div class="buttons d-flex justify-content-center gap-4">
+      <button class="option-btn py-3 px-4 br-8 tiny-bold" (click)="goToAgentPage()">Agent</button>
+      <button class="option-btn py-3 px-4 br-8 tiny-bold" (click)="goToWorkflowPage()">
+        Workflow
+      </button>
+    </div>
+  </div>
+</div>

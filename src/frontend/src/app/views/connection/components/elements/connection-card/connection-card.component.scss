@@ -1,0 +1,33 @@
+.connection-card-tile {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  height: 76px;
+  background-size: cover;
+  background-position: center;
+  background-image: image-set(
+    url('/assets/images/slider-bg.png') 1x,
+    url('/assets/images/slider-bg@2x.png') 2x,
+    url('/assets/images/slider-bg@3x.png') 3x
+  );
+}
+
+.platform-icon-container {
+  top: 37px;
+  left: 0;
+  right: 0;
+}
+
+.platform-icon {
+  max-width: 62px;
+}
+
+.platform-details-card {
+  height: 231px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.platform-name-container {
+  padding-top: 60px;
+  align-items: flex-start;
+}

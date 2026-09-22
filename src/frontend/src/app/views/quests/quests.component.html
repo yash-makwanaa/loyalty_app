@@ -1,0 +1,17 @@
+<div class="header-padding position-relative background-secondary w-100 page-container">
+  <app-header
+    [showRightIcon1]="true"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+  <div class="content-primary px-4 pt-4">
+    <h1 class="mb-1 big-bold">Quests</h1>
+    <p class="mb-3 normal-regular content-secondary">Earn points from quests</p>
+  </div>
+  <app-campaign-card
+    *ngFor="let campaign of campaigns$ | async"
+    (click)="openCampaignDetails(campaign.id)"
+    [campaign]="campaign"
+  ></app-campaign-card>
+</div>
+<app-bottom-navigation activeTab="Quests"></app-bottom-navigation>

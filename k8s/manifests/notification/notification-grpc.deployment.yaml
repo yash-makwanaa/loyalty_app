@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-grpc-deployment
+  labels:
+    app: notification-grpc
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: notification-grpc
+  template:
+    metadata:
+      labels:
+        app: notification-grpc
+    spec:
+      containers:
+        - name: notification-grpc
+          image: notification/nodejs
+          command: ["npm", "run","grpc:dev"]
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 3131 # port exposed by the container
+          envFrom:
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+            - configMapRef:
+                name: notification-config
+          env:
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+            - name: TWILIO_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: notification-secret
+                  key: TWILIO_AUTH_TOKEN
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-grpc-service
+spec:
+  selector:
+    app: notification-grpc
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3131 # port exposed by the service
+      targetPort: 3131 # port exposed by the container
+  type: ClusterIP # type of the service

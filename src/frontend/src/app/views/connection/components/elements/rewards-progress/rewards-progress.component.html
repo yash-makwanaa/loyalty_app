@@ -1,0 +1,10 @@
+<div class="title normal-regular p-3">
+  <span class="me-1">Welcome back,</span>
+  <span class="user-display-name font-weight-600 content-primary me-1">{{
+    (user$ | async)?.display_name
+  }}</span>
+</div>
+<div class="daily-briefing">
+  <app-daily-briefing [showOnlyCard]="true"></app-daily-briefing>
+</div>
+ 

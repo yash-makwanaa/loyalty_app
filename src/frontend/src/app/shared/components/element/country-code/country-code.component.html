@@ -1,0 +1,40 @@
+<div class="d-flex px-4 py-4 align-items-center border-bottom background-primary search-header">
+  <div class="d-flex header-left">
+    <img
+      (click)="closeBottomSheet()"
+      class="icon-left ripple"
+      srcset="
+        assets/images/icons/back.png    1x,
+        assets/images/icons/back@2x.png 2x,
+        assets/images/icons/back@3x.png 3x
+      "
+      alt=""
+    />
+  </div>
+  <input
+    [(ngModel)]="search"
+    class="ms-4 me-auto tiny-semi-bold search-input"
+    placeholder="Choose your country"
+  />
+  <div class="d-flex header-right">
+    <img
+      srcset="
+        assets/images/icons/search.png    1x,
+        assets/images/icons/search@2x.png 2x,
+        assets/images/icons/search@3x.png 3x
+      "
+      alt=""
+    />
+  </div>
+</div>
+<ul class="country-code-list">
+  <li
+    (click)="closeBottomSheet(country)"
+    *ngFor="let country of countryList | filter : search"
+    class="d-flex align-items-center border-bottom px-4 py-3 ripple"
+  >
+    <img class="me-3 flag-icon" [src]="country.src" alt="" />
+    <span class="me-auto small-semi-bold">{{ country.name }}</span
+    ><span class="small-semi-bold opacity-60">{{ country.dial_code }}</span>
+  </li>
+</ul>

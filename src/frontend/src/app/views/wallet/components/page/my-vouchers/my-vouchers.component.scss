@@ -1,0 +1,10 @@
+.claimed-vouchers-container {
+  column-gap: 22px;
+  row-gap: 22px;
+  flex-wrap: wrap;
+
+  app-voucher-card {
+    width: calc(50% - 11px);
+    min-height: 155px;
+  }
+}

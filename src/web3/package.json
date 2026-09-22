@@ -1,0 +1,70 @@
+{
+  "name": "web3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.ts",
+  "scripts": {
+    "app:dev": "nodemon src/index.ts",
+    "consumer:dev": "nodemon src/kafka/consumer.ts",
+    "worker:dev": "nodemon src/job-queue/worker.ts",
+    "grpc:dev": "nodemon src/grpc/server.ts",
+    "app:prod": "node dist/index.js",
+    "consumer:prod": "node dist/kafka/consumer.js",
+    "worker:prod": "node dist/job-queue/worker.js",
+    "grpc:prod": "node dist/grpc/server.js",
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint --ext .ts --fix src"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@cashoco/shared": "^0.0.22",
+    "@grpc/grpc-js": "^1.12.6",
+    "@langchain/community": "^0.3.31",
+    "@lifi/sdk": "^3.7.2",
+    "@solana/web3.js": "^1.98.0",
+    "@web3auth/base": "^9.5.3",
+    "@web3auth/ethereum-provider": "^9.7.0",
+    "@web3auth/modal": "^10.0.7",
+    "@web3auth/single-factor-auth": "^9.3.0",
+    "axios": "^1.7.9",
+    "bs58": "^6.0.0",
+    "bullmq": "^5.35.0",
+    "express": "^4.21.1",
+    "express-async-errors": "^3.1.1",
+    "google-protobuf": "^3.21.4",
+    "ioredis": "^5.4.2",
+    "langchain": "^0.3.15",
+    "module-alias": "^2.2.3",
+    "mongodb": "^5.9.2",
+    "mongoose": "^8.8.3",
+    "mongoose-field-encryption": "^7.0.1",
+    "openai": "^4.80.0",
+    "punycode": "^2.3.1",
+    "viem": "^2.30.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/google-protobuf": "^3.15.12",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/module-alias": "^2.0.4",
+    "@types/node": "^22.10.1",
+    "@typescript-eslint/eslint-plugin": "^5.49.0",
+    "@typescript-eslint/parser": "^5.49.0",
+    "eslint": "^8.32.0",
+    "eslint-config-prettier": "^8.6.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "nodemon": "^3.1.7",
+    "prettier": "^2.8.8",
+    "protoc-gen-ts": "^0.8.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "permissionless": {
+      "ox": "0.7.1"
+    }
+  }
+}

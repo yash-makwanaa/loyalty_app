@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-app-deployment
+  labels:
+    app: identity
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: identity
+  template:
+    metadata:
+      labels:
+        app: identity
+    spec:
+      initContainers:
+        - name: identity-app-wait-for-db
+          image: playcent/psql:v1
+          command: ['sh', '-c',
+            'until pg_isready 
+              -h $POSTGRES_HOST 
+              -p $POSTGRES_PORT 
+              -U $POSTGRES_USER 
+              -d $POSTGRES_DB ;
+            do 
+              echo "waiting for PostgresDB"; 
+              sleep 5; 
+            done;
+            echo "PostgresDB is ready!";'
+          ]
+          envFrom:
+            - configMapRef:
+                name: identity-config
+      containers:
+        - name: identity
+          image: identity/django
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 8000 # port exposed by the container
+          envFrom:
+            - configMapRef:
+                name: identity-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: identity-secret
+                  key: POSTGRES_PASSWORD
+            - name: BRANCH_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: identity-secret
+                  key: BRANCH_KEY
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+            - name: INTERNAL_SERVICE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: INTERNAL_SERVICE_SECRET_KEY
+            - name: LIVEKIT_API_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: LIVEKIT_API_SECRET
+            - name: LIVEKIT_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: LIVEKIT_API_KEY
+          # livenessProbe:
+          #   httpGet:
+          #     path: /health/live/
+          #     port: 8000
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 3
+          #   periodSeconds: 30
+          # readinessProbe:
+          #   httpGet:
+          #     path: /health/ready/
+          #     port: 8000
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 5
+          #   periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: identity-service
+spec:
+  selector:
+    app: identity
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8000 # port exposed by the service
+      targetPort: 8000 # port exposed by the container
+  type: ClusterIP # type of the service
+

@@ -1,0 +1,46 @@
+<div class="groups-section">
+  <div class="section-header d-flex align-items-center justify-content-between px-4 mb-3">
+    <h3 class="section-title normal-semi-bold m-0">Groups</h3>
+    <span class="view-all-icon" (click)="openGroups()">></span>
+  </div>
+
+  <div *ngIf="isLoading()" class="loading-container px-4">
+    <p class="small-regular content-secondary">Loading groups...</p>
+  </div>
+
+  <div *ngIf="error" class="error-container px-4">
+    <p class="small-regular content-negative">{{ error }}</p>
+  </div>
+
+  <div *ngIf="!isLoading() && !error && groups().length > 0" class="groups-list px-4">
+    <div
+      *ngFor="let group of groups(); trackBy: trackByGroup"
+      class="group-card"
+      (click)="openGroup(group)"
+    >
+      <div class="group-image-container">
+        <img
+          *ngIf="group.imageUrl"
+          [src]="group.imageUrl"
+          [alt]="group.name"
+          class="group-image"
+        />
+        <div *ngIf="!group.imageUrl" class="group-image-placeholder">
+          {{ group.name.charAt(0).toUpperCase() }}
+        </div>
+      </div>
+      <div class="group-info">
+        <h4 class="group-name small-semi-bold m-0">{{ group.name }}</h4>
+        <p class="group-members tiny-regular content-secondary m-0">
+          {{ group.memberCount }} members
+        </p>
+      </div>
+      <div class="group-arrow">></div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading() && !error && groups().length === 0" class="no-groups px-4">
+    <p class="small-regular content-secondary">No groups available</p>
+  </div>
+</div>
+

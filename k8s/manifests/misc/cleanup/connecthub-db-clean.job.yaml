@@ -1,0 +1,67 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: connecthub-db-clean
+spec:
+  ttlSecondsAfterFinished: 100
+  template:
+    spec:
+      initContainers:
+        - name: connecthub-job-wait-for-db
+          image: playcent/psql:latest
+          command: ['sh', '-c',
+            'until pg_isready
+              -h $POSTGRES_HOST
+              -p $POSTGRES_PORT
+              -U $POSTGRES_USER
+              -d $POSTGRES_DB ;
+            do
+              echo waiting for database;
+              sleep 2;
+            done;
+            echo database is ready;'
+          ]
+          envFrom:
+            - configMapRef:
+                name: connecthub-config
+      containers:
+        - name: connecthub-db-clean
+          image: playcent/psql:latest
+          command: 
+            - sh
+            - -c
+            - |
+              echo "Dropping database $POSTGRES_DB";
+              PGPASSWORD="$POSTGRES_PASSWORD" psql -h "$POSTGRES_HOST" \
+                -p "$POSTGRES_PORT" -U "$POSTGRES_USER" -d postgres \
+                -c "SELECT pg_terminate_backend(pg_stat_activity.pid) \
+                FROM pg_stat_activity \
+                WHERE pg_stat_activity.datname = '$POSTGRES_DB' \
+                AND pid <> pg_backend_pid();";
+              PGPASSWORD="$POSTGRES_PASSWORD" psql -h "$POSTGRES_HOST" \
+                -p "$POSTGRES_PORT" -U "$POSTGRES_USER" -d postgres \
+                -c "DROP DATABASE IF EXISTS \"$POSTGRES_DB\"";
+              if [ $? -eq 0 ]; then
+                echo "Database dropped successfully";
+                echo "Recreating database $POSTGRES_DB";
+                PGPASSWORD="$POSTGRES_PASSWORD" psql -h "$POSTGRES_HOST" \
+                  -p "$POSTGRES_PORT" -U "$POSTGRES_USER" -d postgres \
+                  -c "CREATE DATABASE \"$POSTGRES_DB\"";
+                if [ $? -eq 0 ]; then
+                  echo "Database recreated successfully";
+                else
+                  echo "Failed to recreate database";
+                fi
+              else
+                echo "Database drop failed";
+              fi
+          envFrom:
+            - configMapRef:
+                name: connecthub-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: connecthub-secret
+                  key: POSTGRES_PASSWORD
+      restartPolicy: Never

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: flipkart-pv
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 800Mi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "${PWD}/tmp/flipkart"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: flipkart-pvc
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 800Mi
+

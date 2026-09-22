@@ -1,0 +1,122 @@
+<div class="tokens-page w-100 h-100" *ngIf="!isLoading">
+  <div class="content">
+    <div class="p-4">
+      <div class="search-container d-flex br-12 mb-7">
+        <img src="assets/images/icons/search-new-icon.svg" alt="search" class="search-icon" />
+        <input
+          type="text"
+          placeholder="Search tokens..."
+          class="search-bar content-secondary background-primary tiny-semi-bold"
+        />
+      </div>
+
+      <div class="tabs-scroll">
+        <div class="tabs d-flex align-items-center gap-5">
+          <div
+            class="px-4 py-2 tab br-16"
+            *ngFor="let tab of tabs"
+            (click)="selectTab(tab)"
+            [ngClass]="{ active: selectedTab === tab }"
+          >
+            {{ tab }}
+          </div>
+        </div>
+      </div>
+
+      <div class="tokens-list">
+        <ng-container *ngFor="let token of tokens">
+          <div
+            class="token-item d-flex align-items-center justify-content-between py-3"
+            (click)="goToTokenDetails(token)"
+            *ngIf="token.liquidity >= 100"
+          >
+            <div class="d-flex align-items-center gap-4">
+              <img
+                [src]="token.logo"
+                alt=""
+                class="token-icon"
+                width="40"
+                height="40"
+                onerror="this.src='assets/images/icons/logo-not-found.svg';"
+              />
+              <div>
+                <div class="d-flex align-items-center gap-2">
+                  <p class="token-name tiny-regular mb-0">{{ token.name }}</p>
+                </div>
+                <div class="token-stats d-flex gap-2 mt-1">
+                  <ng-container *ngIf="token.marketcap; else showFdv">
+                    <div class="market-cap d-flex align-items-center background-primary px-1">
+                      <span class="font-10 font-weight-400 content-secondary">MCAP</span>
+                      <span class="font-10 font-weight-400 content-primary">
+                        ${{ token.marketcap | formatValues }}
+                      </span>
+                    </div>
+                  </ng-container>
+
+                  <ng-template #showFdv>
+                    <div
+                      class="market-cap d-flex align-items-center background-primary px-1"
+                      *ngIf="token.fdv"
+                    >
+                      <span class="font-10 font-weight-400 content-secondary">FDV</span>
+                      <span class="font-10 font-weight-400 content-primary">
+                        ${{ token.fdv | formatValues }}
+                      </span>
+                    </div>
+                  </ng-template>
+                  <div class="market-cap d-flex align-items-center background-primary px-1">
+                    <span class="font-10 font-weight-400 content-secondary">VOL </span>
+                    <span class="font-10 font-weight-400 content-primary"
+                      >${{ token.volume24hUSD | formatValues }}</span
+                    >
+                  </div>
+                  <div class="market-cap d-flex align-items-center background-primary px-1">
+                    <span class="font-10 font-weight-400 content-secondary">LIQ </span>
+                    <span class="font-10 font-weight-400 content-primary"
+                      >${{ token.liquidity | formatValues }}</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="price-change">
+              <p class="mb-0 tiny-regular">${{ token.price | formatValues }}</p>
+              <p
+                class="mb-0 font-10 font-weight-500"
+                [ngClass]="{
+                  positive: token.price24hChangePercent > 0,
+                  negative: token.price24hChangePercent < 0
+                }"
+              >
+                <ng-container *ngIf="token.price24hChangePercent != null; else noChange">
+                  {{ token.price24hChangePercent > 0 ? '▲' : '▼' }}
+                  {{ token.price24hChangePercent | formatValues }}%
+                </ng-container>
+                <ng-template #noChange>-</ng-template>
+              </p>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="background-primary py-2 bottom-filters w-100">
+    <div class="filters d-flex gap-10 px-4 justify-content-between">
+      <div
+        class="filter-btn d-flex align-items-center justify-content-center gap-10 br-16 px-3 py-2"
+      >
+        <img src="assets/images/icons/clock.svg" alt="filter icon" />
+        <span>{{ filters.timePeriod }}</span>
+      </div>
+
+      <div
+        class="filter-btn d-flex align-items-center justify-content-center gap-10 br-16 px-3 py-2"
+        (click)="openFilter('chain')"
+      >
+        <span>{{ filters.chain }}</span>
+        <img src="assets/images/icons/filter-chain.svg" alt="" />
+      </div>
+    </div>
+  </div>
+</div>

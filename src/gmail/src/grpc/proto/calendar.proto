@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package gmail;
+
+service Calendar {
+  rpc getEvents (GetEventsRequest) returns (GetEventsResponse) {}
+  rpc createEvent(CreateEventRequest) returns (CreateEventResponse) {}
+}
+
+message CreateEventRequest {
+  string userId = 1;
+  string timezone = 2;
+  string summary = 3;
+  string description = 4;
+  string startDate = 5;
+  string endDate = 6;
+  repeated string participants = 7;
+}
+
+message CreateEventResponse {
+  bool success =1;
+  string error = 2;
+  string result = 3;
+  CreateEventRequest args = 4;
+}
+
+message GetEventsRequest{
+  string userId = 1; 
+}
+
+message GetEventsResponse{
+  bool success = 1;
+  string error = 2;
+  string result = 3;
+  GetEventsRequest args = 4;
+}
+

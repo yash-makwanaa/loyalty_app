@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: gmail-pv
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 900Mi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "${PWD}/tmp/gmail"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gmail-pvc
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 900Mi
+

@@ -1,0 +1,20 @@
+export const environment = {
+  firebase: {
+    apiKey: 'AIzaSyD_LDflRsm4gYIhBT1tVnlyQQ1c6mkRNeo',
+    authDomain: 'casho-staging.firebaseapp.com',
+    projectId: 'casho-staging',
+    storageBucket: 'casho-staging.appspot.com',
+    messagingSenderId: '590334249920',
+    appId: '1:590334249920:web:5c11f2968eb1933df61625',
+    measurementId: 'G-QE37JHY5PD',
+  },
+  baseUrl: 'https://backend.staging.casho.co/api',
+  apiUrl: 'https://backend.staging.casho.co',
+  ablyKey: 'MRcrwA.5yJp2A:n_ABCs771h3Mm44YEtegE7mAtiNaw0cQG3qPmcCBpKs',
+  assistantId: '4429f8bb-499b-404e-9069-b769151223d0',
+  langchainUrl: 'https://supervisoragent-20a3b6d776be54878b8ae11c30d601a2.us.langgraph.app',
+  rpcUrl: 'https://mainnet.helius-rpc.com/?api-key=36f73cf0-b00e-41ea-b16e-3f00b44aafee',
+  liveKitUrl: 'wss://datalayer-ft6son05.livekit.cloud',
+  polyMarketUrl: 'https://gamma-poly.staging.casho.co',
+  production: false,
+};

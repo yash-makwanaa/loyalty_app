@@ -1,0 +1,9 @@
+<app-rewards-history
+  [records]="records"
+  [filters]="filters"
+  [pageTitle]="'Points history'"
+  [count]="recordsCount"
+  (onLoadMoreClicked)="loadMore()"
+  (onFilterApplied)="applyFilter($event)"
+  [moreDataAvailable]="moreDataAvailable"
+></app-rewards-history>

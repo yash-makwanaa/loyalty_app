@@ -1,0 +1,46 @@
+<ng-container>
+  <div *ngIf="filteredItems.length > 0; else noBalance">
+    <div *ngFor="let item of filteredItems" class="wallet-card">
+      <div class="d-flex justify-content-between portfolio-info">
+        <span class="font-weight-600"> Portfolio </span>
+        <span class="font-weight-600">${{ item.totalUSD.toFixed(2) }}</span>
+      </div>
+      <div
+        *ngFor="let card of filterTokens(item.tokens)"
+        class="d-flex align-items-center justify-content-between card-item"
+      >
+        <div class="d-flex card-info">
+          <div class="token-logo-wrapper position-relative">
+            <img [src]="card.logo" alt="" width="36" height="36" class="token-logo" />
+            <img
+              [src]="getChainIcon(card.network.chainId.toFixed(0))"
+              alt="chain"
+              class="chain-icon"
+              width="12"
+              height="12"
+            />
+          </div>
+          <div class="d-flex flex-column">
+            <div class="symbol font-weight-600">{{ card.name }}</div>
+            <div class="name font-weight-400">{{ card.symbol }}</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-end flex-column price-info">
+          <div class="balance font-weight-600">{{ card.balance.toFixed(4) }}</div>
+          <div class="priceUsd font-weight-600">${{ card.valueUSD.toFixed(2) }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<ng-template #noBalance>
+  <div class="no-balance wallet-card">
+    <div class="d-flex justify-content-between portfolio-info">
+      <span class="font-weight-600"> Portfolio </span>
+      <span class="font-weight-600">$0 </span>
+    </div>
+    <p class="d-flex align-items-center justify-content-center tiny-regular p-3">
+      No tokens to show
+    </p>
+  </div>
+</ng-template>

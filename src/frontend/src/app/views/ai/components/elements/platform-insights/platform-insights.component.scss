@@ -1,0 +1,18 @@
+.no-insights-available {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.no-insights-image {
+  height: 50vh;
+}
+
+.platform-insights-container {
+  height: calc(100% - 80px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+}
+
+.platform-insights-content {
+  height: calc(100% - 140px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+}

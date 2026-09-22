@@ -1,0 +1,23 @@
+<div
+  class="background-primary p-4 text-center content-primary card-border voucher-card position-relative w-100 h-100"
+  [ngClass]="brand?.is_locked ? 'is-disabled' : ''"
+>
+  <img
+    *ngIf="brand?.is_locked"
+    class="position-absolute lock-icon"
+    srcset="
+      assets/images/icons/lock.png    1x,
+      assets/images/icons/lock@2x.png 2x,
+      assets/images/icons/lock@3x.png 3x
+    "
+    alt=""
+  />
+  <img class="mt-8 voucher-brand-logo" [src]="voucher?.logo || brand?.logo" alt="" />
+  <div class="mt-6" *ngIf="!claimed">
+    <button class="claim-voucher normal-bold ripple">Claim Now</button>
+  </div>
+  <div *ngIf="claimed">
+    <h3 class="small-regular content-primary mb-0">Voucher worth</h3>
+    <p class="small-semi-bold mb-0 color-yellow">₹{{ voucher?.amount }}</p>
+  </div>
+</div>

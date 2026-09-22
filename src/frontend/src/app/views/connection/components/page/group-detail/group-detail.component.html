@@ -1,0 +1,87 @@
+<app-header
+  [showBackBtn]="true"
+  [showRightIcon1]="isMember()"
+  [showRightIcon2]="false"
+  (onBackClicked)="goBack()"
+  (onRightIcon1Clicked)="toggleSettings()"
+>
+  <ng-template #headerRightIcon1>
+    <span class="settings-icon">⚙</span>
+  </ng-template>
+</app-header>
+
+<div class="group-detail-container">
+  <div *ngIf="isLoading()" class="loading-container">
+    <p>Loading group details...</p>
+  </div>
+
+  <div *ngIf="errorMessage()" class="error-message">
+    <span>{{ errorMessage() }}</span>
+  </div>
+
+  <div *ngIf="!isLoading() && group()" class="group-content">
+    <!-- Group Header -->
+    <div class="group-header text-center">
+      <div class="group-image-container">
+        <img
+          *ngIf="group()?.imageUrl"
+          [src]="group()?.imageUrl"
+          [alt]="group()?.name"
+          class="group-image"
+        />
+        <div *ngIf="!group()?.imageUrl" class="group-image-placeholder">
+          {{ getGroupInitial() }}
+        </div>
+      </div>
+      <h2 class="group-name large-bold mt-4 mb-2">{{ group()?.name }}</h2>
+      <p class="group-members small-regular content-secondary m-0">
+        {{ group()?.memberCount }} {{ group()?.memberCount === 1 ? 'member' : 'members' }}
+      </p>
+    </div>
+
+    <!-- Join Button (shown when not a member) -->
+    <div *ngIf="!isMember()" class="join-section mt-4 mb-6">
+      <button class="join-button w-100" (click)="joinGroup()" [disabled]="isLoading()">
+        Join Group
+      </button>
+    </div>
+
+    <!-- Settings/Leave Group Option (shown when settings icon clicked) -->
+    <div *ngIf="showLeaveOption() && isMember()" class="leave-group-section">
+      <button class="leave-group-button" (click)="leaveGroup()" [disabled]="isLoading() || isAdmin()">
+        <span class="leave-icon">🚪</span>
+        <span>Leave group</span>
+      </button>
+      <p *ngIf="isMember() && isAdmin()" class="leave-warning">
+        You cannot leave the group as an admin
+      </p>
+    </div>
+
+    <!-- Members List -->
+    <div class="members-section mt-6">
+      <h3 class="members-title normal-semi-bold mb-3">Members ({{ members().length }})</h3>
+      <div class="members-list">
+        <div *ngFor="let member of members()" class="member-item">
+          <div class="member-avatar">
+            <img
+              *ngIf="member.profilePic"
+              [src]="member.profilePic"
+              [alt]="member.firstName || member.userId"
+              class="member-avatar-img"
+            />
+            <span *ngIf="!member.profilePic">
+              {{ (member.firstName || member.userId).charAt(0).toUpperCase() }}
+            </span>
+          </div>
+          <div class="member-info">
+            <span class="member-name small-regular">{{ member.firstName || member.userId }}</span>
+            <span class="member-role tiny-regular content-secondary" *ngIf="member.role !== 'member'">
+              {{ member.role }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

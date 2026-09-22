@@ -1,0 +1,38 @@
+.featured-card-container {
+  border-radius: 26px;
+  min-height: 276px;
+}
+
+.featured-loader-container {
+  min-height: 150px;
+}
+
+.platform-desc {
+  line-height: 28px !important;
+}
+
+.platform-details-wrapper {
+  bottom: 15px;
+}
+
+.platform-state-name {
+  height: 38px;
+  white-space: nowrap;
+}
+
+.view-data-btn {
+  height: 38px;
+  border-radius: 8px;
+  border-style: none;
+  margin: auto;
+}
+
+.connection-state-action {
+  top: 174px;
+  color: white;
+}
+
+.featured-card-disabled {
+  pointer-events: none;
+  filter: blur(2px);
+}

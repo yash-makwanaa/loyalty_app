@@ -1,0 +1,97 @@
+.container {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.negative {
+  color: red;
+}
+
+.positive {
+  color: green;
+}
+
+.description-text.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.read-more {
+  color: #6b7cff;
+}
+
+.label {
+  color: #6f6f6f;
+}
+
+.btn {
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  width: 162px;
+  height: 38px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.buttons {
+  gap: 30px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  padding-bottom: calc(30px + env(safe-area-inset-bottom)) !important;
+}
+
+.chart {
+  overflow-x: hidden;
+}
+
+.token-logo {
+  border-radius: 50%;
+}
+
+.receive-address-copied {
+  right: 20%;
+  background-color: #a3a3a3;
+}
+
+.token-content {
+  flex: 1;
+  overflow-y: auto;
+  background: #f8f7f5;
+  padding-bottom: 90px;
+}
+
+.grey-color {
+  color: #8d8d8d;
+}
+
+.token-report {
+  width: 116px;
+  height: 32px;
+  background: linear-gradient(315deg, #3d35de 0%, #5137e8 26.5%, #793cf8 100%);
+}
+
+.text-left {
+  text-align: left;
+}
+
+.interval-buttons {
+  gap: 16px;
+
+  button {
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    border: none;
+    color: #000;
+    &.active {
+      background-color: #00e5c0;
+      color: #000;
+    }
+  }
+}

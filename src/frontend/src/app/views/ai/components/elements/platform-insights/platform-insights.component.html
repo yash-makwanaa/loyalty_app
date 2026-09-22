@@ -1,0 +1,44 @@
+<div class="p-7 platform-insights-container">
+  <div class="text-center my-8">
+    <h3 class="huge-bold m-0 text-truncate">{{ insight?.text }}</h3>
+    <p class="large-bold m-0 text-truncate">{{ insight?.subtext }}</p>
+  </div>
+
+  <div
+    *ngIf="insight?.data_found"
+    class="background-primary border-radius-16 my-7 text-center platform-insights-content d-flex align-items-center justify-content-center"
+  >
+    <app-chart
+      style="width: 100%; height: 100%"
+      [index]="index"
+      [chartConfig]="chartConfig"
+    ></app-chart>
+  </div>
+  <div *ngIf="!insight?.data_found" class="position-relative text-center platform-insights-content">
+    <img
+      class="no-insights-image"
+      srcset="
+        assets/images/no-insights.png    1x,
+        assets/images/no-insights@2x.png 2x,
+        assets/images/no-insights@3x.png 3x
+      "
+      alt=""
+    />
+    <div
+      class="position-absolute no-insights-available d-flex align-items-center justify-content-center flex-column"
+    >
+      <img
+        srcset="
+          assets/images/icons/material-symbols_error-outline.png    1x,
+          assets/images/icons/material-symbols_error-outline@2x.png 2x,
+          assets/images/icons/material-symbols_error-outline@3x.png 3x
+        "
+        alt=""
+      />
+      No insights available
+    </div>
+  </div>
+</div>
+<div class="d-flex flex-column button-container p-4">
+  <button class="normal-bold primary-button ripple" (click)="onShare(insight)">Share</button>
+</div>

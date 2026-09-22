@@ -1,0 +1,52 @@
+.campaign-container {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  height: 76px;
+  background-size: cover;
+  background-position: center;
+  background-image: image-set(
+    'assets/images/slider-bg.png' 1x,
+    'assets/images/slider-bg@2x.png' 2x,
+    'assets/images/slider-bg@3x.png' 3x
+  );
+}
+
+.campaign-image-container {
+  top: 37px;
+  left: 0;
+  right: 0;
+}
+
+.campaign-points-container {
+  height: 177px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.campaign-logo {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #b3ffab 0%, #12fff7 100%);
+  height: 66px;
+  width: 66px;
+}
+
+.social-icons-container {
+  column-gap: 17px;
+}
+
+.social-icon {
+  height: 18px;
+}
+
+.campaign-logo > img {
+  max-width: 66px;
+}
+
+.points-padding {
+  padding-top: 60px;
+  padding-bottom: 28px;
+}
+
+.campaign-about-opacity {
+  opacity: 0.6;
+}

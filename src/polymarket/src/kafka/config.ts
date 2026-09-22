@@ -1,0 +1,8 @@
+enum TOPICS {
+  USER = 'USER',
+  WEB3 = 'WEB3',
+  SCHEDULER = 'SCHEDULER',
+  SOCIAL_TRADING = 'SOCIAL_TRADING',
+}
+
+export default TOPICS;

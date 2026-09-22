@@ -1,0 +1,103 @@
+label {
+  font-weight: 600;
+  font-size: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.new-agent {
+  background-color: #f8f7f5;
+}
+
+.toggle-switch {
+  display: inline-block;
+  height: 24px;
+  position: relative;
+  width: 38px;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-slider {
+  background-color: #ccc;
+  bottom: 0;
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: 0.4s;
+}
+
+.toggle-slider:before {
+  background-color: #fff;
+  bottom: 4px;
+  content: '';
+  height: 16px;
+  left: 4px;
+  position: absolute;
+  transition: 0.4s;
+  width: 16px;
+}
+
+input:checked + .toggle-slider {
+  background-color: #6c4efe;
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(14px);
+}
+
+.toggle-slider.toggle-round {
+  border-radius: 34px;
+}
+
+.toggle-slider.toggle-round:before {
+  border-radius: 50%;
+}
+:host
+  ::ng-deep
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled)
+  .mdc-text-field__input::placeholder {
+  color: #d4d4d4 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+:host ::ng-deep .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mat-mdc-notch-outline {
+  border-color: #c2c2c2 !important;
+}
+
+:host ::ng-deep .mat-mdc-checkbox.disabled .mdc-label {
+  color: black !important;
+}
+
+.prompt {
+  background-color: #d4d4d4;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 6px 20px;
+  align-items: center;
+  margin-bottom: 33px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.prompt-active {
+  background-color: #737373;
+  color: #fff;
+}
+
+:host ::ng-deep .mdc-text-field--outlined {
+  --mat-form-field-outlined-container-shape: 8px;
+}
+
+.new-agent-icon {
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+  background: linear-gradient(to right, #ffd6ff, #e7c6ff, #c8b6ff, #b8c0ff, #bbd0ff);
+}
+

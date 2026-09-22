@@ -1,0 +1,62 @@
+<div class="news-feed-page">
+  <app-header
+    [showBackBtn]="true"
+    [showCenterTitle]="true"
+    [centerTitle]="'Feed'"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+
+  <!-- Feed Header -->
+  <div class="feed-header">
+    <div class="feed-title-section">
+      <span class="feed-title">Feed</span>
+      <div class="live-indicator">
+        <div class="live-dot"></div>
+        <span class="live-text">Live</span>
+      </div>
+    </div>
+    <span class="feed-subtitle">Click on news to find related markets</span>
+  </div>
+
+
+  <!-- News Feed Container -->
+  <div class="news-container" (scroll)="onScrollFetchMore($event)">
+    <div
+      class="news-item"
+      *ngFor="let newsItem of newsItems; let i = index"
+      (click)="openNewsItem(newsItem)"
+    >
+      <!-- Source -->
+      <div class="news-source">{{ getDomainFromUrl(newsItem.link) }}</div>
+      
+      <!-- Headline -->
+      <div class="news-headline">{{ newsItem.title }}</div>
+      
+      <!-- Separator -->
+      <hr class="news-separator" *ngIf="i < newsItems.length - 1" />
+    </div>
+
+    <!-- Loading indicator -->
+    <div class="loading-container" *ngIf="isLoading">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Loading more news...</p>
+    </div>
+
+    <!-- Load More Button (fallback) -->
+    <div class="load-more-container" *ngIf="!isLoading && !allLoaded && newsItems.length > 0">
+      <button class="load-more-btn" (click)="loadNewsFeed()">
+        Load More News
+      </button>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="!isLoading && newsItems.length === 0">
+      <div class="empty-icon">
+        <img src="assets/images/icons/alpha-signals.svg" alt="No news" />
+      </div>
+      <h3 class="empty-title">No News Available</h3>
+      <p class="empty-subtitle">Check back later for the latest crypto news</p>
+    </div>
+  </div>
+</div>

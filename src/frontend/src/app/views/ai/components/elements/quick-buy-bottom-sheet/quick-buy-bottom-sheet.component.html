@@ -1,0 +1,63 @@
+<div class="quick-buy-sheet">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="normal-semi-bold content-primary">Buy</h3>
+    <img 
+      src="assets/images/icons/close.svg" 
+      alt="Close" 
+      class="close-icon" 
+      height="20" 
+      (click)="close()" 
+    />
+  </div>
+
+  <!-- Predefined Amount Options -->
+  <div class="amount-options">
+    <div class="amount-grid">
+      <button 
+        *ngFor="let amount of predefinedAmounts" 
+        class="amount-btn"
+        [class.selected]="!isCustomAmount && selectedAmount === amount"
+        (click)="selectPredefinedAmount(amount)"
+      >
+        <img [src]="getNativeTokenLogo()" [alt]="chainConfig.nativeToken" class="token-logo-small" />
+        {{ amount }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Amount Input -->
+  <div class="custom-amount">
+    <label class="form-label">
+      <img [src]="getNativeTokenLogo()" [alt]="chainConfig.nativeToken" class="token-logo-small" />
+      Amount to buy in {{ chainConfig.nativeToken }}
+    </label>
+    <input
+      type="number"
+      class="form-control"
+      placeholder="Enter amount"
+      [(ngModel)]="customAmount"
+      (input)="onCustomAmountChange()"
+      step="0.01"
+      min="0"
+    />
+  </div>
+
+  <!-- Quick Buy Button -->
+  <button 
+    class="quick-buy-btn w-100"
+    [disabled]="!isAmountValid() || isLoading"
+    (click)="confirmQuickBuy()"
+  >
+    <span *ngIf="!isLoading">
+      <img [src]="getNativeTokenLogo()" [alt]="chainConfig.nativeToken" class="token-logo-small" />
+      Quick Buy {{ getCurrentAmount() }}
+    </span>
+    <span *ngIf="isLoading">Processing...</span>
+  </button>
+
+  <!-- Disclaimer -->
+  <p class="disclaimer">
+    Once you click on Quick Buy, your transaction is sent immediately.
+  </p>
+</div>

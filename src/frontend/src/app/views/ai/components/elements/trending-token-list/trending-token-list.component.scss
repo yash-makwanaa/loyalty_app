@@ -1,0 +1,62 @@
+.assistant-header {
+  gap: 8px;
+}
+
+.token-card {
+  background: linear-gradient(to right, rgba(108, 78, 254, 0.2), rgba(31, 217, 242, 0.2));
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 10px;
+}
+
+.token-info {
+  gap: 10px;
+}
+
+.token-name {
+  white-space: normal;
+  word-break: break-word;
+  max-width: 180px;
+}
+
+.token-price {
+  color: #000000;
+  font-size: 12px;
+}
+
+.price-change {
+  font-size: 12px;
+}
+
+.positive {
+  color: green;
+}
+
+.negative {
+  color: red;
+}
+
+.assistant-message {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  margin-bottom: 0;
+}
+
+.token-price-change {
+  gap: 8px;
+}
+
+.dropdown-icon {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+.token-extra-details {
+  font-size: 14px;
+  color: #000000;
+}

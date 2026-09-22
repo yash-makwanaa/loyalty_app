@@ -1,0 +1,99 @@
+* {
+  font-family: Plus Jakarta Sans;
+}
+.task-card {
+  background: linear-gradient(to right, rgba(108, 78, 254, 0.2), rgba(31, 217, 242, 0.2));
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  .task-header {
+    font-size: 14px;
+
+    .completion-indicator {
+      font-size: 18px;
+      margin-left: -10px;
+    }
+    .dropdown-btn {
+      cursor: pointer;
+    }
+    .connection-error-icon {
+      width: 23px;
+      height: 19px;
+    }
+  }
+
+  .task-description {
+    color: #000;
+    font-size: 12px;
+  }
+
+  .task-details {
+    display: grid;
+    gap: 8px;
+
+    .token-info,
+    .alert-info,
+    .price-alert {
+      gap: 8px;
+      font-size: 12px;
+
+      .label {
+        color: #000;
+      }
+
+      .value {
+        color: #737373;
+      }
+
+      img {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+      }
+    }
+
+    .rise-indicator {
+      color: #52c41a;
+    }
+  }
+}
+
+.dropdown-btn img {
+  transition: transform 0.3s ease;
+}
+
+.dropdown-btn img.rotated {
+  transform: rotate(180deg);
+}
+
+.delete-icon,
+.checked-icon {
+  cursor: pointer;
+}
+
+.drop-indicator {
+  color: var(--error-color, #f44336);
+}
+
+.status {
+  .created {
+    color: var(--primary-color);
+  }
+
+  .in_progress {
+    color: var(--warning-color);
+  }
+
+  .completed {
+    color: var(--success-color);
+  }
+
+  .cancelled {
+    color: var(--error-color);
+  }
+}
+
+.price-alert {
+  margin-bottom: 8px;
+}

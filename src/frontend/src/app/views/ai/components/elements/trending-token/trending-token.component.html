@@ -1,0 +1,39 @@
+<div class="token-card d-flex justify-content-between mb-4">
+  <div class="token-info d-flex">
+    <img [src]="token?.logo" [alt]="token?.name" width="21" height="21" />
+    <div class="d-flex flex-column token-name">
+      <div class="d-flex align-items-center token-name token-name font-weight-400 font-14">
+        {{ token?.name }} ({{ token?.symbol }})
+      </div>
+      <div class="token-price font-weight-400">${{ token?.price?.toFixed(5) }}</div>
+      <div *ngIf="isExpanded" class="token-extra-details font-weight-400">
+       24 Volume: ${{ token?.volume24hUSD?.toFixed(2) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column align-items-end token-price-change">
+    <div
+      class="price-change font-weight-400"
+      [ngClass]="{
+        positive: (token?.price24hChangePercent ?? 0) > 0,
+        negative: (token?.price24hChangePercent ?? 0) < 0
+      }"
+    >
+      {{ (token?.price24hChangePercent ?? 0) > 0 ? '▲' : '▼' }}
+      {{ (token?.price24hChangePercent ?? 0).toFixed(1) }}%
+    </div>
+    <img
+      class="img-26"
+      [ngClass]="{ rotated: isExpanded }"
+      srcset="
+        assets/images/icons/DropDown.png    1x,
+        assets/images/icons/DropDown@2x.png 2x,
+        assets/images/icons/DropDown@3x.png 3x
+      "
+      alt="Dropdown Icon"
+      loading="lazy"
+      (click)="toggleTokenDetails()"
+    />
+  </div>
+</div>

@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package web3;
+
+service Zapper {
+    rpc getUserPortfolio (GetUserPortfolioRequest) returns (GetUserPortfolioResponse) {}
+}
+
+message GetUserPortfolioRequest{
+  string userId = 1;
+}
+
+message GetUserPortfolioResponse{
+  bool success =1;
+  string error = 2;
+  UserPortfolio result = 3;
+  GetUserPortfolioRequest args = 4;
+}
+
+message UserPortfolio{
+    double totalUSD = 1;
+    repeated TokenInfo tokens = 2;
+}
+message TokenInfo{
+  string address = 1;
+  double balance = 2;
+  string chainId = 3;
+  string name = 4;
+  string symbol = 5;
+  double priceUSD = 6;
+  double valueUSD = 7;
+  string logo = 8;
+  string account = 9;
+  Network network = 10;
+}
+message Network{
+  string name = 1;
+  double chainId = 2;
+};

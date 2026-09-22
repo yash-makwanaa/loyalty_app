@@ -1,0 +1,221 @@
+syntax = "proto3";
+
+package web3;
+
+service Birdeye {
+    rpc getTokenOHLCV (GetTokenOHLCVRequest) returns (GetTokenOHLCVResponse) {}
+    rpc getTrendingTokens (GetTrendingTokensRequest) returns (GetTrendingTokensResponse) {}
+    rpc getWalletBalance (GetWalletBalanceRequest) returns (GetWalletBalanceResponse) {}
+    rpc getTokenHolders (GetTokenHoldersRequest) returns (GetTokenHoldersResponse) {}
+    rpc getTokenInfo (GetTokenInfoRequest) returns (GetTokenInfoResponse) {}
+    rpc getTokenTraders (GetTokenTradersRequest) returns (GetTokenTradersResponse) {}
+    rpc getTokenTrades (GetTokenTradesRequest) returns (GetTokenTradesResponse) {}
+}
+
+message GetTokenOHLCVRequest {
+  string tokenTicker = 1;
+  string intervalType = 2;
+  string currency = 3;
+  double timeFrom = 4;
+  double timeTo = 5;
+  string chain = 6;
+  string tokenAddress = 7;
+}
+
+message GetTokenOHLCVResponse{
+  bool success =1;
+  string error = 2;
+  repeated TokenOHLCV result = 3;
+  GetTokenOHLCVRequest args = 4;
+}
+
+message TokenOHLCV{
+    string address = 1;
+    double c = 2;
+    double h = 3;
+    double l = 4;
+    double o = 5;
+    string intervalType = 6;
+    double unixTime = 7;
+    double v = 8;
+    string currency = 9;
+}
+
+
+message GetTrendingTokensRequest {
+  string sortBy = 1;
+  string sortType = 2;
+  int32 offset = 3;
+  int32 limit = 4;
+  string chain = 5;
+}
+
+message GetTrendingTokensResponse {
+  bool success =1;
+  string error = 2;
+  repeated TrendingToken result = 3;
+  GetTrendingTokensRequest args = 4;
+}
+
+message TrendingToken{
+  string address = 1;
+  int32 decimals = 2;
+  double liquidity = 3;
+  string name = 4;
+  string symbol = 5;
+  double volume24hUSD = 6;
+  double volume24hChangePercent = 7;
+  double fdv = 8;
+  double marketcap = 9;
+  double rank = 10;
+  double price = 11;
+  double price24hChangePercent = 12;
+  string logo = 13;
+}
+
+message GetWalletBalanceRequest{
+  string userId = 1;
+}
+
+message GetWalletBalanceResponse{
+  bool success =1;
+  string error = 2;
+  WalletBalance result = 3;
+  GetWalletBalanceRequest args = 4;
+}
+
+message WalletBalance{
+    double totalUsd = 1;
+    repeated TokenBalanceInfo items = 2;
+}
+message TokenBalanceInfo{
+  string address = 1;
+  double balance = 2;
+  string chainId = 3;
+  string name = 4;
+  string symbol = 5;
+  double priceUsd = 6;
+  double valueUsd = 7;
+  string logo = 8;
+}
+
+message GetTokenHoldersRequest {
+  string chain = 1;
+  string tokenAddress = 2;
+  string tokenTicker = 3;
+  double offset = 4;
+  double limit = 5;
+}
+
+message GetTokenHoldersResponse{
+  bool success =1;
+  string error = 2;
+  repeated TokenHolder result = 3;
+  GetTokenHoldersRequest args = 4;
+}
+
+message TokenHolder {
+  string owner = 1;
+  double amount = 2;
+}
+
+message GetTokenInfoRequest {
+  string chain = 1;
+  string tokenAddress = 2;
+  string tokenTicker = 3;
+}
+
+message GetTokenInfoResponse{
+  bool success =1;
+  string error = 2;
+  BirdeyeTokenInfo result = 3;
+  GetTokenInfoRequest args = 4;
+}
+
+message BirdeyeTokenInfo {
+  string address = 1;
+  double decimals = 2;
+  double liquidity = 3;
+  string logo = 4;
+  string name = 5;
+  string symbol = 6;
+  double volume24hUSD = 7;
+  double volume24hChangePercent = 8;
+  double fdv = 9;
+  double marketcap = 10;
+  double price = 11;
+  double price24hChangePercent = 12;
+  string description = 13;
+  string twitter = 14;
+  string website = 15;
+  string telegram = 16;
+}
+
+message GetTokenTradersRequest {
+  string chain = 1;
+  string tokenAddress = 2;
+  string tokenTicker = 3;
+  double offset = 4;
+  double limit = 5;
+  string sortBy = 6;
+  string sortType = 7;
+  string timeFrame = 8;
+}
+
+message GetTokenTradersResponse{
+  bool success =1;
+  string error = 2;
+  repeated TokenTrader result = 3;
+  GetTokenTradersRequest args = 4;
+}
+
+message TokenTrader {
+  string owner = 1;
+  repeated string tags = 2;
+  double volume = 3;
+  double trade = 4;
+  double tradeBuy = 5;
+  double tradeSell = 6;
+  double volumeBuy = 7;
+  double volumeSell = 8;
+}
+
+message GetTokenTradesRequest {
+  string chain = 1;
+  string tokenAddress = 2;
+  string tokenTicker = 3;
+  double offset = 4;
+  double limit = 5;
+  string sortBy = 6;
+  string sortType = 7;
+  string timeFrame = 8;
+  string txType = 9;
+}
+
+message GetTokenTradesResponse{
+  bool success =1;
+  string error = 2;
+  repeated TokenTrade result = 3;
+  GetTokenTradesRequest args = 4;
+}
+
+message TokenTrade {
+  string txHash = 1;
+  string source = 2;
+  double blockUnixTime = 3;
+  string owner = 4;
+  string side = 5;
+  double pricePair = 6;
+  Token from = 7;
+  Token to = 8;
+  string poolId = 9;
+  string txType = 10;
+}
+message Token {
+  string symbol = 1;
+  double decimals = 2;
+  string address = 3;
+  string amount = 4;
+  double nearestPrice = 5;
+  double changeAmount = 6;
+}

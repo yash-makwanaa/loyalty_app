@@ -1,0 +1,120 @@
+<ng-container *ngIf="!showOnlyCard; else cardOnly">
+  <div class="daily-briefing-page full-page">
+    <div class="vrm-viewer-flex">
+      <app-vrm-viewer
+        #vrmViewer
+        [modelUrl]="currentModelUrl"
+        [lipsync]="true"
+        [talking]="isPlaying"
+        style="width: 100%; height: 100%; display: block;"
+      ></app-vrm-viewer>
+      
+      <!-- Animation Icon -->
+      <div class="animation-icon-wrapper">
+        <app-animation-icon
+          [isPlaying]="isAnimationPlaying"
+          [tooltip]="currentAnimationName || 'Play Random Animation'"
+          (animationClick)="onAnimationClick()"
+        ></app-animation-icon>
+      </div>
+    </div>
+    
+    <div
+      class="briefing-card-wrapper"
+      [ngClass]="{ isResearch, 'full-briefing': !showOnlyCard }"
+    >
+      <div class="daily-briefing-card br-16 p-5">
+        <div class="title mb-1">
+          <ng-container *ngIf="ticker; else dailyBriefing">
+            <span class="normal-regular">{{ ticker }} Research Report</span>
+          </ng-container>
+
+          <ng-template #dailyBriefing>
+            <span class="normal-regular me-1"> {{ (user$ | async)?.display_name }}'s </span>
+            <span class="normal-regular">Daily Briefing</span>
+          </ng-template>
+        </div>
+
+        <ng-container *ngIf="created_at; else showToday">
+          <p class="date tiny-regular mb-2">
+            {{ created_at | date : 'EEEE, MMMM d' }}
+          </p>
+        </ng-container>
+
+        <ng-template #showToday>
+          <p class="date tiny-regular mb-2">
+            {{ today | date : 'EEEE, MMMM d' }}
+          </p>
+        </ng-template>
+
+        <p class="description tiny-regular mb-3" *ngIf="!name">
+          Your daily snapshot of the crypto world — delivering the latest news, whale alerts, and market
+          insights in a crisp podcast format.
+        </p>
+
+        <p class="description tiny-regular mb-3" *ngIf="name">
+          Expert insights and analysis on {{ name }}'s latest price trends and market direction.
+        </p>
+
+        <!-- Audio Controls -->
+        <div *ngIf="!showOnlyCard" class="play-pause d-flex justify-content-center align-items-center">
+          <div class="control-container d-flex justify-content-around align-items-center">
+            <div
+              class="control-button pause d-flex justify-content-center align-items-center"
+              *ngIf="isPlaying && !isPaused"
+            >
+              <img src="assets/images/icons/pause-btn.svg" height="28" width="28" (click)="pause()" />
+            </div>
+
+            <div
+              class="control-button resume d-flex justify-content-center align-items-center"
+              *ngIf="!isPlaying || isPaused"
+            >
+              <img src="assets/images/icons/resume-btn.svg" height="28" width="28" (click)="play()" />
+            </div>
+
+            <div class="control-button close d-flex justify-content-center align-items-center">
+              <img
+                src="assets/images/icons/close-btn.svg"
+                height="28"
+                width="28"
+                (click)="stop(); navigateToHomePage()"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #cardOnly>
+  <div class="briefing-card-wrapper preview">
+    <div class="daily-briefing-card compact br-16 p-4 text-center">
+      <div class="title mb-1">
+        <span class="normal-regular">Daily Briefing from your AI friend.</span>
+      </div>
+
+      <ng-container *ngIf="created_at; else showTodayCompact">
+        <p class="date tiny-regular mb-3">
+          {{ created_at | date : 'EEEE MMMM d' }}
+        </p>
+      </ng-container>
+
+      <ng-template #showTodayCompact>
+        <p class="date tiny-regular mb-3">
+          {{ today | date : 'EEEE MMMM d' }}
+        </p>
+      </ng-template>
+
+      <div
+        class="d-flex justify-content-center align-items-center"
+        (click)="navigateToDailyBriefing()"
+      >
+        <div class="play-button compact d-flex justify-content-center align-items-center">
+          <img src="assets/images/icons/play-icon.svg" alt="Play" width="18" height="26" />
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

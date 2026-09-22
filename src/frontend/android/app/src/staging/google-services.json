@@ -1,0 +1,103 @@
+{
+  "project_info": {
+    "project_number": "590334249920",
+    "project_id": "casho-staging",
+    "storage_bucket": "casho-staging.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:590334249920:android:dc9413c3e65a99d6f61625",
+        "android_client_info": {
+          "package_name": "com.playcent.casho"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "590334249920-5ja3vh1e99ap6satl83ufmhtsdc8u6hm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playcent.casho",
+            "certificate_hash": "b09a27fab766ebb0d10a4ff1590f4e4113a8fae2"
+          }
+        },
+        {
+          "client_id": "590334249920-5rsbb321022vr5d4f86sdefhamoob88m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playcent.casho",
+            "certificate_hash": "45e86ac27ab63a4b0707e7a82215bed64d74dc69"
+          }
+        },
+        {
+          "client_id": "590334249920-agqop8f44ftkasdb1k8r53p2f8n3uo0c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playcent.casho",
+            "certificate_hash": "964fb2a5107605112e3f05b5b790b5b19a2cca47"
+          }
+        },
+        {
+          "client_id": "590334249920-k92n23so97ri8g7bb27t8od192iro0k2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playcent.casho",
+            "certificate_hash": "43a20770e196cb3f708086dc5c92a333de7b9149"
+          }
+        },
+        {
+          "client_id": "590334249920-kfvqbdn4fucmbgn43pvfqfh8l5s4cfmr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playcent.casho",
+            "certificate_hash": "d69a70847b8457e26514969b5ea48b78aa3d3c3d"
+          }
+        },
+        {
+          "client_id": "590334249920-ombofc5iecljpo66efb70eok9sd19afa.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playcent.casho",
+            "certificate_hash": "3a81630cd4a129921611ac6573ff572a05eb9314"
+          }
+        },
+        {
+          "client_id": "590334249920-ta5p7ruas1k8s4dvflu2g6hnfld67flj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playcent.casho",
+            "certificate_hash": "b8a193df1dfda53ce54f63fd4d2aaa02b0650fe6"
+          }
+        },
+        {
+          "client_id": "590334249920-6ukdifvr8d932s54pg6ql3hjaq6n5c27.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC37ccFz4Xs3IlUFOln-CvOizVmOcrfI7o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "590334249920-6ukdifvr8d932s54pg6ql3hjaq6n5c27.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "590334249920-om701n761bngc8m7qg9t2js8lmcc6kdm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.playcent.casho",
+                "app_store_id": "6504561026"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

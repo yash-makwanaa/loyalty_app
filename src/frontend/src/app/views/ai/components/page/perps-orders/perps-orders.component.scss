@@ -1,0 +1,17 @@
+.tab-item.active {
+  color: #000;
+  border-radius: 16px;
+  padding: 8px 12px;
+  background-color: #7d7d7d80;
+}
+
+.tabs-container {
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabs-wrapper {
+  display: inline-flex;
+  min-width: max-content;
+}

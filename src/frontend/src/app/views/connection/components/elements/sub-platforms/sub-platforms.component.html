@@ -1,0 +1,16 @@
+<div
+  class="background-primary p-4 d-flex align-items-center justify-content-between w-100 card-border sub-platform-card"
+>
+  <div class="d-flex align-items-center">
+    <img [srcset]="platformItem?.icon" class="img-28" alt="" />
+    <span class="ms-2 font-16">{{ platformItem?.display_name }}</span>
+  </div>
+  <div class="d-flex align-items-center">
+    <div class="d-flex align-items-center background-secondary p-1 border-radius-8">
+      <span class="mx-1 tiny-bold text-tranform-none content-primary">{{
+        platformItem?.records
+      }}</span>
+    </div>
+    <mat-icon class="ms-2">keyboard_arrow_right</mat-icon>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+.signals-container {
+  height: calc(100vh - 150px);
+  overflow-y: auto;
+  .signal-card {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(to right, rgba(108, 78, 254, 0.2), rgba(31, 217, 242, 0.2));
+
+    .card-header {
+      margin-bottom: 4px;
+
+      .card-title {
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      .badge {
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 10px;
+        font-weight: 400;
+        text-transform: uppercase;
+
+        &.long {
+          background-color: #006400;
+        }
+
+        &.short {
+          background-color: #8b0000;
+        }
+      }
+    }
+
+    .card-description {
+      font-size: 13px;
+      color: #ccc;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .positive {
+      color: #00ff90;
+    }
+
+    .negative {
+      color: #ff4040;
+    }
+  }
+}
+
+.tabs {
+  gap: 9px;
+}
+
+.tab {
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 14px;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.tabs .active {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: #737373;
+  color: #fff;
+}
+
+.confidence-box {
+  width: 100%;
+  max-width: 400px;
+
+  .progress-bar {
+    border-radius: 4px;
+    margin-top: 4px;
+    height: 8px;
+    overflow: hidden;
+
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6a5acd, #8a2be2);
+    }
+  }
+}
+
+.font-8 {
+  font-size: 8px;
+}
+
+.tabs-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  position: sticky;
+  top: 56px;
+  z-index: 5;
+}

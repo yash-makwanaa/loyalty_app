@@ -1,0 +1,6 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+<mat-dialog-content class="font-weight-400 font-14">{{ data.message }}</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button  class="custom-button primary-button" mat-button (click)="dialogRef.close(false)">Cancel</button>
+  <button  class="custom-button primary-button" mat-button color="warn" (click)="dialogRef.close(true)">Disconnect</button>
+</mat-dialog-actions>

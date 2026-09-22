@@ -1,0 +1,27 @@
+<div class="swiper mySwiper">
+  <div class="swiper-wrapper d-flex align-items-center">
+    <div class="d-flex flex-column align-items-center justify-content-center swiper-slide">
+      <img
+        class="logo"
+        srcset="
+          assets/images/logos/header-logo.png    1x,
+          assets/images/logos/header-logo@2x.png 2x,
+          assets/images/logos/header-logo@3x.png 3x
+        "
+        alt=""
+      />
+
+      <h2 class="extra-large-bold mb-1 px-2">Welcome to Datalayer AI</h2>
+      <p class="normal-regular content-secondary m-0">Your personal AI assistant</p>
+    </div>
+    <app-splash-carousel-container
+      class="swiper-slide"
+      *ngFor="let slide of slides"
+      [titleText]="slide.titleText"
+      [subText]="slide.subText"
+      [imgSrc]="slide.imgSrc"
+    >
+    </app-splash-carousel-container>
+  </div>
+</div>
+<div class="swiper-pagination"></div>

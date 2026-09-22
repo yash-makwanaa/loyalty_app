@@ -1,0 +1,8 @@
+enum TOPICS {
+  SOCIAL_TRADING = 'SOCIAL_TRADING',
+  POLYMARKET = 'POLYMARKET',
+  USER = 'USER',
+}
+
+export default TOPICS;
+

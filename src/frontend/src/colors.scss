@@ -1,0 +1,184 @@
+:root {
+  --background-primary: #fff;
+  --background-secondary: #F8F7F5;
+  --background-inverse-primary: #000000;
+  --background-inverse-secondary: #171717;
+  --background-brand: #6c4efe;
+  --background-negative: #da1e28;
+  --background-warning: #f59e0b;
+  --background-positive: #10b981;
+  --background-light-brand: #fff0f4;
+  --background-light-negative: #fff1f1;
+  --background-light-warning: #fffbeb;
+  --background-light-positive: #ecfdf5;
+  --background-overlay-dark: #0000004d;
+  --background-gradient: linear-gradient(309deg, #6c4efe 0%, #1fd9f2 100%);
+  --background-pressed: #553dca;
+  --background-pressed-secondary: #e5e5e5;
+
+  --border-primary: #e5e5e5;
+  --border-selected: #171717;
+  --border-inverse: #262626;
+  --border-brand: #6c4efe;
+  --border-negative: #da1e28;
+  --border-warning: #f59e0b;
+  --border-postive: #10b981;
+
+  --content-primary: #171717;
+  --content-secondary: #737373;
+  --content-tertiary: #d4d4d4;
+  --content-inactive: #a3a3a3;
+  --content-inverse-primary: #ffffff;
+  --content-brand: #6c4efe;
+  --content-negative: #da1e28;
+  --content-warning: #f59e0b;
+  --content-postive: #10b981;
+}
+
+.background-primary {
+  background-color: var(--background-primary) !important;
+}
+
+.background-secondary {
+  background-color: var(--background-secondary) !important;
+}
+
+.background-inverse-primary {
+  background-color: var(--background-inverse-primary) !important;
+}
+
+.background-inverse-secondary {
+  background-color: var(--background-inverse-secondary) !important;
+}
+
+.background-brand {
+  background-color: var(--background-brand) !important;
+}
+
+.background-negative {
+  background-color: var(--background-negative) !important;
+}
+
+.background-warning {
+  background-color: var(--background-warning) !important;
+}
+
+.background-positive {
+  background-color: var(--background-positive) !important;
+}
+
+.background-light-brand {
+  background-color: var(--background-light-brand) !important;
+}
+
+.background-light-negative {
+  background-color: var(--background-light-negative) !important;
+}
+
+.background-light-warning {
+  background-color: var(--background-light-warning) !important;
+}
+
+.background-light-positive {
+  background-color: var(--background-light-positive) !important;
+}
+
+.background-overlay-dark {
+  background-color: var(--background-overlay-dark) !important;
+}
+
+.background-gradient {
+  background-color: var(--background-gradient) !important;
+}
+
+.background-pressed {
+  background-color: var(--background-pressed) !important;
+}
+
+.background-pressed-secondary {
+  background-color: var(--background-pressed-secondary) !important;
+}
+
+.border-primary {
+  border-color: var(--border-primary) !important;
+}
+
+.border-selected {
+  border-color: var(--border-selected) !important;
+}
+
+.border-inverse {
+  border-color: var(--border-inverse) !important;
+}
+
+.border-brand {
+  border-color: var(--border-brand) !important;
+}
+
+.border-negative {
+  border-color: var(--border-negative) !important;
+}
+
+.border-warning {
+  border-color: var(--border-warning) !important;
+}
+
+.border-postive {
+  border-color: var(--border-postive) !important;
+}
+
+.content-primary {
+  color: var(--content-primary) !important;
+}
+
+.content-secondary {
+  color: var(--content-secondary) !important;
+}
+
+.content-tertiary {
+  color: var(--content-tertiary) !important;
+}
+
+.content-inactive {
+  color: var(--content-inactive) !important;
+}
+
+.content-inverse-primary {
+  color: var(--content-inverse-primary) !important;
+}
+
+.content-brand {
+  color: var(--content-brand) !important;
+}
+
+.content-negative {
+  color: var(--content-negative) !important;
+}
+
+.content-warning {
+  color: var(--content-warning) !important;
+}
+
+.content-postive {
+  color: var(--content-postive) !important;
+}
+
+.gradient-bg {
+  background: linear-gradient(180deg, #d8cdfb 0%, rgba(216, 205, 251, 0) 100%);
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(180deg, #d8cdfb 4.53%, rgba(216, 205, 251, 0) 53.71%);
+}
+
+.content-white {
+  color: white;
+}
+
+.color-yellow {
+  color: #ffb800;
+}
+
+.chat-background {
+  background: #f8f7f5;
+}

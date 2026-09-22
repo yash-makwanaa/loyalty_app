@@ -1,0 +1,40 @@
+<div class="header-padding position-relative background-secondary w-100 page-container">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header
+    [showBackBtn]="true"
+    [showAddIcon]="true"
+    (onAddIconClicked)="createTodo()"
+    title="Lists"
+  ></app-header>
+  <div class="content-primary p-4 position-relative">
+    <div class="todos-container px-3">
+      <ng-container *ngFor="let todo of todos$ | async; let isLast = last">
+        <div
+          (click)="openItemList(todo)"
+          class="todo-card d-flex align-items-center justify-content-between py-3 ripple"
+        >
+          <div class="todo-content">
+            <h4 class="m-0">{{ todo.name }}</h4>
+          </div>
+          <img
+            srcset="
+              assets/images/icons/right-chevron.png    1x,
+              assets/images/icons/right-chevron@2x.png 2x,
+              assets/images/icons/right-chevron@3x.png 3x
+            "
+            alt=""
+          />
+        </div>
+        <hr *ngIf="!isLast" color="#DFDFDF" />
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+.action-btn-container {
+  gap: 36px;
+
+  .receive-btn,
+  .send-btn {
+    flex-direction: column;
+    justify-content: center;
+    background-color: #fff;
+    padding: 12px 16px;
+    width: 77px;
+    height: 77px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid #e9e8e3;
+  }
+  .send-btn img,
+  .receive-btn img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 8px;
+  }
+}
+
+.wallet-card-container {
+  column-gap: 10px;
+  :first-child {
+    margin-left: 16px;
+  }
+
+  :last-child {
+    margin-right: 16px;
+  }
+}
+
+.wallet-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  .active {
+    color: #5cffb6;
+    border-bottom: 1px solid #5cffb6;
+    line-height: 28px;
+  }
+}
+
+.wallet-img {
+  margin-top: 60px;
+}
+
+.amount {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 40px;
+}

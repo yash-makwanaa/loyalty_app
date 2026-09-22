@@ -1,0 +1,34 @@
+<div class="bottom-sheet-container p-6">
+  <div class="d-flex justify-content-center mb-3">
+    <img
+      srcset="
+        assets/images/icons/check-icon.png    1x,
+        assets/images/icons/check-icon@2x.png 2x,
+        assets/images/icons/check-icon@3x.png 3x
+      "
+      alt=""
+      width="48"
+      height="48"
+    />
+  </div>
+
+  <h3 class="text-center">You won {{ data.price | currency }}</h3>
+  <p class="text-center content-secondary">Great job predicting the future on Polymarket!</p>
+
+  <div class="order-wrapper br-3 p-3 mb-3 d-flex flex-column">
+    <div class="d-flex gap-2">
+      <img [src]="data.icon" alt="" width="24" height="24" />
+      <div>{{ data.title }}</div>
+    </div>
+    <div class="small-regular content-secondary mt-5">
+      Bet ${{ data.size }} • Won ${{ data.amount }} ({{ data.percent }}%)
+    </div>
+  </div>
+
+  <button
+    class="w-100 primary-button mt-5"
+    (click)="claim(this.data.condition_id, this.data.outcome_index)"
+  >
+    Claim proceeds
+  </button>
+</div>

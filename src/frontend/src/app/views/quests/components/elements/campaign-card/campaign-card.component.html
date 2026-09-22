@@ -1,0 +1,35 @@
+<div class="background-primary content-primary m-4 card-border">
+  <div class="d-flex align-items-center px-4 py-5">
+    <div class="position-relative d-flex align-items-center justify-content-center campaign-logo">
+      <img [src]="campaign?.logo" alt="" />
+      <img
+        class="position-absolute campaign-active-icon"
+        srcset="
+          assets/images/icons/active-icon.png    1x,
+          assets/images/icons/active-icon@2x.png 2x,
+          assets/images/icons/active-icon@3x.png 3x
+        "
+        alt=""
+      />
+    </div>
+    <div class="ms-3 flex-grow-1">
+      <h3 class="m-0 normal-semi-bold d-flex align-items-center justify-content-between">
+        {{ campaign?.name }}
+      </h3>
+      <p class="m-0 content-brand tiny-bold text-transform-none">
+        {{ campaign?.questsCount }} Quests
+      </p>
+    </div>
+    <div class="d-flex align-items-center justify-content-center">
+      <img
+        srcset="
+          assets/images/icons/casho.png    1x,
+          assets/images/icons/casho@2x.png 2x,
+          assets/images/icons/casho@3x.png 3x
+        "
+        alt=""
+      />
+      <span class="tiny-bold text-transform-none ms-1">{{ campaign?.totalPoints }}</span>
+    </div>
+  </div>
+</div>

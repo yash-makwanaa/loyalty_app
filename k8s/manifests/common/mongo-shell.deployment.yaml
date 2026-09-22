@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-shell
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-shell
+  template:
+    metadata:
+      labels:
+        app: mongo-shell
+    spec:
+      containers:
+        - name: mongo-shell
+          image: playcent/mongosh:v3
+          envFrom:
+            - configMapRef:
+                name: web3-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          command: ["sleep"]
+          args: ["infinity"]

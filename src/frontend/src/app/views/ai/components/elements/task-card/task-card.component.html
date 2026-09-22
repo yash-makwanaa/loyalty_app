@@ -1,0 +1,82 @@
+<div class="task-card">
+  <div class="task-header font-weight-600 d-flex align-items-center justify-content-between mb-2">
+    <span class="font-weight-400"
+      ><strong>{{ task.token_ticker }}</strong></span
+    >
+    <img
+      *ngIf="!isCompleted && !isFailed"
+      class="pe-1 delete-icon"
+      srcset="
+        assets/images/icons/delete@1x.png 1x,
+        assets/images/icons/delete@2x.png 2x,
+        assets/images/icons/delete@3x.png 3x
+      "
+      alt="Delete"
+      (click)="deleteTask(task.id)"
+    />
+
+    <img
+      *ngIf="isCompleted"
+      class="pe-1 checked-icon"
+      class="completion-indicator pe-1"
+      srcset="
+        assets/images/icons/Checked@1x.png 1x,
+        assets/images/icons/Checked@2x.png 2x,
+        assets/images/icons/Checked@3x.png 3x
+      "
+      alt="Checked"
+    />
+    <img
+      *ngIf="isFailed"
+      class="completion-indicator pe-1 connection-error-icon"
+      srcset="
+        assets/images/icons/connection-error-2.png    1x,
+        assets/images/icons/connection-error-2@2x.png 2x,
+        assets/images/icons/connection-error-2@3x.png 3x
+      "
+      alt="Failed"
+    />
+  </div>
+
+  <div class="d-flex flex-row justify-content-between">
+    <span class="task-description font-weight-400 mb-2">{{ task.user_message }}</span>
+    <span
+      *ngIf="isCompleted || isFailed"
+      (click)="task.isExpanded = !task.isExpanded"
+      class="dropdown-btn"
+    >
+      <img
+        srcset="
+          assets/images/icons/DropDown@1x.png 1x,
+          assets/images/icons/DropDown@2x.png 2x,
+          assets/images/icons/DropDown@3x.png 3x
+        "
+        alt="Dropdown"
+        [ngClass]="{ rotated: task.isExpanded }"
+      />
+    </span>
+  </div>
+
+  <div *ngIf="(!isCompleted && !isFailed) || task.isExpanded" class="task-details">
+    <div class="token-info d-flex align-items-center font-weight-400">
+      <div>
+        <span class="label">Token:</span>
+        <span class="value ms-2">{{ task.token_ticker }}</span>
+      </div>
+      <div class="ms-8">
+        <span class="label">Alert type:</span>
+        <span
+          class="ms-2 rise-indicator"
+          [ngClass]="{ 'drop-indicator': task.alert_type === 'drop' }"
+        >
+          {{ task.alert_type === 'drop' ? '↘' : '↗' }}
+        </span>
+        <span class="value">{{ task.alert_type }}</span>
+      </div>
+    </div>
+    <div class="price-alert d-flex align-items-center font-weight-400" *ngIf="task.target_price">
+      <span class="label">Price alert:</span>
+      <span class="value">{{ task.target_price }}</span>
+    </div>
+  </div>
+</div>

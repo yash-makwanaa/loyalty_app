@@ -1,0 +1,27 @@
+<div
+  class="header-padding position-relative w-100 insights-page-container bg-gradient-primary"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)"
+>
+  <div class="progress-bars">
+    <div *ngFor="let insight of insights; let i = index" class="progress-bar">
+      <div
+        class="progress"
+        [style.width.%]="currentIndex === i ? progress : i < (currentIndex || 0) ? 100 : 0"
+      ></div>
+    </div>
+  </div>
+
+  <app-header
+    title="{{ platform.display_name | titlecase }} insights"
+    [showBackBtn]="true"
+  ></app-header>
+
+  <div class="swiper-container">
+    <div class="swiper-wrapper">
+      <div *ngFor="let insight of insights; let i = index" class="swiper-slide">
+        <app-platform-insights [index]="i" [insight]="insight"></app-platform-insights>
+      </div>
+    </div>
+  </div>
+</div>

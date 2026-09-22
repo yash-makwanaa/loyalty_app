@@ -1,0 +1,16 @@
+pyenv
+.langgraph*
+__pycache__
+*.env
+tmp
+node_modules/
+.env
+.env.*
+serviceAccount.json
+**/serviceAccount.json
+**/service_account_key.json
+**/serviceAccount.json
+dist/
+build/
+.DS_Store
+**/*-env.yaml

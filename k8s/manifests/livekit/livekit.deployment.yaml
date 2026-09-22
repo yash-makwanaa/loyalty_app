@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: livekit-deployment
+  labels:
+    app: livekit
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: livekit
+  template:
+    metadata:
+      labels:
+        app: livekit
+    spec:
+      containers:
+        - name: livekit
+          image: livekit/python
+          args: ["dev"]
+          resources:
+            limits:
+              cpu: 2000m
+              memory: 2048Mi
+            requests:
+              cpu: 1000m
+              memory: 1024Mi
+          envFrom:
+            - configMapRef:
+                name: common-config
+          env:
+            - name: LIVEKIT_API_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: LIVEKIT_API_SECRET
+            - name: LIVEKIT_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: LIVEKIT_API_KEY
+            - name: DEEPGRAM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: DEEPGRAM_API_KEY
+            - name: LIVEKIT_URL
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: LIVEKIT_URL
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: OPENAI_API_KEY

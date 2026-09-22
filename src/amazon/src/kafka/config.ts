@@ -1,0 +1,7 @@
+enum TOPICS {
+  AMAZON_CONNECTION = 'AMAZON_CONNECTION',
+  SCHEDULER = 'SCHEDULER',
+  USER = 'USER',
+}
+
+export default TOPICS;

@@ -1,0 +1,86 @@
+<div class="new-agent">
+  <app-header title="Create an agent" [showBackBtn]="true"></app-header>
+
+  <div class="d-flex align-items-center justify-content-center p-6">
+    <div class="new-agent-icon"></div>
+  </div>
+
+  <form
+    [formGroup]="agentForm"
+    (ngSubmit)="onSubmit()"
+    class="header-padding bottom-padding px-4 py-3"
+  >
+    <label>Agent Name *</label>
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5">
+      <input
+        class="input"
+        matInput
+        placeholder="Name (eg: Email Agent)"
+        formControlName="name"
+        maxlength="100"
+      />
+      <mat-hint align="end"> {{ agentForm.get('name')?.value?.length || 0 }} / 100 </mat-hint>
+      <mat-error *ngIf="agentForm.get('name')?.hasError('required')"> Name is required </mat-error>
+    </mat-form-field>
+
+    <label class="label">Agent description *</label>
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5">
+      <input
+        matInput
+        placeholder="eg: Summarize emails"
+        formControlName="description"
+        maxlength="150"
+      />
+      <mat-hint align="end">
+        {{ agentForm.get('description')?.value?.length || 0 }} / 150
+      </mat-hint>
+      <mat-error *ngIf="agentForm.get('description')?.hasError('required')">
+        Description is required
+      </mat-error>
+    </mat-form-field>
+
+    <label>Instructions / System prompt *</label>
+
+    <mat-form-field appearance="outline" hideRequiredMarker class="w-100 mt-1 mb-5">
+      <textarea
+        matInput
+        placeholder="( eg: You are a helpful email assistant , you help users summarize their emails and reach zero inbox )"
+        formControlName="system_prompt"
+        rows="4"
+        maxlength="500"
+      >
+      </textarea>
+    </mat-form-field>
+
+    <label>Agent capabilities</label>
+
+    <div class="w-100 mt-1 mb-5">
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox formControlName="multichain">Multichain wallet</mat-checkbox>
+        <mat-checkbox formControlName="gmail">Gmail</mat-checkbox>
+        <mat-checkbox formControlName="webSearch">Web search</mat-checkbox>
+        <mat-checkbox formControlName="amazon">Amazon connection</mat-checkbox>
+        <mat-checkbox formControlName="voiceMode">Voice mode</mat-checkbox>
+        <mat-checkbox formControlName="tokenSwaps">Token swaps, transfers</mat-checkbox>
+      </div>
+    </div>
+
+    <div class="token launch d-flex align-items-center justify-content-between mb-3">
+      <label class="mb-0">Token Launch ( disabled in beta )</label>
+
+      <label class="toggle-switch" for="checkbox">
+        <input type="checkbox" id="checkbox" (change)="onToggle($event)" disabled />
+
+        <div class="toggle-slider toggle-round"></div>
+      </label>
+    </div>
+
+    <div class="prompts gap-12 d-flex justify-content-start">
+      <span class="prompt" [class.prompt-active]="tokenLaunchEnabled">PumpFun </span>
+    </div>
+
+    <button mat-raised-button color="primary" class="w-100 mt-1 mb-5" [disabled]="!agentForm.valid">
+      Submit agent
+    </button>
+  </form>
+</div>

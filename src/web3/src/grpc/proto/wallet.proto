@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package web3;
+
+service Wallet {
+  rpc getWalletInfo (GetWalletInfoRequest) returns (GetWalletInfoResponse) {}
+}
+
+message GetWalletInfoRequest {
+  string userId = 1;
+}
+message GetWalletInfoResponse {
+  bool success =1;
+  string error = 2;
+  WalletInfo result = 3;
+  GetWalletInfoRequest args = 4;
+}
+
+message WalletInfo{
+  string publicAddress =1;
+  string createdAt =2;
+}

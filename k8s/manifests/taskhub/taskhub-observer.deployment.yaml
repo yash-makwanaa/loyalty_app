@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskhub-observer-deployment
+  labels:
+    app: taskhub-observer
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: taskhub-observer
+  template:
+    metadata:
+      labels:
+        app: taskhub-observer
+    spec:
+      initContainers:
+        - name: taskhub-observer-wait-for-redis
+          image: playcent/rediscli:v1
+          command: [
+              "/bin/bash",
+              "-c",
+              "until rdcli
+              -h $REDIS_HOST
+              -p $REDIS_PORT
+              ping | grep PONG;
+              do
+              echo 'Waiting for Redis';
+              sleep 5;
+              done;
+              echo 'Redis is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: taskhub-config
+            - configMapRef:
+                name: common-config
+      containers:
+        - name: taskhub-observer
+          image: taskhub/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          command: ["npm", "run","observer:dev"]
+          envFrom:
+            - configMapRef:
+                name: taskhub-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config

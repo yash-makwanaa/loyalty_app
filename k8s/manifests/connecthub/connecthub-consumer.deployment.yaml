@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: connecthub-consumer-deployment
+  labels:
+    app: connecthub-consumer
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: connecthub-consumer
+  template:
+    metadata:
+      labels:
+        app: connecthub-consumer
+    spec:
+      initContainers:
+        - name: connecthub-db-check
+          image: playcent/psql:latest
+          command: ['sh', '-c',
+            'until pg_isready 
+              -h $POSTGRES_HOST 
+              -p $POSTGRES_PORT 
+              -U $POSTGRES_USER 
+              -d $POSTGRES_DB ;
+            do 
+              echo "waiting for PostgresDB"; 
+              sleep 2; 
+            done;
+            echo "PostgresDB is ready!";'
+          ]
+          envFrom:
+            - configMapRef:
+                name: connecthub-config
+      containers:
+        - name: connecthub-consumer
+          image: connecthub/django
+          command: ["poetry", "run", "consumer"]
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          envFrom:
+            - configMapRef:
+                name: connecthub-config
+            - configMapRef:
+                name: connect-bonus-config  
+            - configMapRef:
+                name: common-config          
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: connecthub-secret
+                  key: POSTGRES_PASSWORD

@@ -1,0 +1,62 @@
+<div
+  class="background-primary d-flex flex-column align-items-center justify-content-center text-center p-4 h-100"
+>
+  <div *ngIf="data.imgSrc" class="position-relative w-100">
+    <img
+      class="position-absolute disconnect-line"
+      srcset="
+        assets/images/icons/clarity_disconnect-line.png    1x,
+        assets/images/icons/clarity_disconnect-line@2x.png 2x,
+        assets/images/icons/clarity_disconnect-line@3x.png 3x
+      "
+      alt=""
+    /><img [srcset]="data.imgSrc" alt="" />
+  </div>
+  <img
+    *ngIf="!data.imgSrc"
+    class="mb-4"
+    [srcset]="
+      data.error2 || data.disconnectAccount
+        ? 'assets/images/icons/connection-error-1.png    1x, assets/images/icons/connection-error-1@2x.png 2x, assets/images/icons/connection-error-1@3x.png 3x'
+        : 'assets/images/icons/connection-error-2.png    1x, assets/images/icons/connection-error-2@2x.png 2x, assets/images/icons/connection-error-2@3x.png 3x'
+    "
+    alt=""
+  />
+  <h3 *ngIf="data.error1" class="extra-large-bold my-3">Error while connecting</h3>
+  <h3 *ngIf="data.error2" class="extra-large-bold my-3">Unable to Connect</h3>
+  <h3 *ngIf="data.disconnectAccount" class="extra-large-bold my-3">
+    Do you want to unlink your {{ data.accountType }}?
+  </h3>
+  <p
+    *ngIf="!data.disconnectAccount && !data.message"
+    class="normal-regular content-secondary mb-8 pb-3"
+  >
+    We understand that you may not agree with our terms and conditions. That's perfectly fine.
+    However, you will not be able to connect your account to Datalayer without agreeing to them
+  </p>
+  <p *ngIf="data.message" class="normal-regular content-secondary mb-8 pb-3">
+    {{ data.message }}
+  </p>
+  <p *ngIf="data.disconnectAccount" class="normal-regular content-secondary mb-8 pb-3">
+    When you unlink your {{ data.accountType }} account agents will no longer have access to your
+    {{ data.dataType }}
+  </p>
+  <button
+    *ngIf="!data.disconnectAccount"
+    class="background-primary normal-bold ripple content-brand py-2 w-100 back-btn"
+    (click)="closeBottomSheet(false)"
+  >
+    Back
+  </button>
+  <div *ngIf="data.disconnectAccount" class="background-primary py-5 px-4">
+    <button class="normal-bold primary-button w-100 ripple" (click)="closeBottomSheet(false)">
+      No, I want to keep the connection active
+    </button>
+    <button
+      class="background-primary normal-bold ripple content-brand w-100 mt-2 unlink-account-btn"
+      (click)="closeBottomSheet(true)"
+    >
+      Yes, unlink account
+    </button>
+  </div>
+</div>

@@ -1,0 +1,4 @@
+<router-outlet></router-outlet>
+<div *ngIf="loader.isLoading$ | async" class="loader-overlay">
+  <img class="loader-img" src="assets/gif/loader.gif" alt="" />
+</div>

@@ -1,0 +1,7 @@
+enum TOPICS {
+  NETFLIX_CONNECTION = 'NETFLIX_CONNECTION',
+  SCHEDULER = 'SCHEDULER',
+  USER = 'USER',
+}
+
+export default TOPICS;

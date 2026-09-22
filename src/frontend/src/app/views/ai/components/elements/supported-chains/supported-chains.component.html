@@ -1,0 +1,23 @@
+<div class="supported-chains background-secondary">
+  <p class="large-bold mb-5">Supported Chains</p>
+  <div class="chain-columns d-flex">
+    <div class="chain-column d-flex flex-column">
+      <div
+        class="chain-item font-16 font-weight-400 d-flex align-items-center"
+        *ngFor="let chain of leftChains"
+      >
+        <img [src]="chain.icon" [alt]="chain.displayName" />
+        <span>{{ chain.displayName }}</span>
+      </div>
+    </div>
+    <div class="chain-column d-flex flex-column">
+      <div
+        class="chain-item font-16 font-weight-400 d-flex align-items-center"
+        *ngFor="let chain of rightChains"
+      >
+        <img [src]="chain.icon" [alt]="chain.displayName" />
+        <span>{{ chain.displayName }}</span>
+      </div>
+    </div>
+  </div>
+</div>

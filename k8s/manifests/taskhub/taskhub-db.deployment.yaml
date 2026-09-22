@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: taskhub-db-statefulset
+spec:
+  serviceName: "taskhub-db-statefulset"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskhub-db
+  template:
+    metadata:
+      labels:
+        app: taskhub-db
+    spec:
+      volumes:
+        - name: taskhub-pv-storage
+          persistentVolumeClaim:
+            claimName: taskhub-pvc
+      containers:
+        - name: mongodb
+          image: mongo:5
+          envFrom:
+            - configMapRef:
+                name: taskhub-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: taskhub-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          ports:
+            - containerPort: 27017
+          volumeMounts:
+            - mountPath: /data/db
+              name: taskhub-pv-storage
+          # readinessProbe:
+          #   exec:
+          #     command:
+          #       - mongo
+          #       - --disableImplicitSessions
+          #       - --eval
+          #       - "db.adminCommand('ping')"
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 2
+          # livenessProbe:
+          #   exec:
+          #     command:
+          #       - mongo
+          #       - --disableImplicitSessions
+          #       - --eval
+          #       - "db.adminCommand('ping')"
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskhub-db-service
+spec:
+  selector:
+    app: taskhub-db
+  ports:
+    - port: 27017
+      targetPort: 27017
+      protocol: TCP
+  type: ClusterIP
+
+

@@ -1,0 +1,29 @@
+<app-header
+  [showBackBtn]="true"
+  [showCenterTitle]="true"
+  [centerTitle]="'Perps Orders'"
+></app-header>
+
+<div class="p-4">
+  <div class="tabs-container">
+    <div class="d-flex align-items-center gap-6 small-regular tabs-wrapper">
+      @for (tab of tabs; track tab) {
+      <div class="tab-item" (click)="selectTab(tab)" [ngClass]="{ active: selectedTab === tab }">
+        {{ tab }}
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="tab-content mt-4">
+    @if (selectedTab === 'Open Orders') {
+    <app-orders></app-orders>
+    } @else if (selectedTab === 'Positions') {
+    <app-perps-position></app-perps-position>
+    } @else if (selectedTab === 'Order History') {
+    <app-order-history></app-order-history>
+    } @else{
+    <app-spot-balances></app-spot-balances>
+    }
+  </div>
+</div>

@@ -1,0 +1,23 @@
+.predictions-container {
+  padding: 24px 16px;
+  .prediction-item {
+    border: 1px solid var(--border-primary);
+    margin-bottom: 12px;
+  }
+
+  .icon-placeholder {
+    width: 36px;
+    height: 36px;
+    background: var(--background-secondary);
+  }
+
+  .event-icon {
+    object-fit: cover;
+  }
+
+  .event-title {
+    color: var(--content-primary);
+  }
+}
+
+

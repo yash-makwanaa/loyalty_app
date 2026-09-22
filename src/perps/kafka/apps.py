@@ -1,0 +1,9 @@
+from django.apps import AppConfig
+
+
+class KafkaConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'kafka'
+
+    def ready(self):
+        import kafka.events

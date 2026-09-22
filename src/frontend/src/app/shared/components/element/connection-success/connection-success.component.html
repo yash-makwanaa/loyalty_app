@@ -1,0 +1,21 @@
+<div
+  class="position-relative background-primary d-flex flex-column align-items-center justify-content-center text-center p-6 h-100"
+>
+  <img class="position-absolute z-index-1" src="assets/gif/celebration.gif" alt="" />
+
+  <svg class="checkmark z-index-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+    <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none" />
+    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+  </svg>
+
+  <h3 class="big-bold mt-8 z-index-1">Connection Successful!</h3>
+  <!-- <p class="large-regular z-index-1">
+    You can earn <span class="large-bold">{{ data.points * 7 }} points</span> a week by syncing
+    receipts.
+  </p> -->
+  <div class="background-primary px-4 py-6 button-container z-index-1">
+    <button (click)="closeBottomSheet()" class="normal-bold primary-button ripple w-100">
+      Back
+    </button>
+  </div>
+</div>

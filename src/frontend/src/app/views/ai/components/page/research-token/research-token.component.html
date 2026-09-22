@@ -1,0 +1,201 @@
+<div class="page-container w-100 background-primary">
+  <app-header
+    [showBackBtn]="true"
+    [showCenterTitle]="true"
+    [centerTitle]="'AI Research'"
+  />
+  
+  <!-- Tab Switcher -->
+  <div class="tabs-header">
+    <div class="tabs d-flex gap-4">
+      <div class="tab small-bold" [ngClass]="{active: activeTab==='tokens'}" (click)="setTab('tokens')">
+        Tokens
+      </div>
+      <div class="tab small-bold" [ngClass]="{active: activeTab==='predictions'}" (click)="setTab('predictions')">
+        Predictions
+      </div>
+    </div>
+  </div>
+
+  <!-- Content when there are reports -->
+  <div class="content px-4 pt-7 pb-3 content-primary" *ngIf="(activeTab === 'tokens' && researches.length > 0) || (activeTab === 'predictions' && predictions.length > 0)">
+    <div class="d-flex flex-column mb-10" *ngIf="activeTab === 'tokens'">
+      <p class="normal-semi-bold">Due Diligence Reports</p>
+      <p class="small-regular">On-demand AI-generated due diligence reports</p>
+    </div>
+    <div class="d-flex flex-column mb-10" *ngIf="activeTab === 'predictions'">
+      <p class="normal-semi-bold">Market Insights</p>
+      <p class="small-regular">AI-generated insights for prediction markets</p>
+    </div>
+  </div>
+
+  <!-- Empty state when no reports -->
+  <div
+    class="d-flex align-items-center justify-content-center create-page w-100 px-4"
+    *ngIf="((!researches || researches.length === 0) && activeTab === 'tokens' && !isLoading) || ((!predictions || predictions.length === 0) && activeTab === 'predictions' && !isLoadingPredictions)"
+  >
+    <div class="d-flex flex-column align-items-center justify-center page-content w-100">
+      <p class="normal-semi-bold content-primary">No reports found</p>
+      <p class="small-regular content-primary text-center mb-4">No reports available at the moment</p>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div class="d-flex align-items-center justify-content-center create-page w-100 px-4" *ngIf="(activeTab === 'tokens' && isLoading) || (activeTab === 'predictions' && isLoadingPredictions)">
+    <div class="d-flex flex-column align-items-center justify-center page-content w-100">
+      <img src="assets/gif/loader-1.gif" alt="Loading" width="80" />
+      <p class="normal-regular content-primary mt-3">Loading reports...</p>
+    </div>
+  </div>
+
+  <!-- Token Research cards -->
+  <ng-container *ngIf="activeTab === 'tokens'">
+    <div class="px-4 pb-5" *ngFor="let research of researches">
+    <div
+      class="research-card d-flex align-items-center justify-content-between pb-3 px-4 content-primary br-12 background-secondary"
+      (click)="
+        research.status === 'completed' &&
+          navigateToTokenReport(research)
+      "
+      [ngClass]="{ disabled: research.status !== 'completed' }"
+    >
+      <div class="d-flex flex-column justify-content-center gap-3 pt-2" (click)="closeMenu()">
+        <p class="card-title normal-semi-bold mb-0">{{ research.name }} report</p>
+        <p class="card-subtitle normal-regular mb-0">
+          <ng-container *ngIf="research.status === 'in_progress'; else notInProgress">
+            <p class="card-subtitle normal-regular mb-0">Generating the report</p>
+          </ng-container>
+
+          <ng-template #notInProgress>
+            <p
+              *ngIf="research.status === 'failed'; else generated"
+              class="card-subtitle text-danger normal-regular mb-0"
+            >
+              Report Failed
+            </p>
+            <ng-template #generated>
+              <p class="card-subtitle normal-regular mb-0">
+                Generated {{ research.created_at | date : 'MMM dd hh.mm a' }}
+              </p>
+            </ng-template>
+          </ng-template>
+        </p>
+      </div>
+
+      <div class="d-flex flex-column align-items-end justify-content-between">
+        <div class="d-flex align-items-center mb-2">
+          <div
+            class="delete-btn me-2 d-flex align-items-center content-inverse-primary font-weight-700 py-1 px-2 br-12 mt-1 background-secondary"
+            *ngIf="openMenuId === research.id"
+            (click)="deleteResearch(research); $event.stopPropagation()"
+          >
+            Delete
+          </div>
+          <div
+            class="menu-icon content-primary font-16"
+            (click)="toggleMenu(research.id); $event.stopPropagation()"
+          >
+            ⋮
+          </div>
+        </div>
+
+        <ng-container *ngIf="research.status === 'in_progress'; else notLoading">
+          <div class="status">
+            <img src="assets/gif/loader-1.gif" alt="" width="80" class="mt-2" />
+          </div>
+        </ng-container>
+
+        <ng-template #notLoading>
+          <ng-container *ngIf="research.status === 'failed'">
+            <div
+              class="retry-button-container d-flex align-items-center px-2 py-1"
+              (click)="retryResearch(research); $event.stopPropagation()"
+            >
+              <span class="retry-button content-inverse-primary font-10 font-weight-400">
+                Retry
+              </span>
+              <img src="assets/images/icons/retry.svg" alt="" />
+            </div>
+          </ng-container>
+        </ng-template>
+      </div>
+    </div>
+    </div>
+  </ng-container>
+
+  <!-- Prediction cards -->
+  <ng-container *ngIf="activeTab === 'predictions'">
+    <div class="px-4 pb-5" *ngFor="let pred of predictions">
+    <div
+      class="research-card d-flex align-items-center justify-content-between pb-3 px-4 content-primary br-12 background-secondary"
+      (click)="
+        pred.status === 'completed' &&
+          navigateToMarketReport(pred)
+      "
+      [ngClass]="{ disabled: pred.status !== 'completed' }"
+    >
+      <div class="d-flex flex-column justify-content-center gap-3 pt-2" (click)="closeMenu()">
+        <p class="card-title normal-semi-bold mb-0">{{ getPredictionTitle(pred) }}</p>
+        <p class="card-subtitle normal-regular mb-0">
+          <ng-container *ngIf="pred.status === 'in_progress'; else notInProgressPred">
+            <p class="card-subtitle normal-regular mb-0">Generating the report</p>
+          </ng-container>
+
+          <ng-template #notInProgressPred>
+            <p
+              *ngIf="pred.status === 'failed'; else generatedPred"
+              class="card-subtitle text-danger normal-regular mb-0"
+            >
+              Report Failed
+            </p>
+            <ng-template #generatedPred>
+              <p class="card-subtitle normal-regular mb-0">
+                Generated {{ pred.created_at | date : 'MMM dd hh.mm a' }}
+              </p>
+            </ng-template>
+          </ng-template>
+        </p>
+      </div>
+
+      <div class="d-flex flex-column align-items-end justify-content-between">
+        <div class="d-flex align-items-center mb-2">
+          <div
+            class="delete-btn me-2 d-flex align-items-center content-inverse-primary font-weight-700 py-1 px-2 br-12 mt-1 background-secondary"
+            *ngIf="openMenuId === pred.id"
+            (click)="deletePrediction(pred); $event.stopPropagation()"
+          >
+            Delete
+          </div>
+          <div
+            class="menu-icon content-primary font-16"
+            (click)="toggleMenu(pred.id); $event.stopPropagation()"
+          >
+            ⋮
+          </div>
+        </div>
+
+        <ng-container *ngIf="pred.status === 'in_progress'; else notLoadingPred">
+          <div class="status">
+            <img src="assets/gif/loader-1.gif" alt="" width="80" class="mt-2" />
+          </div>
+        </ng-container>
+
+        <ng-template #notLoadingPred>
+          <ng-container *ngIf="pred.status === 'failed'">
+            <div
+              class="retry-button-container d-flex align-items-center px-2 py-1"
+              (click)="retryPrediction(pred); $event.stopPropagation()"
+            >
+              <span class="retry-button content-inverse-primary font-10 font-weight-400">
+                Retry
+              </span>
+              <img src="assets/images/icons/retry.svg" alt="" />
+            </div>
+          </ng-container>
+        </ng-template>
+      </div>
+    </div>
+    </div>
+  </ng-container>
+
+</div>

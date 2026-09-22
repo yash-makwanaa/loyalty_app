@@ -1,0 +1,12 @@
+<div class="header-padding position-relative w-100 gift-cards-page page-container">
+  <app-header title="Gift Cards" [showBackBtn]="true"></app-header>
+
+  <div class="d-flex p-4 gift-cards-container">
+    <app-voucher-card
+      *ngFor="let brand of brands$ | async"
+      [brand]="brand"
+      (click)="onClaim(brand.id)"
+    >
+    </app-voucher-card>
+  </div>
+</div>

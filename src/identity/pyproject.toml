@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "identity"
+version = "0.1.0"
+description = ""
+authors = ["Yash-Makwana1 <yash.m@royalecheese.com>"]
+readme = "README.md"
+packages = [{ include = "_identity" }]
+
+[tool.poetry.dependencies]
+python = ">=3.9,<4.0.0"
+django = "==4.2"
+ipython = "==7.34.0"
+confluent-kafka = "==2.11.1"
+firebase-admin = ">=6.9.0,<7.0.0"
+phonenumbers = ">=9.0.9,<10.0.0"
+drf-yasg = ">=1.21.10,<2.0.0"
+gunicorn = "==22.0.0"
+livekit-api = "==1.0.2"
+langgraph-sdk = "==0.1.58"
+djangorestframework = ">=3.16.0,<4.0.0"
+djangorestframework-simplejwt = ">=5.5.0,<6.0.0"
+django-cors-headers = ">=4.7.0,<5.0.0"
+requests = "==2.28.2"
+psycopg2 = "==2.9.10"
+shared = { path = "packages/shared-0.0.2-py3-none-any.whl" }
+typing-extensions = "^4.15"
+
+[tool.poetry.scripts]
+app_dev = "scripts.app_dev:main"
+app_prod = "scripts.app_prod:main"
+consumer = "scripts.consumer:main"
+migrate = "scripts.migrate:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,17 @@
+<div class="host-container d-flex">
+  <div *ngIf="message?.type?.trim() !== 'human'">
+    <img
+      class="img-24"
+      srcset="
+        assets/images/icons/assistant.png    1x,
+        assets/images/icons/assistant@2x.png 2x,
+        assets/images/icons/assistant@3x.png 3x
+      "
+      alt="Assistant Icon"
+      loading="lazy"
+    />
+  </div>
+  <div class="tool-container d-flex flex-column">
+    <ng-container #toolContainer></ng-container>
+  </div>
+</div>

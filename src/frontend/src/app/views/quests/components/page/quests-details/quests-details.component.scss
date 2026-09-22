@@ -1,0 +1,44 @@
+.refresh-btn {
+  width: 96px;
+  height: 31px;
+  border-radius: 20px;
+  background: #effcf5;
+  color: #171717;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px; /* 142.857% */
+  border: none;
+  margin: 0 auto;
+}
+
+.connect-btn {
+  height: 33px;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  min-width: 76px;
+}
+
+.action-btn {
+  border-radius: 8px;
+  min-width: 76px;
+  border: 1px solid #6c4efe;
+  height: 33px;
+}
+
+.action-btn[disabled] {
+  background: #fff !important;
+}
+
+.action-icon {
+  max-width: 24px;
+}
+
+.quest-banner-wrapper {
+  min-height: 99px;
+}
+
+.points-earned-border {
+  border-top: 1px solid #eaeaf3;
+}

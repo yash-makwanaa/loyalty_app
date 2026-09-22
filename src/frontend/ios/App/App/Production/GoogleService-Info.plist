@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyC9W5rtM5cJiWjCqM3t_Jn0HYlzV1QwQ_M</string>
+	<key>GCM_SENDER_ID</key>
+	<string>241730270383</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.playcent.casho</string>
+	<key>PROJECT_ID</key>
+	<string>orb-production-e9dc2</string>
+	<key>STORAGE_BUCKET</key>
+	<string>orb-production-e9dc2.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:241730270383:ios:a9120e83045dcb6b90105a</string>
+</dict>
+</plist>

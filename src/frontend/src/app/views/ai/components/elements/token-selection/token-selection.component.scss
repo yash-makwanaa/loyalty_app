@@ -1,0 +1,400 @@
+.token-selection-container {
+  background: var(--background-primary);
+  border-radius: 16px 16px 0 0;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--content-primary);
+  margin: 0;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: var(--content-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: var(--background-hover);
+  }
+
+  mat-icon {
+    font-size: 20px;
+  }
+}
+
+.chain-selection {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.chain-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--background-secondary);
+    border-radius: 2px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-primary);
+    border-radius: 2px;
+  }
+}
+
+.chain-button {
+  background: var(--background-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-width: fit-content;
+
+  &:hover {
+    border-color: var(--border-brand);
+    background: var(--background-hover);
+  }
+
+  &.active {
+    border-color: var(--border-brand);
+    background: var(--background-brand);
+    color: var(--content-inverse-primary);
+  }
+}
+
+.chain-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chain-name {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.search-container {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--content-secondary);
+  font-size: 20px;
+  z-index: 1;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--background-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 12px 12px 12px 40px;
+  font-size: 14px;
+  color: var(--content-primary);
+  outline: none;
+
+  &::placeholder {
+    color: var(--content-inactive);
+  }
+
+  &:focus {
+    border-color: var(--border-brand);
+  }
+}
+
+.filter-controls {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  .sort-options {
+    display: flex;
+    gap: 8px;
+
+    .sort-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border-primary);
+      background-color: var(--background-primary);
+      color: var(--content-secondary);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: var(--border-brand);
+        color: var(--content-primary);
+      }
+
+      &.active {
+        background-color: var(--background-brand);
+        border-color: var(--background-brand);
+        color: var(--content-inverse-primary);
+      }
+    }
+  }
+
+  .verified-toggle {
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--content-secondary);
+
+      input[type="checkbox"] {
+        display: none;
+      }
+
+      .checkmark {
+        width: 16px;
+        height: 16px;
+        border: 1px solid var(--border-primary);
+        border-radius: 3px;
+        margin-right: 6px;
+        position: relative;
+        background-color: var(--background-primary);
+        transition: all 0.2s ease;
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: 4px;
+          top: 1px;
+          width: 4px;
+          height: 8px;
+          border: solid var(--content-inverse-primary);
+          border-width: 0 2px 2px 0;
+          transform: rotate(45deg);
+          opacity: 0;
+          transition: opacity 0.2s ease;
+        }
+      }
+
+      input[type="checkbox"]:checked + .checkmark {
+        background-color: var(--background-brand);
+        border-color: var(--background-brand);
+
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+.token-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24px 24px;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  gap: 16px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border-primary);
+  border-top: 3px solid var(--border-brand);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 14px;
+  color: var(--content-secondary);
+  margin: 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  gap: 16px;
+}
+
+.empty-icon {
+  font-size: 48px;
+  color: var(--content-inactive);
+}
+
+.empty-text {
+  font-size: 14px;
+  color: var(--content-secondary);
+  margin: 0;
+}
+
+.tokens {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.token-item {
+  background: none;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  text-align: left;
+
+  &:hover {
+    background: var(--background-hover);
+  }
+}
+
+.token-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.token-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.token-symbol {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--content-primary);
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .verified-badge {
+    background-color: var(--background-brand);
+    color: var(--content-inverse-primary);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 4px;
+    border-radius: 3px;
+    line-height: 1;
+  }
+}
+
+.token-name {
+  font-size: 12px;
+  color: var(--content-secondary);
+  line-height: 1.2;
+}
+
+.token-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.token-price {
+  font-size: 12px;
+  color: var(--content-primary);
+  font-weight: 600;
+}
+
+.token-volume,
+.token-marketcap {
+  font-size: 10px;
+  color: var(--content-secondary);
+  font-weight: 500;
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .header {
+    padding: 16px 20px 12px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .chain-selection,
+  .search-container {
+    padding: 12px 20px;
+  }
+
+  .token-list {
+    padding: 0 20px 20px;
+  }
+
+  .chain-button {
+    padding: 6px 10px;
+  }
+
+  .chain-logo {
+    width: 18px;
+    height: 18px;
+  }
+
+  .chain-name {
+    font-size: 11px;
+  }
+}

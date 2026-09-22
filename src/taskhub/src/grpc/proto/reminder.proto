@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package taskhub;
+
+service Reminder {
+  rpc getReminders (GetRemindersRequest) returns (GetRemindersResponse) {}
+  rpc addReminder (AddReminderRequest) returns (AddReminderResponse) {}
+  rpc deleteReminder (DeleteReminderRequest) returns (DeleteReminderResponse) {}
+}
+
+message GetRemindersRequest {
+  string userId = 1;
+}
+
+message AddReminderRequest {
+  string userId = 1;
+  string trackerId =2;
+  string title=3;
+  string content= 4;
+  string repeatPattern= 5;
+  int32 maxIterations= 6;
+  string scheduleDateTime= 7;
+  int32 cooldownPeriodInSeconds= 8;
+  string intent = 9;
+}
+
+message DeleteReminderRequest {
+  string id = 1;
+  string userId =2;
+  string trackerId =3;
+}
+message GetRemindersResponse {
+  bool success =1;
+  string error = 2;
+  repeated ReminderObj result = 3;
+  GetRemindersRequest args = 4;
+}
+
+message ReminderObj {
+  string id = 1;
+  string userId = 2;
+  string todoId = 3;
+  string scheduleDateTime = 4;
+  string content = 5;
+  string todoName = 8;
+}
+
+message AddReminderResponse{
+  bool success =1;
+  string error = 2;
+  string result = 3;
+  AddReminderRequest args = 4;
+}
+
+message DeleteReminderResponse{
+  bool success =1;
+  string error = 2;
+  string result = 3;
+  DeleteReminderRequest args = 4;
+}

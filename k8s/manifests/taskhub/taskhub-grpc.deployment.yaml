@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskhub-grpc-deployment
+  labels:
+    app: taskhub-grpc
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: taskhub-grpc
+  template:
+    metadata:
+      labels:
+        app: taskhub-grpc
+    spec:
+      initContainers:
+        - name: taskhub-grpc-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+
+          envFrom:
+            - configMapRef:
+                name: taskhub-config
+      containers:
+        - name: taskhub-grpc
+          image: taskhub/nodejs
+          command: ["npm", "run", "grpc:dev"]
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 3121 # port exposed by the container
+          envFrom:
+            - configMapRef:
+                name: taskhub-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: taskhub-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskhub-grpc-service
+spec:
+  selector:
+    app: taskhub-grpc
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3121 # port exposed by the service
+      targetPort: 3121 # port exposed by the container
+  type: ClusterIP # type of the service

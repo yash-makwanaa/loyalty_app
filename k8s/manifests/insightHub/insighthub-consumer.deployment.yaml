@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: insighthub-consumer-deployment
+  labels:
+    app: insighthub-consumer
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: insighthub-consumer
+  template:
+    metadata:
+      labels:
+        app: insighthub-consumer
+    spec:
+      initContainers:
+        - name: insighthub-consumer-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: insighthub-config
+      containers:
+        - name: insighthub-consumer
+          image: insighthub/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          command: ["npm", "run", "consumer:dev"]
+          envFrom:
+            - configMapRef:
+                name: insighthub-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD

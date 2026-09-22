@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: takeout-pv
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 900Mi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "${PWD}/tmp/takeout"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: takeout-pvc
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 900Mi
+

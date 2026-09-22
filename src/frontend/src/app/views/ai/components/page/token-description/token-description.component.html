@@ -1,0 +1,138 @@
+l<div class="container w-100 h-100 d-flex flex-column">
+  <app-header
+    [showBackBtn]="true"
+    [showCenterTitle]="true"
+    [centerTitle]="tokenInfo.name"
+  ></app-header>
+
+  <div class="token-content">
+    <div class="p-4 token-description">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div class="d-flex align-items-center gap-3">
+          <img
+            [src]="tokenInfo.logo"
+            alt="{{ tokenInfo.name }} logo"
+            width="52"
+            height="52"
+            class="token-logo"
+          />
+        </div>
+        <button class="quick-buy-btn content-inverse-primary br-12" (click)="quickBuy()">
+          Quick buy
+        </button>
+      </div>
+      <div class="token-info d-flex align-items-center justify-content-between mb-4">
+        <div class="name-cap d-flex flex-column">
+          <div class="d-flex align-items-center">
+            <span class="token-name normal-regular">{{ tokenInfo.name }}</span>
+          </div>
+          <div class="market-cap normal-regular">
+            ${{ tokenInfo.marketcap | formatValues }} Marketcap
+          </div>
+        </div>
+        <div class="price-info d-flex flex-column gap-10">
+          <div class="price tiny-regular">${{ tokenInfo.price | formatValues }}</div>
+          <div
+            *ngIf="tokenInfo.price24hChangePercent != null"
+            class="change font-10 font-weight-500"
+            [ngClass]="{
+              positive: tokenInfo.price24hChangePercent > 0,
+              negative: tokenInfo.price24hChangePercent < 0
+            }"
+          >
+            {{ tokenInfo.price24hChangePercent > 0 ? '▲' : '▼' }}
+            {{ tokenInfo.price24hChangePercent | formatValues }}%
+          </div>
+        </div>
+      </div>
+      <div class="chart">
+        <iframe width="385" height="258" [src]="chartUrl" frameborder="0"></iframe>
+      </div>
+
+      <div class="section mb-5" *ngIf="tokenInfo.description">
+        <p class="normal-semi-bold mb-2 mt-4">Description</p>
+
+        <p class="tiny-regular description-text mb-0" [class.clamp]="!showFullDescription">
+          {{ tokenInfo.description }}
+        </p>
+
+        <a class="read-more tiny-regular" *ngIf="shouldShowReadMore" (click)="toggleDescription()">
+          {{ showFullDescription ? 'Read less' : 'Read more' }}
+        </a>
+      </div>
+
+      <div class="section">
+        <p class="normal-semi-bold">Stats</p>
+        <div class="d-flex flex-column justify-content-between mb-2">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="normal-regular label">Market cap</span>
+            <span class="normal-regular">${{ tokenInfo.marketcap | formatValues }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="normal-regular label">24h Volume</span>
+            <span class="normal-regular">${{ tokenInfo.volume24hUSD | formatValues }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="normal-regular label">Liquidity</span>
+            <span class="normal-regular">${{ tokenInfo.liquidity | formatValues }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="normal-regular label">FDV</span>
+            <span class="normal-regular">${{ tokenInfo.fdv | formatValues }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <p p class="normal-semi-bold mb-5 mb-3">About</p>
+        <div class="d-flex align-items-center gap-4">
+          <span *ngIf="tokenInfo.website">
+            <img src="assets/images/icons/browser.svg" alt="" />
+          </span>
+          <span *ngIf="tokenInfo.twitter" class="ms-4">
+            <img src="assets/images/icons/twitter.svg" alt="" />
+          </span>
+          <span *ngIf="tokenInfo.telegram" class="ms-4">
+            <img src="assets/images/icons/telegram.svg" alt="" />
+          </span>
+        </div>
+      </div>
+
+      <div class="section">
+        <p class="normal-semi-bold my-4">Contract</p>
+        <div class="contract-row d-flex align-items-center gap-6 mt-2 mb-4">
+          <div>
+            <img src="assets/images/icons/ellipse.svg" alt="" class="mt-1" />
+            <span class="contract-address tiny-regular">
+              {{ formatAddress(tokenInfo.address) }}</span
+            >
+          </div>
+
+          <img
+            src="assets/images/icons/copy.svg"
+            alt="Copy"
+            (click)="copyAddress(tokenInfo.address)"
+          />
+          <div *ngIf="showCopiedText" class="receive-address-copied px-3 content-primary br-12">
+            Copied
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-center p-4 buttons background-primary buttons-footer">
+    <div
+      (click)="tradeToken()"
+      class="btn d-flex align-items-center justify-content-center content-inverse-primary br-12"
+    >
+      Trade
+    </div>
+    <div
+      (click)="generateTokenReport()"
+      class="btn d-flex align-items-center justify-content-center content-inverse-primary br-12"
+    >
+      AI Token Report
+    </div>
+  </div>
+</div>

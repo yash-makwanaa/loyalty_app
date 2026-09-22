@@ -1,0 +1,183 @@
+.daily-briefing-page {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #6a8cff 0%, #e0c3fc 100%);
+  background-color: #6a8cff;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.daily-briefing-page.full-page {
+  height: 100vh;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.vrm-viewer-flex {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.briefing-card-wrapper {
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.control-container {
+  width: 160px;
+  height: 60px;
+  background: linear-gradient(135deg, #f7f7f7, #d1d1d1);
+  padding: 0 10px;
+  border-radius: 24px;
+}
+
+.daily-briefing-card {
+  background: linear-gradient(135deg, #efc980, #feb185);
+  color: #2e2e2e;
+
+  .play-button {
+    position: relative;
+    background: linear-gradient(90deg, #fce4cf, #fddbc0);
+    border-radius: 24px;
+    width: 175px;
+    height: 60px;
+  }
+}
+
+/* Compact home card styles */
+.daily-briefing-card.compact {
+  /* Modern, subtle pastel gradient with light glassy surface */
+  background: linear-gradient(135deg, #f3f6ff 0%, #f6f3ff 50%, #f2fbff 100%);
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06), 0 1px 2px rgba(2, 6, 23, 0.04);
+  padding: 16px !important;
+}
+
+.daily-briefing-card.compact .title {
+  color: #0f172a; /* slate-900 */
+}
+
+.daily-briefing-card.compact .date {
+  color: #475569; /* slate-600 */
+}
+
+.daily-briefing-card .play-button.compact {
+  width: 120px;
+  height: 44px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+  box-shadow: 0 8px 16px rgba(34, 211, 238, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 120ms ease, box-shadow 200ms ease;
+}
+
+.daily-briefing-card .play-button.compact:active {
+  transform: translateY(1px);
+  box-shadow: 0 6px 12px rgba(34, 211, 238, 0.2), inset 0 0 0 rgba(255, 255, 255, 0.35);
+}
+
+.clamped {
+  max-height: 2.6em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.8em;
+}
+
+.read-more {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.date {
+  color: #5b5b5b;
+}
+
+.animation-icon-wrapper {
+  position: absolute;
+  right: 20px;
+  top: 120px; /* Move button much lower to prevent cropping on all devices */
+  z-index: 9999;
+  pointer-events: auto;
+  display: block;
+}
+
+.animation-icon-wrapper app-animation-icon {
+  display: block;
+  position: relative;
+  z-index: 10000;
+}
+
+/* Enhanced responsive positioning for different screen sizes */
+@media (max-height: 800px) {
+  .animation-icon-wrapper {
+    top: 100px; /* Lower on medium height screens */
+  }
+}
+
+@media (max-height: 600px) {
+  .animation-icon-wrapper {
+    top: 80px; /* Even lower on short screens */
+  }
+}
+
+@media (max-height: 500px) {
+  .animation-icon-wrapper {
+    top: 60px; /* Lowest position for extremely short screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .animation-icon-wrapper {
+    right: 15px; /* Slightly closer to edge on mobile */
+    top: 90px; /* Lower on mobile devices */
+  }
+}
+
+@media (max-width: 480px) {
+  .animation-icon-wrapper {
+    right: 10px; /* Even closer on very small screens */
+    top: 70px; /* Lower on very small screens */
+  }
+}
+
+/* Additional safety margins for very small devices */
+@media (max-width: 360px) {
+  .animation-icon-wrapper {
+    right: 8px;
+    top: 60px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .animation-icon-wrapper {
+    top: 50px; /* Very low for landscape mode on small devices */
+  }
+}
+
+.title {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Ensure proper box sizing */
+.daily-briefing-card {
+  .title,
+  .description,
+  .date {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+}
+
+

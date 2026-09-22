@@ -1,0 +1,74 @@
+<div class="header-padding position-relative background-secondary w-100 page-container">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header
+    [showRightIcon1]="true"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+  <div class="content-primary">
+    <div class="p-4">
+      <app-rewards-progress></app-rewards-progress>
+      
+      <!-- <div class="d-flex align-items-center justify-content-between pt-4">
+        <div>
+          <h3 class="small-regular m-0">Next cashout in :</h3>
+          <span class="extra-large-bold">510 <span class="small-semi-bold">pts</span></span>
+        </div>
+        <button class="normal-bold primary-button px-7 py-3" (click)="goToDataPage()">
+          Earn more
+        </button>
+      </div> -->
+
+      <!-- Daily login temporarily disabled per request
+      <app-daily-login-card></app-daily-login-card>
+      -->
+    </div>
+    
+    <app-trending-home></app-trending-home>
+    <div class="p-4">
+      <app-groups-home></app-groups-home>
+    </div>
+    <app-predictions-home></app-predictions-home>
+    
+    <div class="p-4">
+    <ng-container *ngFor="let label of labels$ | async">
+      <h3
+        class="normal-semi-bold py-4 m-0"
+        *ngIf="
+          label.display_name?.toLowerCase() !== 'recommended' &&
+          label.display_name?.toLowerCase() !== 'featured'
+        "
+      >
+        {{ label.display_name }}
+      </h3>
+      <ng-container *ngFor="let platform of label.platforms">
+        <!-- <app-featured-card
+          *ngIf="label.display_name?.toLowerCase() == 'featured'; else platformCard"
+          [platform]="platform"
+          [featuredIcon]="label.icon"
+          (onSetUpClicked)="openSetup($event)"
+          (onViewDataClicked)="viewData($event)"
+        >
+        </app-featured-card> -->
+
+        <ng-template #platformCard>
+          <app-platform-card
+            [platform]="platform"
+            (onViewDataClicked)="viewData($event)"
+            (onSetUpClicked)="openSetup($event)"
+          ></app-platform-card>
+        </ng-template>
+      </ng-container>
+    </ng-container>
+    </div>
+  </div>
+</div>
+<app-bottom-navigation activeTab="Home"></app-bottom-navigation>

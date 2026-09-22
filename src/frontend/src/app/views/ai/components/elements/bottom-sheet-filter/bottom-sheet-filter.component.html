@@ -1,0 +1,28 @@
+<div class="sheet-container p-9">
+  <div class="sheet-header d-flex justify-content-between mb-3">
+    <span class="normal-bold">{{ data.title }}</span>
+    <div (click)="close()">
+      <img src="assets/images/icons/close.svg" alt="" width="14" height="14" />
+    </div>
+  </div>
+
+  <div class="sheet-options">
+    <div
+      *ngFor="let option of data.options"
+      class="option py-5 d-flex align-items-center justify-content-between"
+      [class.selected]="data.selected === option.value"
+      (click)="select(option.value)"
+    >
+      <div class="left d-flex align-items-center gap-10">
+        <img *ngIf="option.icon" [src]="option.icon" alt="" width="20" height="20" />
+        <div class="labels">
+          <div class="label normal-regular">{{ option.label }}</div>
+          <div class="sub-label normal-regular content-secondary" *ngIf="option.subLabel">
+            {{ option.subLabel }}
+          </div>
+        </div>
+      </div>
+      <div class="radio" [class.checked]="data.selected === option.value"></div>
+    </div>
+  </div>
+</div>

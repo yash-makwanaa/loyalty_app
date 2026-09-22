@@ -1,0 +1,103 @@
+<div class="message-box px-2 d-flex align-items-flex-end w-100 position-relative">
+  <div
+    *ngIf="!isListening"
+    class="d-flex align-items-center justify-content-center background-primary opacity-60 img-40 chat-menu-icon"
+  >
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item>Attach Photos <mat-icon>photo</mat-icon></button>
+      <button mat-menu-item>Take Photo <mat-icon>photo_camera</mat-icon></button>
+      <button mat-menu-item>Attach Files <mat-icon>folder</mat-icon></button>
+    </mat-menu>
+    <!-- <img
+        mat-button
+        [matMenuTriggerFor]="menu"
+        class="ripple img-14 plus-icon"
+        srcset="
+          assets/images/icons/plus-icon.png    1x,
+          assets/images/icons/plus-icon@2x.png 2x,
+          assets/images/icons/plus-icon@3x.png 3x
+        "
+        alt=""
+      /> -->
+    <img
+      class="ripple img-14 plus-icon"
+      srcset="
+        assets/images/icons/plus-icon.png    1x,
+        assets/images/icons/plus-icon@2x.png 2x,
+        assets/images/icons/plus-icon@3x.png 3x
+      "
+      alt=""
+    />
+  </div>
+  <div class="d-flex align-items-flex-start position-relative flex-grow-1">
+    <img
+      *ngIf="isListening"
+      (click)="stopListening()"
+      class="ripple img-20 close-icon position-absolute"
+      srcset="
+        assets/images/icons/close-icon.png    1x,
+        assets/images/icons/close-icon@2x.png 2x,
+        assets/images/icons/close-icon@3x.png 3x
+      "
+      alt=""
+    />
+    <textarea
+      (focus)="onTextareaFocused()"
+      (blur)="onTextareaBlured()"
+      [disabled]="disableInput"
+      [ngClass]="isListening ? 'audio-input' : ''"
+      class="message-box-input p-2 ps-3"
+      rows="1"
+      #textarea
+      [(ngModel)]="textareaContent"
+      (input)="resizeTextArea(textarea)"
+      [placeholder]="dynamicPlaceholder"
+    ></textarea>
+
+    <mat-icon
+      class="ripple position-absolute mic-icon"
+      *ngIf="textareaContent.trim().length == 0 && !isListening"
+      (click)="startListening()"
+      >mic_none</mat-icon
+    >
+  </div>
+  <div class="d-flex flex-column align-items-center">
+    <ng-container *ngIf="!isAssistantResponding">
+      <img
+        (click)="sendData()"
+        *ngIf="textareaContent.trim().length > 0"
+        class="ripple img-24 send-icon"
+        srcset="
+          assets/images/icons/send-icon.png    1x,
+          assets/images/icons/send-icon@2x.png 2x,
+          assets/images/icons/send-icon@3x.png 3x
+        "
+        alt=""
+      />
+      <img
+        *ngIf="textareaContent.trim().length == 0"
+        (click)="goToMicPage()"
+        class="ripple audio-chat-icon mb-2"
+        width="24"
+        height="24"
+        srcset="
+          assets/images/icons/audio-icon.png    1x,
+          assets/images/icons/audio-icon@2x.png 2x,
+          assets/images/icons/audio-icon@3x.png 3x
+        "
+        alt=""
+      />
+    </ng-container>
+    <img
+      (click)="stopStreaming()"
+      *ngIf="isAssistantResponding"
+      class="ripple img-24"
+      srcset="
+        assets/images/icons/stop-icon.png    1x,
+        assets/images/icons/stop-icon@2x.png 2x,
+        assets/images/icons/stop-icon@3x.png 3x
+      "
+      alt=""
+    />
+  </div>
+</div>

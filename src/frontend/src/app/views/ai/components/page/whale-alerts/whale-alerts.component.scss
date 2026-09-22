@@ -1,0 +1,60 @@
+.filter-btn {
+  font-weight: 700;
+  font-size: 12px;
+  border: 1px solid #cbcbcb !important;
+}
+
+.feed-item {
+  border-bottom: 1px solid #e0e0e0;
+  transition: background 1s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.active {
+    transform: translateY(2px);
+  }
+}
+
+.feed-content {
+  gap: 12px;
+}
+
+.logo {
+  border-radius: 50%;
+}
+
+p {
+  font-family: 'Plus Jakarta Sans' !important;
+}
+
+.price-details {
+  gap: 36px;
+}
+
+.no-alerts {
+  height: 100%;
+  min-height: 60vh;
+}
+
+.button {
+  outline: none;
+  background-color: #04aa6d;
+  box-shadow: 0 9px #999;
+
+  &:active {
+    background-color: #3e8e41;
+    box-shadow: 0 5px #666;
+    transform: translateY(4px);
+  }
+}
+
+.whale-feed {
+  height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.mt-60 {
+  margin-top: 60px;
+}

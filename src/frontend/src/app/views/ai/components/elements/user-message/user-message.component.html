@@ -1,0 +1,16 @@
+<div class="d-flex align-items-flex-start user-message p-5">
+  <div
+    class="d-flex align-items-center chat-message"
+    [innerHTML]="formatUserMessage(message)"
+  ></div>
+  <img
+    (click)="onRefreshClick(message)"
+    *ngIf="showRefreshIcon"
+    srcset="
+      assets/images/icons/refresh.png    1x,
+      assets/images/icons/refresh@2x.png 2x,
+      assets/images/icons/refresh@3x.png 3x
+    "
+    alt=""
+  />
+</div>

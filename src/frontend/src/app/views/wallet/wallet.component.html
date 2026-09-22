@@ -1,0 +1,52 @@
+<div class="header-padding position-relative background-secondary w-100 page-container">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header
+    [vouchersCount]="(claimedVoucherCount$ | async) ?? 0"
+    [showRightIcon1]="true"
+    [showRightIcon2]="true"
+    (onVouchersClicked)="openVouchers()"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+  <div class="content-primary">
+    <div class="p-4">
+      <h1 class="mb-1 big-bold">My wallet</h1>
+      <p class="mb-3 normal-regular content-secondary">Interact with AI agents to earn points</p>
+      <app-coins-card (onCashOutClicked)="onCashOut()"></app-coins-card>
+      <div
+        class="background-primary p-4 mb-3 small-bold d-flex align-items-center justify-content-between border-radius-16"
+      >
+        Transaction History
+        <mat-icon>keyboard_arrow_right</mat-icon>
+      </div>
+    </div>
+    <h3 class="normal-semi-bold p-4 m-0 d-flex align-items-center justify-content-between">
+      Featured
+      <span
+        class="content-brand tiny-bold ripple text-transform-none"
+        routerLink="/wallet/gift-cards"
+      >
+        View All
+      </span>
+    </h3>
+    <div class="d-flex ps-4 featured-voucher-container">
+      <ng-container *ngFor="let brand of brands$ | async">
+        <app-voucher-card *ngIf="brand.is_featured" [brand]="brand" (click)="onClaim(brand.id)">
+        </app-voucher-card>
+      </ng-container>
+    </div>
+
+    <div class="p-4">
+      <h3 class="normal-semi-bold pt-4 m-0">Refer and Earn</h3>
+      <app-referral [showIcon1]="true" (onReferClicked)="goToReferralPage()"></app-referral>
+    </div>
+    <app-bottom-navigation activeTab="Wallet"></app-bottom-navigation>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+.host-container {
+  width: 100%;
+  gap: 10px;
+  flex-direction: row;
+}
+.tool-container {
+  flex: 1;
+  gap: 5px;
+  overflow-wrap: break-word;
+  overflow: hidden;
+}

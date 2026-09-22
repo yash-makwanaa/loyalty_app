@@ -1,0 +1,76 @@
+<div class="trending-container">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="normal-semi-bold m-0">Trending</h3>
+    <img 
+      src="assets/images/icons/right-chevron.png" 
+      width="16" 
+      height="16" 
+      class="ripple" 
+      (click)="openMarkets()" 
+      alt="Go to Markets" 
+    />
+  </div>
+
+  <div 
+    class="tokens-grid" 
+    *ngIf="tokens.length > 0 && !error; else loadingTemplate"
+    style="display: grid !important; grid-template-columns: repeat(2, 1fr) !important; grid-auto-rows: minmax(60px, auto) !important; gap: 8px !important; width: 100% !important; box-sizing: border-box !important;"
+  >
+    <div 
+      class="token-card" 
+      *ngFor="let token of tokens | slice:0:6; trackBy: trackByToken" 
+      (click)="openToken(token)"
+      (keydown)="onKeyDown($event, token)"
+      role="button"
+      tabindex="0"
+      [attr.aria-label]="'View details for ' + (token.symbol || token.name)"
+      style="display: flex !important; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; min-height: 60px; width: 100% !important; box-sizing: border-box; flex-direction: row !important; flex-wrap: nowrap !important;"
+    >
+      <div class="token-logo">
+        <img 
+          [src]="token.logo" 
+          [alt]="token.symbol || token.name" 
+          class="logo" 
+          loading="lazy"
+        />
+      </div>
+      <div class="token-info">
+        <span class="token-name">{{ token.symbol || token.name }}</span>
+        <div class="token-details">
+          <span class="price">${{ token.price | number:'1.2-6' }}</span>
+          <span 
+            class="change" 
+            [ngClass]="{ 
+              up: (token.price24hChangePercent || 0) >= 0, 
+              down: (token.price24hChangePercent || 0) < 0 
+            }"
+          >
+            {{ (token.price24hChangePercent || 0) >= 0 ? '+' : '' }}{{ (token.price24hChangePercent || 0) | number:'1.2-2' }}%
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loadingTemplate>
+    <div class="loading-state" *ngIf="isLoading && !error">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <p class="loading-text">Loading trending tokens...</p>
+    </div>
+    
+    <div class="error-state" *ngIf="error">
+      <div class="error-icon" aria-hidden="true">⚠️</div>
+      <p class="error-text">{{ error }}</p>
+      <button 
+        class="retry-button" 
+        (click)="retry()"
+        type="button"
+        aria-label="Retry loading trending tokens"
+      >
+        Try Again
+      </button>
+    </div>
+  </ng-template>
+</div>
+
+

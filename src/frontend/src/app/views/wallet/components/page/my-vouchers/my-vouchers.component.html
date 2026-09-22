@@ -1,0 +1,29 @@
+<div
+  *ngIf="voucherDetails$ | async as voucherDetails"
+  class="header-padding position-relative w-100 background-secondary page-container"
+>
+  <app-header title="Voucher" [showBackBtn]="true"></app-header>
+  <div
+    class="background-primary p-4 content-primary m-4 d-flex align-items-center justify-content-between card-border"
+  >
+    <div class="">
+      <h3 class="mb-2 small-semi-bold">Total Value</h3>
+      <p class="mb-0 extra-large-bold">₹{{ voucherDetails.total_amount }}</p>
+    </div>
+    <div class="">
+      <h3 class="mb-2 small-semi-bold">My Vouchers</h3>
+      <p class="mb-0 extra-large-bold">{{ voucherDetails.total_voucher }}</p>
+    </div>
+  </div>
+
+  <h3 class="normal-semi-bold m-0 p-4">My Vouchers</h3>
+  <div class="d-flex p-4 claimed-vouchers-container">
+    <app-voucher-card
+      *ngFor="let voucher of voucherDetails.vouchers"
+      [claimed]="true"
+      [voucher]="voucher"
+      (click)="goToVoucherDetails(voucher)"
+    >
+    </app-voucher-card>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+label {
+  font-weight: 600;
+  font-size: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.create-research-page {
+  background-color: #f8f7f5;
+}
+
+.submit-btn {
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.selected-option {
+  gap: 6px;
+}
+
+.arrow.up {
+  transform: rotate(180deg);
+}
+
+.chain {
+  border-bottom: 1px solid #eeeeee;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+:host ::ng-deep .form-field .mat-mdc-text-field-wrapper {
+  border-radius: 8px !important;
+  background-color: #fff !important;
+}
+
+:host ::ng-deep .form-field .mdc-notched-outline {
+  display: none !important;
+}
+
+:host ::ng-deep .form-field .mdc-text-field--outlined {
+  border: none !important;
+}
+
+:host
+  ::ng-deep
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled)
+  .mdc-text-field__input::placeholder {
+  color: #d4d4d4 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}

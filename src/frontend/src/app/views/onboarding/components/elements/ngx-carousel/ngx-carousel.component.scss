@@ -1,0 +1,25 @@
+.logo {
+  margin-bottom: 60px;
+}
+
+::ng-deep .slick-track {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+::ng-deep .slick-dots li {
+  margin: 0 !important;
+}
+
+::ng-deep .slick-dots {
+  bottom: -30px !important;
+}
+
+.swiper-pagination {
+  bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+}
+
+.mySwiper {
+  height: calc(100vh - 144px - env(safe-area-inset-bottom)) !important;
+}

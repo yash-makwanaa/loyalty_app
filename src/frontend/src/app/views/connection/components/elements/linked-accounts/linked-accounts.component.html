@@ -1,0 +1,46 @@
+<div
+  *ngIf="connectedAccounts && connectedAccounts.length > 0"
+  class="background-primary p-4 content-primary my-4 card-border"
+>
+  <div class="d-flex align-items-center justify-content-between mb-3 linked-account-title">
+    <h3 class="m-0 extra-large-bold">Linked Accounts</h3>
+    <div
+      *ngIf="activeAccountsAvailable"
+      class="d-flex align-items-center ripple"
+      (click)="editMode = !editMode"
+    >
+      <img
+        *ngIf="!editMode"
+        srcset="
+          assets/images/icons/iconamoon_edit-light.png    1x,
+          assets/images/icons/iconamoon_edit-light@2x.png 2x,
+          assets/images/icons/iconamoon_edit-light@3x.png 3x
+        "
+        alt=""
+      />
+      <span *ngIf="editMode" class="normal-semi-bold content-brand">Done</span>
+    </div>
+  </div>
+  <app-email-card
+    [editMode]="editMode"
+    (setUpClicked)="setUpAccount()"
+    (disconnectClicked)="disconnectAccount($event)"
+    *ngFor="let account of connectedAccounts; let i = index"
+    [account]="account"
+  ></app-email-card>
+  <div
+    *ngIf="connectedAccounts && connectedAccounts.length < maxAccounts"
+    class="d-flex align-items-center ripple"
+    (click)="setUpAccount()"
+  >
+    <img
+      srcset="
+        assets/images/icons/gg_add.png    1x,
+        assets/images/icons/gg_add@2x.png 2x,
+        assets/images/icons/gg_add@3x.png 3x
+      "
+      alt=""
+    />
+    <h3 class="m-0 normal-bold content-brand">Add account</h3>
+  </div>
+</div>

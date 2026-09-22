@@ -1,0 +1,131 @@
+<div class="signal-report" *ngIf="selectedToken; else loadingOrEmpty">
+  <app-header
+    [showBackBtn]="true"
+    [showCenterTitle]="true"
+    [centerTitle]="selectedToken.name + ' report'"
+  ></app-header>
+
+  <div class="p-4 content-primary">
+    <!-- Recommendation (if available) -->
+    <div
+      class="recommendation-box mb-5"
+      *ngIf="selectedToken.recommendation"
+      [ngClass]="{
+        positive: selectedToken.recommendation === 'Buy',
+        negative: selectedToken.recommendation === 'Sell',
+        neutral: selectedToken.recommendation === 'Hold'
+      }"
+    >
+      <span *ngIf="selectedToken?.recommendation === 'Buy'" class="icon">
+        <img src="assets/images/icons/buy-icon.svg" alt="Buy Icon" />
+      </span>
+      <span *ngIf="selectedToken?.recommendation === 'Sell'" class="icon">
+        <img src="assets/images/icons/sell-icon.svg" alt="Sell Icon" />
+      </span>
+      {{ selectedToken.recommendation }}
+    </div>
+
+    <!-- Report Header -->
+    <div class="d-flex flex-column mb-4">
+      <p class="mb-0 small-semi-bold" *ngIf="selectedToken.headline">{{ selectedToken.headline }}</p>
+      <p class="mb-0 font-10 font-weight-400 content-secondary">
+        Generated {{ selectedToken.created_at | date : 'medium' }}
+      </p>
+    </div>
+
+    <!-- Price Info (if available) -->
+    <div class="px-4 py-2 background-secondary d-flex justify-content-between my-5 br-3" *ngIf="selectedToken.current_price || selectedToken.price_change24h">
+      <div class="d-flex flex-column" *ngIf="selectedToken.current_price">
+        <p class="mb-0 font-weight-500 font-12">Current Price</p>
+        <p class="mb-0 font-weight-500 font-10">{{ selectedToken.current_price }}</p>
+      </div>
+      <div class="d-flex flex-column" *ngIf="selectedToken.price_change24h">
+        <p class="mb-0 font-weight-500 font-12">24 hour change</p>
+        <p
+          class="mb-0 font-weight-500 font-10"
+          [ngClass]="{
+            positive: selectedToken.price_change24h && selectedToken.price_change24h.startsWith('+'),
+            negative: selectedToken.price_change24h && selectedToken.price_change24h.startsWith('-')
+          }"
+        >
+          {{ selectedToken.price_change24h }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Trading Parameters (if available) -->
+    <div class="d-flex justify-content-between mb-7" *ngIf="selectedToken.entry_price || selectedToken.target_price || selectedToken.stop_loss">
+      <div class="d-flex flex-column" *ngIf="selectedToken.entry_price">
+        <p class="mb-0 font-weight-500 font-12">ENTRY</p>
+        <p class="mb-0 font-weight-500 font-12">{{ selectedToken.entry_price }}</p>
+      </div>
+      <div class="d-flex flex-column" *ngIf="selectedToken.target_price">
+        <p class="mb-0 font-weight-500 font-12">Take Profit</p>
+        <p class="mb-0 font-weight-500 font-12">{{ selectedToken.target_price }}</p>
+      </div>
+      <div class="d-flex flex-column" *ngIf="selectedToken.stop_loss">
+        <p class="mb-0 font-weight-500 font-12">STOP LOSS</p>
+        <p class="mb-0 font-weight-500 font-12">{{ selectedToken.stop_loss }}</p>
+      </div>
+    </div>
+
+    <!-- Thesis (if available) -->
+    <div class="thesis mb-4" *ngIf="selectedToken.thesis && selectedToken.thesis.length > 0">
+      <h4 class="mb-4">Thesis</h4>
+      <ul>
+        <li *ngFor="let t of selectedToken.thesis" class="mb-3">
+          <strong class="font-12 font-weight-500">{{ t.title }}:</strong> {{ t.description }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Confidence and Duration (if available) -->
+    <div class="confidence-box background-secondary mb-8 p-4 mt-5 br-3" *ngIf="selectedToken.confidence || selectedToken.duration">
+      <div class="d-flex justify-content-between mb-1">
+        <span class="font-12 font-weight-500">CONFIDENCE</span>
+        <span class="font-12 font-weight-500">Duration</span>
+      </div>
+      <div class="d-flex justify-content-between">
+        <span class="font-12 font-weight-500">{{ selectedToken.confidence || 0 }}%</span>
+        <span class="font-12 font-weight-500">{{ selectedToken.duration || 'N/A' }}</span>
+      </div>
+      <div class="progress-section" *ngIf="selectedToken.confidence">
+        <div class="progress-bar">
+          <div class="fill" [style.width.%]="selectedToken.confidence"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-section mb-5" *ngIf="selectedToken.summary">
+      <h4 class="mb-3 normal-semi-bold">Summary</h4>
+        <div class="px-4 py-3 background-secondary br-3">
+        <p class="small-regular mb-0">{{ selectedToken.summary }}</p>
+      </div>
+    </div>
+
+    <!-- Detailed Analysis -->
+    <div class="content-section mb-5" *ngIf="selectedToken.extraInfo">
+      <h4 class="mb-3 normal-semi-bold">Analysis</h4>
+        <div class="content-box background-secondary p-4 br-3">
+        <div class="report-content" [innerHTML]="selectedToken.extraInfo"></div>
+      </div>
+    </div>
+
+    <!-- Action Button -->
+    <div class="mt-8 d-flex justify-content-center">
+      <button class="primary-button px-7 py-2 content-inverse-primary" (click)="tradeToken()">
+        Trade Token
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingOrEmpty>
+  <div class="loading-container d-flex align-items-center justify-content-center h-100">
+    <div class="text-center">
+      <img src="assets/gif/loader-1.gif" alt="Loading" width="80" class="mb-3" />
+      <p class="normal-regular content-primary">Loading report...</p>
+    </div>
+  </div>
+</ng-template>

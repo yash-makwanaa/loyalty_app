@@ -1,0 +1,113 @@
+ <div class="ai-page-container">
+  <img
+    class="background-img"
+    srcset="
+      assets/images/home-bg-3.png    1x,
+      assets/images/home-bg-3@2x.png 2x,
+      assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  
+  <!-- Header Component -->
+  <app-header
+    [showRightIcon1]="true"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+  
+  <!-- Custom Tabs Header -->
+  <div class="tabs-header">
+    <div class="tabs-container">
+      <div
+        class="tab-item"
+        [class.active]="activeTab() === 'swap'"
+        (click)="setActiveTab('swap')"
+        aria-label="Swap & Bridge"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'swap'"
+      >
+        Swap & Bridge
+      </div>
+      <div
+        class="tab-item"
+        [class.active]="activeTab() === 'agentic'"
+        (click)="setActiveTab('agentic')"
+        aria-label="Agentic Trading"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'agentic'"
+      >
+        Agentic Trading
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="content-primary position-relative z-index-2">
+    <!-- Agentic Trading Content -->
+    <div *ngIf="!isTextareaFocused() && activeTab() === 'agentic'" class="p-4">
+      <div class="d-flex align-items-center p-2 mb-5">
+        <img src="assets/gif/assistant.gif" width="28" height="28" alt="" />
+        <div class="d-flex flex-column justify-content-center ms-3">
+          <h6 class="ai-title mb-0">Hi, I'm Datalayer AI. How can I help you?</h6>
+        </div>
+      </div>
+
+      <div
+        *ngFor="let task of aiTaskCards(); trackBy: trackByType"
+        [ngClass]="{ 'opacity-60': task.type === AITASKTYPE.TRANSCRIBEMEETINGS }"
+        class="background-primary mx-6 my-2 p-5 d-flex align-items-center ai-task-card ripple"
+        (click)="onCreateThread('', task)"
+        [attr.aria-label]="task.text"
+      >
+        <img [srcset]="task.imgSrcset" [alt]="task.text" width="24" height="24" loading="lazy" />
+        <h6 class="ai-content mb-0 ms-4">{{ task.text }}</h6>
+      </div>
+
+      <div class="w-100 text-center py-3">
+        <div class="d-flex justify-content-center gap-3">
+          <button
+            class="view-more-agent-btn background-primary p-3"
+            (click)="openAgentStore()"
+            aria-label="View more agents"
+          >
+            View more agents
+          </button>
+          <button
+            class="chat-history-btn background-primary p-3"
+            (click)="openChats()"
+            aria-label="View chat history"
+            title="Chat History"
+          >
+            <mat-icon>history</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Swap Content -->
+    <div *ngIf="activeTab() === 'swap'" class="swap-content">
+      <app-swap />
+    </div>
+
+    <!-- Chat Input - Fixed at bottom for Agentic Trading -->
+    <div
+      *ngIf="activeTab() === 'agentic'"
+      [ngStyle]="
+        isTextareaFocused()
+          ? { bottom: '0' }
+          : { bottom: 'calc(env(safe-area-inset-bottom) + 52px)' }
+      "
+      class="position-fixed chat-background w-100 px-2 py-4 chatbox-input ai-component-input"
+    >
+      <app-chat-input
+        [aiTasks]="aiTasks()"
+        [textareaContent]="textareaContent()"
+        (onTextareaFocusChanged)="onTextareaFocusChange($event)"
+        (message)="onCreateThread($event)"
+      />
+    </div>
+
+    <app-bottom-navigation *ngIf="!isTextareaFocused()" activeTab="AI Trade" />
+  </div>
+</div>

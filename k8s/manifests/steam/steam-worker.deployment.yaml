@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: steam-worker-deployment
+  labels:
+    app: steam-worker
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: steam-worker
+  template:
+    metadata:
+      labels:
+        app: steam-worker
+    spec:
+      initContainers:
+        - name: steam-worker-wait-for-redis
+          image: playcent/rediscli:v1
+          command: [
+              "/bin/bash",
+              "-c",
+              "until rdcli
+              -h $REDIS_HOST
+              -p $REDIS_PORT
+              ping | grep PONG;
+              do
+              echo 'Waiting for Redis';
+              sleep 5;
+              done;
+              echo 'Redis is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: steam-config
+            - configMapRef:
+                name: common-config
+        - name: steam-worker-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: steam-config
+      containers:
+        - name: steam-worker
+          image: steam/nodejs
+          resources:
+            limits:
+              cpu: 750m
+              memory: 1024Mi
+            requests:
+              cpu: 500m
+              memory: 512Mi
+          args: ["worker"]
+          envFrom:
+            - configMapRef:
+                name: steam-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: steam-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: STEAM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: steam-secret
+                  key: STEAM_API_KEY

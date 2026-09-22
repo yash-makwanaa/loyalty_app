@@ -1,0 +1,25 @@
+<div class="content-primary position-relative p-4">
+  <img
+    (click)="closeBottomSheet()"
+    src="assets/images/icons/close.svg"
+    class="position-absolute ripple close-icon close-icon-position"
+    alt=""
+  />
+  <div>
+    <h3 class="text-center large-bold pt-5 mt-5 mb-1">Avail for {{ data.points }} points</h3>
+    <p class="small-regular content-secondary mb-8">
+      {{ data.points }} Points will be debited from your Datalayer balance
+    </p>
+    <div class="d-flex align-items-center justify-content-between">
+      <button
+        class="normal-bold secondary-button ripple px-7 py-3 me-3 flex-1"
+        (click)="closeBottomSheet()"
+      >
+        Nevermind
+      </button>
+      <button class="normal-bold primary-button px-7 py-3 ripple flex-1" (click)="redeem()">
+        OK
+      </button>
+    </div>
+  </div>
+</div>

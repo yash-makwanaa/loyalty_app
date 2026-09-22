@@ -1,0 +1,14 @@
+<div class="progress-wrapper d-flex justify-content-center position-relative">
+  <round-progress
+    [current]="value"
+    [max]="max"
+    [color]="color"
+    [background]="background"
+    [radius]="radius"
+    [stroke]="stroke"
+    [semicircle]="semicircle"
+    [rounded]="true"
+  ></round-progress>
+
+  <div class="current-label w-100 position-absolute text-center normal-semi-bold">{{ value }}%</div>
+</div>

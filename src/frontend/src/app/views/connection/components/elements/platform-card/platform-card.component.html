@@ -1,0 +1,93 @@
+<div class="background-primary mb-3 ripple border-radius-16">
+  <div
+    class="d-flex pb-3 pt-4 px-4 align-items-flex-start"
+    [ngStyle]="{ filter: !platform?.is_active ? 'blur(2px)' : 'unset' }"
+  >
+    <div class="d-flex align-items-center justify-content-center platform-icon-wrapper">
+      <img [srcset]="platform?.icon" alt="" />
+    </div>
+    <div class="ps-4 pe-8 flex-grow-1">
+      <h3 class="normal-semi-bold m-0 pb-1">{{ platform?.display_name }}</h3>
+      <p class="small-regular m-0">{{ platform?.description }}</p>
+    </div>
+  </div>
+  <div class="d-flex align-items-center p-2 platform-content-wrapper">
+    <img
+      class="img-17"
+      srcset="
+        assets/images/icons/casho.png    1x,
+        assets/images/icons/casho@2x.png 2x,
+        assets/images/icons/casho@3x.png 3x
+      "
+      alt=""
+    />
+    <span class="ms-1 tiny-bold text-transform-none content-warning"
+      >{{ platform?.bonus_points }} pts,
+    </span>
+    <span class="content-secondary tiny-regular"> &nbsp;connection bonus</span>
+    <span class="content-secondary tiny-regular" *ngIf="platform?.active_bonus">
+      &nbsp;+ upto {{ platform?.active_bonus }} pts per day
+    </span>
+  </div>
+  <!-- Setup Now -->
+  <div
+    *ngIf="platform?.is_active && platform?.connection_state?.key?.toLowerCase() === 'default'"
+    class="text-center small-bold pt-3 pb-4 ripple content-brand state-border-top"
+    (click)="cardClicked()"
+  >
+    {{ platform?.connection_state?.value }}
+  </div>
+
+  <!-- View Data -->
+  <div
+    *ngIf="platform?.is_active && platform?.connection_state?.key?.toLowerCase() === 'view'"
+    class="text-center small-bold pt-3 pb-4 ripple content-brand d-flex align-items-center justify-content-center state-border-top"
+    (click)="cardClicked()"
+  >
+    {{ platform?.connection_state?.value }}
+  </div>
+
+  <!-- On Going -->
+  <div
+    *ngIf="platform?.is_active && platform?.connection_state?.key?.toLowerCase() === 'in_process'"
+    class="text-center small-bold pt-3 pb-4 ripple content-brand d-flex align-items-center justify-content-center state-border-top"
+    (click)="cardClicked()"
+  >
+    {{ platform?.connection_state?.value }}
+  </div>
+
+  <!-- Coming Soon -->
+  <div
+    *ngIf="!platform?.is_active"
+    class="text-center small-bold pt-3 pb-4 content-brand d-flex align-items-center justify-content-center coming-soon-wrapper"
+  >
+    <img
+      class="me-1"
+      srcset="
+        assets/images/icons/clock.png    1x,
+        assets/images/icons/clock@2x.png 2x,
+        assets/images/icons/clock@3x.png 3x
+      "
+      alt=""
+    />
+    Coming soon
+  </div>
+
+  <!-- Attention Required -->
+  <div
+    *ngIf="platform?.is_active && platform?.connection_state?.key?.toLowerCase() === 'action'"
+    (click)="cardClicked()"
+    class="text-center small-bold pt-3 ripple pb-4 content-brand d-flex align-items-center justify-content-center state-border-top"
+  >
+    <img
+      class="me-1 img-18"
+      srcset="
+        assets/images/icons/material-symbols_error.png    1x,
+        assets/images/icons/material-symbols_error@2x.png 2x,
+        assets/images/icons/material-symbols_error@3x.png 3x
+      "
+      alt=""
+    />
+    {{ platform?.connection_state?.value }}
+  </div>
+</div>

@@ -1,0 +1,20 @@
+export const environment = {
+  firebase: {
+    apiKey: 'AIzaSyBaKq0xigZQ9yGtoJ6tgnO8XlmXefNwp2s',
+    authDomain: 'orb-production-e9dc2.firebaseapp.com',
+    projectId: 'orb-production-e9dc2',
+    storageBucket: 'orb-production-e9dc2.appspot.com',
+    messagingSenderId: '241730270383',
+    appId: '1:241730270383:web:98303f25c8b18a9f90105a',
+    measurementId: 'G-TGGWYSXEZP',
+  },
+  baseUrl: 'https://backend.staging.casho.co/api',
+  apiUrl: 'https://backend.staging.casho.co',
+  langchainUrl: 'https://backend.staging.casho.co',
+  assistantId: '1b3398f5-45ce-4f2a-8b99-a0fd4a18f9a6',
+  ablyKey: 'MRcrwA.5yJp2A:n_ABCs771h3Mm44YEtegE7mAtiNaw0cQG3qPmcCBpKs',
+  rpcUrl: 'https://mainnet.helius-rpc.com/?api-key=36f73cf0-b00e-41ea-b16e-3f00b44aafee',
+  liveKitUrl: 'wss://datalayer-ft6son05.livekit.cloud',
+   polyMarketUrl: 'https://gamma-poly.staging.casho.co',
+  production: true,
+};

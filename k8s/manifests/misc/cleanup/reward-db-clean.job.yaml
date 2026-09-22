@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: reward-db-clean
+spec:
+  ttlSecondsAfterFinished: 100
+  template:
+    spec:
+      initContainers:
+        - name: reward-job-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: reward-config
+      containers:
+        - name: reward-db-clean
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "echo 'Dropping database...';
+              mongosh --username $MONGO_INITDB_ROOT_USERNAME \
+              --password $MONGO_INITDB_ROOT_PASSWORD \
+              --host $MONGO_HOST \
+              --port $MONGO_PORT \
+              --eval \"db.getSiblingDB('$MONGO_INITDB_DATABASE').dropDatabase()\";
+              echo 'Database dropped.';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: reward-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: reward-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+      restartPolicy: Never

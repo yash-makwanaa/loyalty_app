@@ -1,0 +1,89 @@
+<div class="pb-8">
+  <app-header
+    [showBackBtn]="true"
+    [showCenterTitle]="true"
+    [centerTitle]="'Alpha Signals'"
+    [showRightIcon2]="true"
+    (onRightIcon2Clicked)="openProfile()"
+  ></app-header>
+
+  <div class="tabs-wrapper">
+    <div class="tabs d-flex content-inverse-primary align-items-center gap-5 p-4">
+      <div
+        class="tab px-4 py-2 tab br-16 content-primary"
+        *ngFor="let tab of tabs"
+        (click)="selectTab(tab)"
+        [class.active]="selectedTab === tab"
+      >
+        {{ tab }}
+      </div>
+    </div>
+  </div>
+
+  <div class="signals-container p-4" (scroll)="onScrollFetchMore($event)">
+    <div
+      class="signal-card p-4 br-3 mb-5"
+      *ngFor="let signal of signals"
+      (click)="navigateToSignalsReport(signal.ticker)"
+    >
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <div class="small-semi-bold">{{ signal.name }} ({{ signal.ticker }})</div>
+        <span
+          class="badge content-inverse-primary"
+          [ngClass]="{
+            long: signal.recommendation === 'Buy',
+            short: signal.recommendation === 'Sell'
+          }"
+        >
+          {{ signal.recommendation }}
+        </span>
+      </div>
+
+      <p class="font-10 font-weight-400 content-secondary">
+        {{ signal.created_at | date : 'medium' }}
+      </p>
+
+      <p class="small-semi-bold">"{{ signal.headline }}"</p>
+
+      <div class="info-section d-flex justify-content-between mb-3 mt-3">
+        <div class="d-flex flex-column">
+          <p class="mb-0 font-weight-500 font-12">ENTRY</p>
+          <p class="mb-0 font-weight-500 font-12">{{ signal.entry_price }}</p>
+        </div>
+        <div class="d-flex flex-column text-end">
+          <p class="mb-0 font-weight-500 font-12">TAKE PROFIT</p>
+          <p
+            class="mb-0 font-weight-500 font-12"
+            [class.positive]="signal?.price_change24h?.toString()?.includes('+')"
+            [class.negative]="signal?.price_change24h?.toString()?.includes('-')"
+          >
+            {{ signal?.target_price }}
+            <span class="font-weight-500 font-8">({{ signal?.price_change24h }})</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="info-section d-flex justify-content-between mb-4">
+        <div class="d-flex flex-column">
+          <p class="mb-0 font-weight-500 font-12">STOP LOSS</p>
+          <p class="mb-0 font-weight-500 font-12">{{ signal.stop_loss }}</p>
+        </div>
+        <div class="d-flex flex-column text-end">
+          <p class="mb-0 font-weight-500 font-12">DURATION</p>
+          <p class="mb-0 font-weight-600 font-12">{{ signal.duration }}</p>
+        </div>
+      </div>
+
+      <div class="confidence-box mb-8 br-3">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="font-12 font-weight-500">CONFIDENCE</span>
+          <span class="font-12 font-weight-500">{{ signal.confidence }}%</span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="fill" [style.width.%]="signal.confidence"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

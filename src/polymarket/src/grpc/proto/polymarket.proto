@@ -1,0 +1,152 @@
+syntax = "proto3";
+
+package polymarket;
+
+service Polymarket {
+    rpc placeMarketOrder (PlaceMarketOrderRequest) returns (PlaceMarketOrderResponse) {}
+    rpc placeLimitOrder (PlaceLimitOrderRequest) returns (PlaceLimitOrderResponse) {}
+    rpc cancelOrder (CancelOrderRequest) returns (CancelOrderResponse) {}
+    rpc getOrderStatus (GetOrderStatusRequest) returns (GetOrderStatusResponse) {}
+    rpc getOrderBook (GetOrderBookRequest) returns (GetOrderBookResponse) {}
+    rpc getOpenOrders (GetOpenOrdersRequest) returns (GetOpenOrdersResponse) {}
+}
+
+message PlaceMarketOrderRequest{
+  string userId = 1;
+  string tokenId = 2;
+  bool isBuy = 3;
+  double amount = 4;
+}
+
+message PlaceMarketOrderResponse{
+  bool success =1;
+  string error = 2;
+  Order result = 3;
+  PlaceMarketOrderRequest args = 4;
+}
+
+message PlaceLimitOrderRequest{
+  string userId = 1;
+  string tokenId = 2;
+  bool isBuy = 3;
+  double size = 4;
+  double price = 5;
+}
+
+message PlaceLimitOrderResponse{
+  bool success =1;
+  string error = 2;
+  Order result = 3;
+  PlaceLimitOrderRequest args = 4;
+}
+
+message Order{
+  string orderId = 1;
+  string takingAmount = 2;
+  string makingAmount = 3;
+  string status = 4;
+  repeated string  transactionsHashes = 5;
+}
+
+message CancelOrderRequest{
+  string userId = 1;
+  string orderId = 2;
+}
+
+message CancelOrderResponse{
+  bool success =1;
+  string error = 2;
+  CancelOrderData result = 3;
+  CancelOrderRequest args = 4;
+}
+
+message CancelOrderData{
+  map<string, string> not_canceled = 1;
+  repeated string canceled = 2;
+}
+
+message GetOrderStatusRequest{
+  string userId = 1;
+  string orderId = 2;
+}
+
+message GetOrderStatusResponse{
+  bool success =1;
+  string error = 2;
+  OrderStatusData result = 3;
+  GetOrderStatusRequest args = 4;
+}
+
+message OrderStatusData{
+    string id = 1;
+    string status = 2;
+    string owner = 3;
+    string maker_address = 4;
+    string market = 5;
+    string asset_id = 6;
+    string side = 7;
+    string original_size = 8;
+    string size_matched = 9;
+    string price = 10;
+    string outcome = 11;
+    string expiration = 12;
+    string order_type = 13;
+    repeated string associate_trades = 14;
+    double created_at = 15;
+}
+message GetOrderBookRequest{
+  string userId = 1;
+  string tokenId = 2;
+}
+
+message GetOrderBookResponse{
+  bool success =1;
+  string error = 2;
+  OrderBookSnapshot result = 3;
+  GetOrderBookRequest args = 4;
+}
+
+message PriceLevel {
+  string price = 1; 
+  string size = 2;  
+}
+
+message OrderBookSnapshot {
+  string market = 1;        
+  string asset_id = 2;      
+  string timestamp = 3;     
+  string hash = 4;          
+  repeated PriceLevel bids = 5; 
+  repeated PriceLevel asks = 6; 
+  string min_order_size = 7; 
+  string tick_size = 8;      
+  bool neg_risk = 9;        
+}
+message GetOpenOrdersRequest{
+  string userId = 1;
+}
+
+message GetOpenOrdersResponse{
+  bool success =1;
+  string error = 2;
+  repeated OpenOrder result = 3;
+  GetOpenOrdersRequest args = 4;
+}
+
+message OpenOrder{
+  string id = 1;
+  string status = 2;
+  string owner = 3;
+  string maker_address = 4;
+  string market = 5;
+  string asset_id = 6;
+  string side = 7;
+  string original_size = 8;
+  string size_matched = 9;
+  string price = 10;
+  repeated string associate_trades = 11;
+  string outcome = 12;
+  int64 created_at = 13;
+  string expiration = 14;
+  string order_type = 15;
+}

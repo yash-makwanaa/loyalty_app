@@ -1,0 +1,46 @@
+<div class="transaction-info d-flex align-items-center">
+  <div class="chip">
+    <div class="logo-wrapper position-relative">
+      <img
+        height="18"
+        width="18"
+        [src]="transaction?.tokenLogo"
+        onerror="this.src = 'assets/images/icons/ic_unknown_ticker.svg'"
+        alt=""
+        class="token-logo"
+      />
+    </div>
+
+    <div class="d-flex flex-column transaction-items">
+      <div class="mb-0 token-amount align-items-center">
+        <span class="font-weight-400">{{ formatAmount(transaction?.amount) }}</span>
+      </div>
+      <p class="mb-0 font-weight-400">{{ transaction?.tokenTicker }}</p>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column">
+    <p>Transfer</p>
+    <img src="assets/images/icons/arrow-icon.svg" />
+  </div>
+
+  <div class="chip">
+    <div class="mb-0 token-amount transaction-items align-items-center">
+      {{ formatAddress(transaction?.recipientAddress) }}
+    </div>
+  </div>
+
+  <div class="d-flex icons">
+    <a href="{{ getExplorerUrl() }}" target="_blank" [href]="getExplorerUrl()">
+      <img width="16" height="16" src="assets/images/icons/link-icon.svg" alt="" />
+    </a>
+    <img
+      class="status-icon"
+      width="16"
+      height="16"
+      [srcset]="getStatusIcon(transaction?.status)"
+      alt=""
+      [class.clickable]="transaction?.status === 'Failed'"
+    />
+  </div>
+</div>

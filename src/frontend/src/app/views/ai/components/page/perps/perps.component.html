@@ -1,0 +1,49 @@
+<div class="min-height-100">
+  <div class="tokens-list px-5 py-3" #tokensList (scroll)="onScrollFetch($event)">
+    <div>
+      @for(token of perpsData; track token.ticker) {
+      <div
+        class="token-item d-flex align-items-center justify-content-between py-4"
+        (click)="goToTokenDetails(token)"
+      >
+        <div class="d-flex align-items-center gap-4">
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <p class="token-name font-weight-500 font-14 mb-0">
+                {{ token.name.length <= 25 ? token.name : token.ticker }}
+              </p>
+            </div>
+            <div class="token-stats d-flex gap-2 mt-1">
+              @if(token.leverage) {
+              <div class="content-secondary d-flex align-items-center px-1 font-10 font-weight-400">
+                ${{ token.leverage != null ? token.leverage : ('' | formatValues) }}
+              </div>
+              }
+              <div>
+                <p class="mb-0 tiny-regular">${{ token.volume_24h | formatValues }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="price-change">
+          <p class="mb-0 tiny-regular">${{ token.price | formatValues }}</p>
+          @if(token.change_24h != null) {
+          <p
+            class="mb-0 font-10 font-weight-500"
+            [ngClass]="{
+              positive: parseChange(token.change_24h) > 0,
+              negative: parseChange(token.change_24h) < 0
+            }"
+          >
+            {{ parseChange(token.change_24h) > 0 ? '▲' : '▼' }}
+            {{ token.change_24h }}
+          </p>
+          } @else {
+          <p class="mb-0 font-10 font-weight-500">-</p>
+          }
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+.toggle-switch {
+  display: inline-block;
+  height: 24px;
+  position: relative;
+  width: 38px;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-slider {
+  background-color: #ccc;
+  bottom: 0;
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: 0.4s;
+}
+
+.toggle-slider:before {
+  background-color: #fff;
+  bottom: 4px;
+  content: '';
+  height: 16px;
+  left: 4px;
+  position: absolute;
+  transition: 0.4s;
+  width: 16px;
+}
+
+input:checked + .toggle-slider {
+  background-color: #6c4efe;
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(14px);
+}
+
+.toggle-slider.toggle-round {
+  border-radius: 34px;
+}
+
+.toggle-slider.toggle-round:before {
+  border-radius: 50%;
+}
+
+.profile-name {
+  // background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  // background-clip: text;
+  // -webkit-background-clip: text;
+  // -webkit-text-fill-color: transparent;
+}
+
+::ng-deep .delete-account-container .mat-bottom-sheet-container {
+  min-height: 241px !important;
+}
+
+.profile-icon-wrapper {
+  width: 83px;
+  height: 83px;
+}
+
+.user-initials {
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 1;
+}
+
+.version-text {
+  opacity: 0.4;
+}

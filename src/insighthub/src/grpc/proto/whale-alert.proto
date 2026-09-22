@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package insighthub;
+
+service WhaleAlert {
+  rpc getWhaleAlerts (GetWhaleAlertsRequest) returns (GetWhaleAlertsResponse) {}
+}
+
+message GetWhaleAlertsRequest {
+  double offset = 1;
+  double limit = 2;
+  string chain = 3;
+  double amount = 4;
+}
+
+message GetWhaleAlertsResponse{
+  bool success = 1;
+  string error = 2;
+  repeated WhaleTransaction result = 3;
+  GetWhaleAlertsRequest args = 4;
+}
+
+message WhaleTransaction{
+  
+  string id = 1;
+  string walletAddress = 2;
+  string walletLabel = 3;
+  string txHash = 4;
+  string txType = 5;
+  string chain = 6;
+  double timestamp = 7;
+  Token fromToken = 8;
+  Token toToken = 9;
+  string action = 10;
+  string createdAt = 11;
+}
+
+message Token{
+    string address = 1;
+    string name = 2;
+    string symbol = 3;
+    string logo = 4;
+    double amount = 5;
+    double amountUsd = 6;
+    double priceUsd = 7;
+}
+

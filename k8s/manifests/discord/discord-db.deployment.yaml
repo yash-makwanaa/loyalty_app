@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: discord-db-statefulset
+spec:
+  serviceName: "discord-db-statefulset"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: discord-db
+  template:
+    metadata:
+      labels:
+        app: discord-db
+    spec:
+      volumes:
+        - name: discord-pv-storage
+          persistentVolumeClaim:
+            claimName: discord-pvc
+      containers:
+        - name: mongodb
+          image: mongo:5
+          envFrom:
+            - configMapRef:
+                name: discord-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: discord-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          ports:
+            - containerPort: 27017
+          volumeMounts:
+            - mountPath: /data/db
+              name: discord-pv-storage
+          readinessProbe:
+            exec:
+              command:
+                - mongo
+                - --disableImplicitSessions
+                - --eval
+                - "db.adminCommand('ping')"
+            initialDelaySeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            exec:
+              command:
+                - mongo
+                - --disableImplicitSessions
+                - --eval
+                - "db.adminCommand('ping')"
+            initialDelaySeconds: 5
+            timeoutSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: discord-db-service
+spec:
+  selector:
+    app: discord-db
+  ports:
+    - port: 27017
+      targetPort: 27017
+      protocol: TCP
+  type: ClusterIP
+
+

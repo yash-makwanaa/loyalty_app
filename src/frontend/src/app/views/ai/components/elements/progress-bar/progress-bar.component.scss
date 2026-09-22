@@ -1,0 +1,10 @@
+.progress-wrapper {
+  width: 80px;
+  height: 50px;
+  overflow: hidden;
+
+  .current-label {
+    bottom: 5px;
+    color: #222;
+  }
+}

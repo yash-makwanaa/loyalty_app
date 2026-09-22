@@ -1,0 +1,7 @@
+enum TOPICS {
+  STEAM_CONNECTION = 'STEAM_CONNECTION',
+  SCHEDULER = 'SCHEDULER',
+  USER = 'USER',
+}
+
+export default TOPICS;

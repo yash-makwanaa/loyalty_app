@@ -1,0 +1,18 @@
+.transfer-card {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(to right, rgba(108, 78, 254, 0.2), rgba(31, 217, 242, 0.2));
+  border-radius: 8px;
+  padding: 24px 12px;
+  transition: 0.3s;
+}
+
+.status-header {
+  font-size: 14px;
+  padding: 0px;
+  text-align: left;
+}
+
+.transfer-tx {
+  gap: 24px;
+}

@@ -1,0 +1,42 @@
+<div class="header-padding position-relative background-secondary w-100 page-container">
+  <img
+    class="position-absolute top-0 right-0 background-img"
+    srcset="
+    assets/images/home-bg-3.png    1x,
+    assets/images/home-bg-3@2x.png 2x,
+    assets/images/home-bg-3@3x.png 3x
+    "
+    alt=""
+  />
+  <app-header
+    [showBackBtn]="true"
+    [showAddIcon]="true"
+    (onAddIconClicked)="createReminder()"
+    title="Reminders"
+  ></app-header>
+  <div class="content-primary p-4">
+    <h3 *ngIf="(reminders$ | async) && (reminders$ | async)?.length !== 0" class="normal-semi-bold">
+      Upcoming reminders
+    </h3>
+
+    <div
+      *ngFor="let reminder of reminders$ | async"
+      class="reminder-card p-2 mb-3 d-flex align-items-center justify-content-between"
+    >
+      <div class="reminder-content">
+        <h4 class="m-0">{{ reminder.title }}</h4>
+        <p class="m-0 content-secondary">{{ formatTimeString(reminder.schedule_time) }}</p>
+      </div>
+      <img
+        (click)="removeReminder(reminder)"
+        class="ripple"
+        srcset="
+          assets/images/icons/close-icon.png    1x,
+          assets/images/icons/close-icon@2x.png 2x,
+          assets/images/icons/close-icon@3x.png 3x
+        "
+        alt=""
+      />
+    </div>
+  </div>
+</div>

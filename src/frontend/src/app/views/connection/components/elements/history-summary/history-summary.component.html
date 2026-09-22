@@ -1,0 +1,8 @@
+<div *ngIf="records && records.length > 0">
+  <ng-container *ngFor="let record of records">
+    <h4 class="micro-medium-caps m-0" *ngIf="dateToDisplay(record.date)">
+      {{ record.date | date : 'dd LLL, YYYY' }}
+    </h4>
+    <app-content-card [record]="record"></app-content-card>
+  </ng-container>
+</div>

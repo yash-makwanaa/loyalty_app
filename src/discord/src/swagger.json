@@ -1,0 +1,345 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Casho Swagger",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/api"
+    }
+  ],
+  "tags": [
+    {
+      "name": "DISCORD",
+      "description": "All api endpoints related to the discord data connection"
+    }
+  ],
+  "paths": {
+    "/discord/connect": {
+      "get": {
+        "tags": [
+          "Connect"
+        ],
+        "summary": "Gets the account url for discord ",
+        "operationId": "get account url",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connect-response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discord/deactivate-account":{
+      "post":{
+        "tags": [
+          "Connect"
+        ],
+        "summary": "deactivate the account for discord",
+        "operationId": "discord account deactivate",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deactivate-account-response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discord/view": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Gets the discord data",
+        "description": "get all the data from all the connected account ",
+        "operationId": "get platform view data",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/view"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discord/verify-code": {
+      "post": {
+        "tags": [
+          "Connect"
+        ],
+        "summary": "verify the authentication code",
+        "description": "verify the authentication code and create the account",
+        "operationId": "verify code and create account",
+        "security":[
+          {
+            "BearerAuth":[]
+          }
+        ],
+         "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/verify-code-body"
+            }
+          }
+        }
+      },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type":"string",
+                    "example":"ok"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discord/records": {
+    "get": {
+      "tags": [
+        "Data"
+      ],
+      "summary": "Gets amazon orders history",
+      "description": "get all the orders for connected account ",
+      "operationId": "get amazon orders data",
+      "security":[
+        {
+          "BearerAuth":[]
+        }
+      ],
+      "parameters":[
+        {
+           "name": "limit",
+           "in": "query",
+           "description": "the platform for which orders is needed",
+           "required": true,
+           "schema": {
+             "type": "number"
+           }
+        },
+        {
+           "name": "offset",
+           "in": "query",
+           "description": "the platform for which orders is needed",
+           "required": true,
+           "schema": {
+             "type": "number"
+           }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/records"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  },
+  "components": {
+    "schemas": {
+      "connect-response": {
+        "type": "object",
+        "properties": {
+          "connect_url": {
+            "type": "string"
+          }
+        }
+      },
+      "verify-code-body": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+       "deactivate-account-response": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "user_id": {
+              "type": "string"
+            },
+            "user_email": {
+              "type": "string"
+            },
+            "discord_id": {
+              "type": "string"
+            },
+            "discordHandleId":{
+              "type":"string"
+            },
+            "refresh_token":{
+              "type":"string"
+            },
+            "is_active": {
+              "type": "boolean"
+            },
+            "last_sync": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "pending_job_count": {
+              "type": "integer"
+            }
+          }
+        },
+      "view": {
+        "type": "object",
+        "properties": {
+          "points": {
+            "type": "object",
+            "properties":{
+              "value":{
+                "type":"number"
+              },
+              "decimals":{
+                "type":"number"
+              }
+            }
+          },
+          "accounts":{
+            "type":"object",
+            "properties":{
+              "connected_accounts":{
+                "type":"array",
+                "items":{
+                  "type": "object",
+                  "properties": {
+                    "identifier": {
+                      "type": "string"
+                    },
+                    "last_sync": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "is_active": {
+                      "type": "boolean"
+                    },
+                    "pending_job_count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "max_accounts":{
+                "type":"number"
+              }
+            }
+          },
+          "timer":{
+            "type":"object",
+            "properties":{
+              "last_sync":{
+                "type":"string",
+                "format":"date-time"
+              },
+              "next_sync":{
+                "type":"string",
+                "format":"date-time"
+              }
+            }
+          },
+          "history":{
+            "type":"object",
+            "properties":{
+              "has_pending_jobs":{
+                "type":"boolean"
+              },
+              "result":{
+                "type":"array",
+                "items":{
+                  "type":"object",
+                  "properties":{
+                    "title":{
+                      "type":"string" 
+                    },
+                    "subtitle":{
+                      "type":"string"
+                    },
+                    "date":{
+                      "type":"string"
+                    },
+                    "weight":{
+                      "type":"string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "records":{
+      "type":"array",
+      "items":{
+        "type":"object",
+        "properties":{
+          "title":{
+            "type":"string" 
+          },
+          "subtitle":{
+            "type":"string"
+          },
+          "date":{
+            "type":"string"
+          },
+          "weight":{
+            "type":"string"
+          }
+        }
+      }
+    }
+    },
+    "securitySchemes": {
+        "BearerAuth": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+  }
+}

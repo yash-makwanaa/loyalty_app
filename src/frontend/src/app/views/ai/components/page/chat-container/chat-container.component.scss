@@ -1,0 +1,36 @@
+.workflow-box {
+  flex-grow: 1;
+}
+
+.workflow-name {
+  white-space: nowrap;
+}
+
+.workflow-steps {
+  gap: 6px;
+}
+
+.tool-icon {
+  object-fit: contain;
+}
+
+.popup-overlay {
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.popup-box {
+  width: 70%;
+}
+
+.popup-btn {
+  background-color: #7b61ff;
+  border: none;
+}
+
+.tradeMessage {
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+}

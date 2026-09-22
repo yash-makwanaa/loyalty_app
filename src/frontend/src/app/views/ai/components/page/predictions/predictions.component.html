@@ -1,0 +1,58 @@
+<div class="background-secondary page-container">
+  <div class="whale-feed px-5 py-4 background-secondary mt-60" (scroll)="onScrollFetchMore($event)">
+    <div *ngFor="let item of feedItems" class="feed-item px-3 py-4 mb-4 br-2">
+      <div class="d-flex justify-content-between mb-3">
+        <div class="d-flex gap-3 align-items-center">
+          <span class="tiny-semi-bold">{{ item.wallet_label }}</span>
+          <span
+            class="small-semi-bold"
+            [ngClass]="{
+              positive: item.action === 'buy',
+              negative: item.action === 'sell'
+            }"
+          >
+            {{ item.action.toUpperCase() }}
+          </span>
+        </div>
+        <div class="tiny-regular background-secondary br-2">
+          <span class="px-3 py-2">{{ getRelativeTime(item.created_at) }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="item.action === 'buy'">
+        <div>
+          <p class="small-semi-bold">{{ item.to_token.name }}</p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex gap-2">
+            <span class="small-semi-bold"> {{ item.to_token.prediction_outcome }}</span>
+
+            <span class="small-regular"> {{ item.to_token.price_usd | formatValues }} $ </span>
+          </div>
+          <div class="d-flex flex-column">
+            <p class="small-semi-bold mb-0">${{ item.to_token.amount_usd | formatValues }}</p>
+
+            <p class="tiny-regular mb-0">{{ item.to_token.amount }} shares</p>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="item.action === 'sell'">
+        <div>
+          <p class="small-semi-bold">{{ item.from_token.name }}</p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex gap-2">
+            <span class="small-semi-bold"> {{ item.from_token.prediction_outcome }}</span>
+            <span class="small-regular"> {{ item.from_token.price_usd | formatValues }} $ </span>
+          </div>
+          <div class="d-flex flex-column">
+            <p class="small-semi-bold mb-0">${{ item.from_token.price_usd | formatValues }}</p>
+
+            <p class="tiny-regular mb-0">{{ item.from_token.amount }} shares</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-bottom-navigation activeTab="Whales" />
+</div>

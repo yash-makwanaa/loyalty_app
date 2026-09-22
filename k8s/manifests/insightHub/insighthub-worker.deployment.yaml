@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: insighthub-worker-deployment
+  labels:
+    app: insighthub-worker
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: insighthub-worker
+  template:
+    metadata:
+      labels:
+        app: insighthub-worker
+    spec:
+      initContainers:
+        - name: insighthub-worker-wait-for-redis
+          image: playcent/rediscli:v1
+          command: [
+              "/bin/bash",
+              "-c",
+              "until rdcli
+              -h $REDIS_HOST
+              -p $REDIS_PORT
+              ping | grep PONG;
+              do
+              echo 'Waiting for Redis';
+              sleep 5;
+              done;
+              echo 'Redis is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: insighthub-config
+            - configMapRef:
+                name: common-config
+        - name: insighthub-worker-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 5;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+          envFrom:
+            - configMapRef:
+                name: insighthub-config
+      containers:
+        - name: insighthub-worker
+          image: insighthub/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 1024Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          command: ["npm", "run", "worker:dev"]
+          envFrom:
+            - configMapRef:
+                name: insighthub-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: OPENAI_API_KEY
+            - name: TWITTER_BEARER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: TWITTER_BEARER_TOKEN
+            - name: PLAYAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: PLAYAI_API_KEY
+            - name: PLAYAI_USER_ID
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: PLAYAI_USER_ID
+            - name: TAVILY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: TAVILY_API_KEY
+            - name: AWS_S3_ACCESS_KEY_PROD
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: AWS_S3_ACCESS_KEY_PROD
+            - name: AWS_S3_SECRET_KEY_PROD
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: AWS_S3_SECRET_KEY_PROD
+            - name: CMC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: insighthub-secret
+                  key: CMC_API_KEY

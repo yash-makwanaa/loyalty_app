@@ -1,0 +1,85 @@
+<div class="header-padding position-relative background-secondary referral-page-container">
+  <app-header
+    title="Refer & earn"
+    [referral]="(referral$ | async)!"
+    [showBackBtn]="true"
+  ></app-header>
+  <div class="pb-4">
+    <div class="text-center">
+      <h1 class="big-bold my-2 mx-8 px-8">Refer and Earn</h1>
+      <h3 class="extra-large-bold mt-6 mb-2">
+        Earn
+        <img
+          class="img-24"
+          srcset="
+            assets/images/icons/casho.png    1x,
+            assets/images/icons/casho@2x.png 2x,
+            assets/images/icons/casho@3x.png 3x
+          "
+          alt=""
+        />
+        {{ (referral$ | async)?.points_per_referral }} points
+      </h3>
+      <p class="normal-regular m-0">for every successful referral on Datalayer</p>
+      <img
+        class="my-4"
+        srcset="
+          assets/images/nft_collectables-transformed.png    1x,
+          assets/images/nft_collectables-transformed@2x.png 2x,
+          assets/images/nft_collectables-transformed@3x.png 3x
+        "
+        alt=""
+      />
+    </div>
+    <div class="background-primary p-4 m-4 border-radius-16">
+      <h3 class="normal-semi-bold m-0">Invite your friends</h3>
+      <div
+        *ngIf="(referral$ | async)?.referral_link as referral_link"
+        (click)="copyReferralCode(referral_link)"
+        class="my-3 p-4 d-flex align-items-center justify-content-between ripple referral-link-card"
+      >
+        <p class="m-0 me-1 tiny-regular">{{ (referral$ | async)?.referral_link }}</p>
+        <img
+          class="img-24"
+          srcset="
+            assets/images/icons/uil_copy-alt.png    1x,
+            assets/images/icons/uil_copy-alt@2x.png 2x,
+            assets/images/icons/uil_copy-alt@3x.png 3x
+          "
+          alt=""
+        />
+      </div>
+      <div
+        (click)="openWhatsapp()"
+        class="my-3 p-4 d-flex align-items-center background-inverse-primary justify-content-between ripple share-text"
+      >
+        <p class="m-0 normal-bold">Invite your friends</p>
+        <img
+          srcset="
+            assets/images/icons/logos_whatsapp-icon.png    1x,
+            assets/images/icons/logos_whatsapp-icon@2x.png 2x,
+            assets/images/icons/logos_whatsapp-icon@3x.png 3x
+          "
+          alt=""
+        />
+      </div>
+      <div
+        (click)="onShare()"
+        class="my-3 p-4 d-flex align-items-center background-inverse-primary justify-content-between ripple share-text"
+      >
+        <p class="m-0 normal-bold">Share on other platform</p>
+        <img
+          srcset="
+            assets/images/icons/material-symbols_share.png    1x,
+            assets/images/icons/material-symbols_share@2x.png 2x,
+            assets/images/icons/material-symbols_share@3x.png 3x
+          "
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+  <div *ngIf="showCopiedText" class="position-fixed mx-auto text-center p-1 copied-text">
+    <h3 class="m-0">Referral Link Copied</h3>
+  </div>
+</div>

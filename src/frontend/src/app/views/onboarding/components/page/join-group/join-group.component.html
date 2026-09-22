@@ -1,0 +1,56 @@
+<app-header
+  [showBackBtn]="true"
+  [showCenterIcon]="true"
+  [bkgClass]="'background-primary'"
+></app-header>
+<div class="header-padding bottom-padding px-4">
+  <h2 class="mt-6 mb-2 large-bold title">Join your group</h2>
+  <p class="m-0 mb-6 large-bold content-secondary">Enter your invite code</p>
+
+  <form [formGroup]="inviteCodeForm" (ngSubmit)="onSubmit()">
+    <!-- Simple input using system keyboard, same pattern as phone/profile screens -->
+    <mat-form-field appearance="outline" class="w-100 mt-4">
+      <mat-label>Invite code</mat-label>
+      <input
+        matInput
+        type="text"
+        formControlName="code"
+        maxlength="6"
+        autocomplete="one-time-code"
+        inputmode="text"
+        placeholder="Enter 6 character code"
+      />
+    </mat-form-field>
+
+    <!-- Error Message -->
+    <div class="error-message mb-4" *ngIf="errorMessage()">
+      <span class="error-icon">⚠️</span>
+      <span>{{ errorMessage() }}</span>
+    </div>
+
+    <!-- Or Separator -->
+    <div class="or-separator my-6">
+      <span class="or-text">Or</span>
+    </div>
+
+    <!-- Join Existing Group Button -->
+    <button
+      type="button"
+      class="join-existing-btn w-100"
+      (click)="joinExistingGroup()"
+      [disabled]="isLoading()"
+    >
+      Join an existing group
+    </button>
+
+    <!-- Next Button -->
+    <button
+      type="submit"
+      class="next-btn w-100 mt-4"
+      [disabled]="!isNextEnabled"
+    >
+      Next
+    </button>
+  </form>
+</div>
+

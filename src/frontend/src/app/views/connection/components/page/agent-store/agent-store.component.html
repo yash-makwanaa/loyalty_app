@@ -1,0 +1,141 @@
+<div class="min-height-100 agent-store">
+  <app-header title="Agent Store" [showBackBtn]="true"></app-header>
+  <div class="p-4">
+    <div class="create-agent p-4 d-flex justify-content-center br-8" (click)="showModal = true">
+      <img
+        class="mt-1"
+        width="14"
+        height="15"
+        srcset="
+          assets/images/icons/plus-icon-white.png    1x,
+          assets/images/icons/plus-icon-white@2x.png 2x,
+          assets/images/icons/plus-icon-white@3x.png 3x
+        "
+        alt=""
+      />
+      <span class="content-inverse-primary font-16 font-weight-600">
+        Create a new agent/ workflow</span
+      >
+    </div>
+  </div>
+  <app-agent-workflow-selector
+    *ngIf="showModal"
+    (close)="showModal = false"
+  ></app-agent-workflow-selector>
+
+  <div class="tabs-container d-flex justify-content-around py-3 px-4">
+    <p class="tab-button" [class.active]="selectedTab === 'top'" (click)="selectTab('top')">
+      Top pics
+    </p>
+    <p
+      class="tab-button"
+      [class.active]="selectedTab === 'myAgents'"
+      (click)="selectTab('myAgents')"
+    >
+      My Agents
+    </p>
+    <p
+      class="tab-button"
+      [class.active]="selectedTab === 'allAgents'"
+      (click)="selectTab('allAgents')"
+    >
+      All Agents
+    </p>
+    <p
+      class="tab-button"
+      [class.active]="selectedTab === 'myWorkflows'"
+      (click)="selectTab('myWorkflows')"
+    >
+      My Workflows
+    </p>
+    <p
+      class="tab-button"
+      [class.active]="selectedTab === 'allWorkflows'"
+      (click)="selectTab('allWorkflows')"
+    >
+      All Workflows
+    </p>
+  </div>
+
+  <div class="agents-list px-4 py-4">
+    <ng-container *ngIf="selectedTab === 'top'">
+      <app-top-agent-workflow></app-top-agent-workflow>
+    </ng-container>
+
+    <ng-container *ngIf="selectedTab === 'myAgents'">
+      <ng-container *ngIf="myAgents.length > 0; else noMyAgents">
+        <div class="agent-card" *ngFor="let agent of myAgents" (click)="onAgentSelect(agent)">
+          <h4 class="agent-name normal-semi-bold m-0 pb-1">{{ agent.name }}</h4>
+          <p class="description small-regular m-0 pb-1">{{ agent.description }}</p>
+          <p class="username small-regular pb-2">By {{ agent.username }}</p>
+        </div>
+      </ng-container>
+      <ng-template #noMyAgents>
+        <p
+          class="no-agents align-items-center d-flex justify-content-center font-14 font-weight-400"
+        >
+          No agents to show.
+        </p>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngIf="selectedTab === 'allAgents'">
+      <ng-container *ngIf="allAgents.length > 0; else noAllAgents">
+        <div class="agent-card" *ngFor="let agent of allAgents" (click)="onAgentSelect(agent)">
+          <h4 class="agent-name normal-semi-bold m-0 pb-1">{{ agent.name }}</h4>
+          <p class="description small-regular m-0 pb-1">{{ agent.description }}</p>
+          <p class="username small-regular pb-2">By {{ agent.username }}</p>
+        </div>
+      </ng-container>
+      <ng-template #noAllAgents>
+        <p
+          class="no-agents align-items-center d-flex justify-content-center font-14 font-weight-400"
+        >
+          No agents to show.
+        </p>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngIf="selectedTab === 'myWorkflows'">
+      <ng-container *ngIf="myWorkflows.length > 0; else noMyWorkflows">
+        <div
+          class="agent-card"
+          *ngFor="let workflows of myWorkflows"
+          (click)="onWorkflowSelect(workflows)"
+        >
+          <h4 class="agent-name normal-semi-bold m-0 pb-1">{{ workflows.name }}</h4>
+          <p class="description small-regular m-0 pb-1">{{ workflows.description }}</p>
+          <p class="username small-regular pb-2">By {{ workflows.username }}</p>
+        </div>
+      </ng-container>
+      <ng-template #noMyWorkflows>
+        <p
+          class="no-agents align-items-center d-flex justify-content-center font-14 font-weight-400"
+        >
+          No workflows to show.
+        </p>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngIf="selectedTab === 'allWorkflows'">
+      <ng-container *ngIf="allWorkflows.length > 0; else noAllWorkflows">
+        <div
+          class="agent-card"
+          *ngFor="let workflows of allWorkflows"
+          (click)="onWorkflowSelect(workflows)"
+        >
+          <h4 class="agent-name normal-semi-bold m-0 pb-1">{{ workflows.name }}</h4>
+          <p class="description small-regular m-0 pb-1">{{ workflows.description }}</p>
+          <p class="username small-regular pb-2">By {{ workflows.username }}</p>
+        </div>
+      </ng-container>
+      <ng-template #noAllWorkflows>
+        <p
+          class="no-agents align-items-center d-flex justify-content-center font-14 font-weight-400"
+        >
+          No workflows to show.
+        </p>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>

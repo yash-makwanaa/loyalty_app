@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package gmail;
+
+service Mail {
+  rpc sendMail (SendMailRequest) returns (SendMailResponse) {}
+  rpc summarizeMails (SummarizeMailsRequest) returns (SummarizeMailsResponse) {}
+  rpc saveDraftMail (SaveDraftMailRequest) returns (SaveDraftMailResponse) {}
+  rpc replyToMail (ReplyToMailRequest) returns (ReplyToMailResponse) {}
+  rpc markStar (MarkStarRequest) returns (MarkStarResponse) {}
+}
+
+message SendMailRequest {
+  string userId = 1;
+  string to = 2;
+  string subject = 3;
+  string body = 4;
+}
+
+message SendMailResponse {
+  bool success =1;
+  string error = 2;
+  string result = 3;
+  SendMailRequest args = 4;
+}
+
+message SummarizeMailsRequest{
+  string userId = 1; 
+}
+
+message SummarizeMailsResponse{
+  bool success = 1;
+  string error = 2;
+  string result = 3;
+  SummarizeMailsRequest args = 4;
+}
+
+message SaveDraftMailRequest{
+  string userId = 1;
+  string to = 2;
+  string subject = 3;
+  string body = 4;
+}
+
+message SaveDraftMailResponse{
+  bool success = 1;
+  string error = 2;
+  string result = 3;
+  SaveDraftMailRequest args = 4;
+}
+
+message ReplyToMailRequest{
+  string userId = 1;
+  string to = 2;
+  string subject = 3;
+  string body = 4;
+}
+
+message ReplyToMailResponse{
+  bool success = 1;
+  string error = 2;
+  string result = 3;
+  ReplyToMailRequest args = 4;
+}
+
+message MarkStarRequest{
+  string userId = 1; 
+}
+
+message MarkStarResponse{
+  bool success = 1;
+  string error = 2;
+  string result = 3;
+  MarkStarRequest args = 4;
+}

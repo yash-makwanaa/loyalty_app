@@ -1,0 +1,125 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web3-app-deployment
+  labels:
+    app: web3
+spec:
+  replicas: 1 # number of replicas to run
+  selector:
+    matchLabels:
+      app: web3
+  template:
+    metadata:
+      labels:
+        app: web3
+    spec:
+      initContainers:
+        - name: web3-app-wait-for-db
+          image: playcent/mongosh:v3
+          command: [
+              "/bin/bash",
+              "-c",
+              "until mongosh
+              --host $MONGO_HOST
+              --port $MONGO_PORT
+              --eval
+              'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)' --quiet;
+              do
+              echo 'Waiting for MongoDB';
+              sleep 2;
+              done;
+              echo 'MongoDB is ready!';",
+            ]
+
+          envFrom:
+            - configMapRef:
+                name: web3-config
+      containers:
+        - name: web3
+          image: web3/nodejs
+          resources:
+            limits:
+              cpu: 500m
+              memory: 1024Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 3110 # port exposed by the container
+          envFrom:
+            - configMapRef:
+                name: web3-config
+            - configMapRef:
+                name: connect-bonus-config
+            - configMapRef:
+                name: common-config
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: OPENAI_API_KEY
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: JWT_KEY
+            - name: WEB3_AUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: WEB3_AUTH_CLIENT_ID
+            - name: WEB3_VERIFIER
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: WEB3_VERIFIER
+            - name: BIRDEYE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: BIRDEYE_API_KEY
+            - name: ZAPPER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: web3-secret
+                  key: ZAPPER_API_KEY
+            - name: ENCRYPT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: common-secret
+                  key: ENCRYPT_KEY
+          # livenessProbe:
+          #   httpGet:
+          #     path: /health/live/
+          #     port: 3110
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 2
+          #   periodSeconds: 5
+          # readinessProbe:
+          #   httpGet:
+          #     path: /health/ready/
+          #     port: 3110
+          #   initialDelaySeconds: 5
+          #   timeoutSeconds: 2
+          #   periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web3-service
+spec:
+  selector:
+    app: web3
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3110 # port exposed by the service
+      targetPort: 3110 # port exposed by the container
+  type: ClusterIP # type of the service

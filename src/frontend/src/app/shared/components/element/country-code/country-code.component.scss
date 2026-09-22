@@ -1,0 +1,24 @@
+.flag-icon {
+  width: 24px;
+  border-radius: 2px;
+}
+
+.country-code-list {
+  height: 80vh;
+  overflow-y: scroll;
+}
+
+.search-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.search-input {
+  border: none;
+  flex-grow: 1;
+}
+
+.search-input:focus-visible {
+  outline: none;
+}

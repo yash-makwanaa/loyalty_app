@@ -1,0 +1,15 @@
+.gift-cards-page {
+  background: linear-gradient(180deg, #d8cdfb 4.53%, rgba(216, 205, 251, 0) 53.71%);
+  background-color: #eaeaf3;
+}
+
+.gift-cards-container {
+  column-gap: 22px;
+  row-gap: 22px;
+  flex-wrap: wrap;
+
+  app-voucher-card {
+    width: calc(50% - 11px);
+    min-height: 155px;
+  }
+}

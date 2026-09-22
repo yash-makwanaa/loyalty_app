@@ -1,0 +1,50 @@
+.agent-store {
+  overflow-x: hidden;
+}
+.create-agent {
+  background: linear-gradient(309deg, #6c4efe 21.17%, #1fd9f2 91.79%);
+  gap: 6px;
+}
+
+.tab-button {
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 8px 12px;
+  color: #737373;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tabs-container {
+  overflow-x: scroll;
+  gap: 10px;
+}
+
+.tab-button.active {
+  background-color: #171717;
+  color: #fff;
+}
+
+.no-agents {
+  height: 40vh;
+}
+
+.agent-card {
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: var(--surface-card);
+  margin-bottom: 1rem;
+
+  .agent-name {
+    color: var(--text-color-primary);
+  }
+
+  .description {
+    color: var(--text-color-primary);
+  }
+
+  .username {
+    color: var(--text-color-secondary);
+  }
+}

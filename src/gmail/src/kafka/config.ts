@@ -1,0 +1,7 @@
+enum TOPICS {
+  GMAIL_CONNECTION = 'GMAIL_CONNECTION',
+  SCHEDULER = 'SCHEDULER',
+  USER = 'USER',
+}
+
+export default TOPICS;

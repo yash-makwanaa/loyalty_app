@@ -1,0 +1,14 @@
+.selection-chip.active {
+  background-color: #6c4efe !important;
+  color: #fff !important;
+}
+
+.selection-chip {
+  border-radius: 16px;
+  background: var(--background-primary) !important;
+  box-shadow: 0px 4px 7px 0px rgba(0, 0, 0, 0.03);
+}
+
+.categories-container {
+  margin-bottom: 100px;
+}

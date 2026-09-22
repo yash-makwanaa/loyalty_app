@@ -1,0 +1,22 @@
+.supported-chains {
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 500px;
+  margin: 0 auto;
+  font-family: 'Plus Jakarta Sans';
+}
+
+.chain-column {
+  gap: 12px;
+}
+
+.chain-columns {
+  gap: 96px;
+}
+
+.chain-item img {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
